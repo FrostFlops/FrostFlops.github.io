@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>关于我 | Peijie Liu</title><meta name="description" content="从高中时候那台物料只要 80 美元的耳放讲起，到火箭航电测试台，再到让 AI 自己用仪器的开源工具。"><meta property="og:description" content="从高中时候那台物料只要 80 美元的耳放讲起，到火箭航电测试台，再到让 AI 自己用仪器的开源工具。"><meta property="og:title" content="关于我"><meta property="og:image" content="https://peijie.dev/images/share/zh/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peijie Liu - 电气工程作品集"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/default.jpg"><meta name="twitter:image:alt" content="Peijie Liu - 电气工程作品集"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://peijie.dev/zh/about/","url":"https://peijie.dev/zh/about/","name":"关于我","description":"从高中时候那台物料只要 80 美元的耳放讲起，到火箭航电测试台，再到让 AI 自己用仪器的开源工具。","inLanguage":"zh-CN","isPartOf":{"@id":"https://peijie.dev/zh/#website"},"mainEntity":{"@id":"https://peijie.dev/#person"}},{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/","image":"https://peijie.dev/images/peijieliu.jpg","description":"佐治亚理工电气工程大三，主攻电力电子、精密计量、FPGA/ARM 嵌入式，还有航电和机器人系统集成","affiliation":{"@type":"CollegeOrUniversity","name":"Georgia Institute of Technology","url":"https://www.gatech.edu/"},"sameAs":["https://github.com/FrostFlops","https://linkedin.com/in/peijie-liu-gatech","https://space.bilibili.com/490557212"]}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peijie.dev/zh/about/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:modified_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="电气工程, 佐治亚理工, 模拟电路, FPGA, 机器人, PCB 设计, 音响发烧友, DIY"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/overview-93f640c4fe-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/overview-93f640c4fe-1920.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/overview-93f640c4fe-2560.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/about/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '关于我',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/about/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/about/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/about/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/about/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="page type-about" id="body-wrap"><header class="not-home-page fixed" id="page-header" style="background-image: url(/images/overview.jpg);--hd:url(/pics/overview-93f640c4fe-1920.webp);--hd-m:url(/pics/overview-93f640c4fe-1280.webp);--hd-l:url(/pics/overview-93f640c4fe-2560.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/about/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><div class="inst-bar np-kicker"><span class="inst-led" aria-hidden="true"></span><span class="np-path">peijie.dev <i aria-hidden="true">/</i> about</span></div><h1 id="site-title">关于我</h1></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h2 class="was-h1" id="The-Sound-of-Innovation"><a href="#The-Sound-of-Innovation" class="headerlink" title="从听个响说起"></a>从听个响说起</h2><p><em>这里先从我高中时候做的项目讲起。技术上不一定是我做过最厉害的，但是我做工程的那套想法，底子就是那时候打下的。想看我现在在弄什么，直接跳到<a href="#Current-Focus">最近在忙的</a>。</em></p>
+<hr>
+<details class="ai-disclaimer">
+<summary><strong>AI 使用声明</strong>（点击展开）</summary>
+
+<p>这一页用 Claude 系列模型润色过。技术内容、观察和看法都是我自己的。</p>
+<p><strong>想看我自己写的？</strong> 去<a href="/zh/categories/Stories-Writing/">随笔</a>看看。<br><strong>想看整理好的项目文档？</strong> 去<a href="/zh/categories/Technical-Projects/">技术项目</a>看看。</p>
+</details>
+
+<hr>
+<h2 id="The-Moment-Everything-Changed"><a href="#The-Moment-Everything-Changed" class="headerlink" title="音响店里的那个下午"></a>音响店里的那个下午</h2><p>那天下午很安静，我在商场的一家音响店里，把一副 Venus 平板开放式耳机插到店里的 CFA3 耳放上，放了我最喜欢的那首歌。声音一出来，感觉就不只是在听音乐了，像是我自己坐在钢琴前面，每按下一个键，都能感觉到音板在跟着震。</p>
+<p>然后我看了一眼价签，当场就清醒了。CFA3 卖 $3,995，占的桌面跟一台台式电脑差不多。大部分人根本买不起，更别说家里放不放得下。我当时就在想：<em>凭什么好声音只能是有钱人的奢侈品？</em></p>
+<p>从那以后，我满脑子都是这个问题。<br></br></p>
+<h3 id="The-Late-Night-Workshop"><a href="#The-Late-Night-Workshop" class="headerlink" title="半夜开工的卧室"></a>半夜开工的卧室</h3><p>一开始就是小打小闹，卧室就是我的工作室，一般凌晨 2 点开工，弄到天亮。那时候家里最安静，我爸妈离异，两边家里的人也都睡了。<a target="_blank" rel="noopener" href="https://www.headamp.com/products/headamp-cfa3">CFA3</a> 的设计要靠手工给晶体管配对，特别费时间，所以才卖得那么贵、做得那么大。但是我觉得肯定有更好的办法。</p>
+<p>接下来好几个月就是反复试、反复错，最后试出来的办法是：插件元件换成贴片，晶体管用双管，PCB 上 6 层板。真正搞定是在十二月一个特别冷的早上，那已经是第五版了，分析仪上的读数是 <strong>-110dB THD+N</strong>，跟 CFA3 那个传奇级的性能打平，但是体积<strong>只有它的八分之一</strong>，物料只要 <strong>$80</strong>。</p>
+<div class="about-flex-row">
+  <img decoding="async" width="1920" height="1437" srcset="/pics/cfa33-23c615c980-400.webp 400w, /pics/cfa33-23c615c980-800.webp 800w, /pics/cfa33-23c615c980-1280.webp 1280w, /pics/cfa33-23c615c980-1920.webp 1920w" sizes="(max-width: 768px) 50vw, 400px" style="background:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwAgCdASoQAAwABABoJZAC7AEKr341FvGVAAD+0mZkIkpSZAldyXAwSa2wrM29TrpCiscLurLkSV0/32uAdbQ0WjZmfhlLvZbaCYzxcREmKT+P2xZLtt0ZUUzzNIenFGtuZvDZAAA=) center/cover" src="/images/cfa33.jpg" alt="CFA3 耳放" loading='lazy'>
+  <img decoding="async" width="2658" height="2154" srcset="/pics/superfda-7a6cf57684-400.webp 400w, /pics/superfda-7a6cf57684-800.webp 800w, /pics/superfda-7a6cf57684-1280.webp 1280w, /pics/superfda-7a6cf57684-1920.webp 1920w, /pics/superfda-7a6cf57684-2560.webp 2560w" sizes="(max-width: 768px) 50vw, 400px" style="background:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQAgCdASoQAA0ABABoJaACdIExGZMS1/qoiAAA/uHb6ID+bep5uNlc8e9TAmw6aghkoq3mqG995xRgxCPTj4iT21g7YzrbGFHRmYualgSQUiSbvMBMg7d/pYikeJPI+Wkf6Ti3Bi3yAAAA) center/cover" src="/images/superFDA.png" alt="CFA 原理图" loading='lazy'>
+</div>
+<p style="text-align: center; font-style: italic;">缩小版的 CFA3（左）和我新发布的 <a href="/zh/2025/04/20/project-superFDA/">Super FDA</a>（右），用的都是高密度贴片电路</p>
+</br>
+
+<h3 id="An-Unexpected-Connection"><a href="#An-Unexpected-Connection" class="headerlink" title="测评测出来的缘分"></a>测评测出来的缘分</h3><p>后来我开始做测评，有一次测到了水月雨（Moondrop）的机器，我在店里听的那副 Venus 就是他们家做的。没想到他们 CEO 很欣赏我的测评方式，我们就这么聊上了。</p>
+<p>“我创办水月雨的时候，追的就是你现在这个梦，”他说，“让每个人都能听到好声音，这不该只是个梦，这应该是我们的使命。”他邀请我去他们总部，我们一聊就是好几个小时，除了放大器拓扑和 THD 测试，还聊了怎么让普通人也听得上 HiFi。</p>
+<p>“你应该自己做个放大器品牌。”快聊完的时候他跟我说。这次聊天让我觉得自己做的东西是有人认可的，更重要的是，以后到底想干什么，我也彻底想清楚了。</p>
+<img decoding="async" width="1920" height="1080" srcset="/pics/moondrop2-d16cc30764-400.webp 400w, /pics/moondrop2-d16cc30764-800.webp 800w, /pics/moondrop2-d16cc30764-1280.webp 1280w, /pics/moondrop2-d16cc30764-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/images/moondrop2.png" alt="和水月雨 CEO 合影" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABABoJZAAAvrI88KewAAA/trXI66pggGqFAcPtnTtH8tor3o9BJXNMY5le9xfA0EYPdHzY07FnaAKNfE6MLz5AAAA) center/cover;width: 60%; margin: 20px auto; display: block; border-radius: 5px;" loading='lazy'>
+<p style="text-align: center; font-style: italic;">在成都总部和水月雨 CEO 见面，这次聊天影响了我后来要走的路</p>
+</br>
+
+<h2 id="Calculated-Risks-Meaningful-Rewards"><a href="#Calculated-Risks-Meaningful-Rewards" class="headerlink" title="险可以冒，但是要先算清楚"></a>险可以冒，但是要先算清楚</h2><h3 id="Thirty-Meters-Down"><a href="#Thirty-Meters-Down" class="headerlink" title="水下三十米"></a>水下三十米</h3><p>我爱冒险，不只是在工作台上。真正明白什么叫“算清楚了再冒险”，是在巴厘岛的最后一天，那趟旅行的最后一潜。</p>
+<p>那一周洋流一直不配合，没见到什么大货，下去就是一片蓝。但是我知道巴厘岛有名的 Manta 就在那里，聚在三十米深的海底附近。下到这个深度，风险都是实打实的：氮醉；万一要快速上浮，还可能得减压病；当然，也很有可能除了沙子什么都看不到。</p>
+<p>刺骨的海水慢慢渗进潜水衣，我用力把探照灯插进海底的淤泥，潜水电脑已经在报警倒计时了，潜导也准备上浮了。就在这个时候，光柱照到了东西：一个巨大的影子从头顶滑了过去。几秒钟的工夫，来了一整群 Manta，翼展轻松超过四米，就在我头顶一米的地方飘着，像云一样优雅。</p>
+<p>我一边看着它们，一边还得盯着减压停留和剩下的气。那一刻我想明白了一件事：<strong>人生里最值得的那些体验，不管是在水下三十米，还是凌晨 3 点趴在电路板前面，技术都得过硬，也都得有胆子往舒适区外面走。</strong></p>
+<div class="about-flex-row">
+  <img decoding="async" width="1920" height="1080" srcset="/pics/divebuddy-1808b26d8c-400.webp 400w, /pics/divebuddy-1808b26d8c-800.webp 800w, /pics/divebuddy-1808b26d8c-1280.webp 1280w, /pics/divebuddy-1808b26d8c-1920.webp 1920w" sizes="(max-width: 768px) 50vw, 400px" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAQCdASoQAAkABABoJbACdACZRJUgAP5XDmqE62FpI5hKU55oIVE10JkP7RzGvjM70bZXKGhMtdQnOd2bNcOD06WffcfTKI/6gVjsftVwAA==) center/cover" src="/images/divebuddy.png" alt="潜伴机器人" loading='lazy'>
+  <img decoding="async" width="4640" height="2608" srcset="/pics/overview-93f640c4fe-400.webp 400w, /pics/overview-93f640c4fe-800.webp 800w, /pics/overview-93f640c4fe-1280.webp 1280w, /pics/overview-93f640c4fe-1920.webp 1920w, /pics/overview-93f640c4fe-2560.webp 2560w" sizes="(max-width: 768px) 50vw, 400px" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABABoJbACdADcJV9tIIAA/VKH2d9CndkNeZbvHM47HlrGD+zROu5rA92dBNvgYvx4j1wBvYHDLKEder1KYj4+AAAA) center/cover" src="/images/overview.jpg" alt="在水下" loading='lazy'>
+</div>
+<p style="text-align: center; font-style: italic;">我的潜伴机器人项目 </p>
+
+<p>到现在我在东南亚和太平洋潜了 50 多次，考下了 PADI 名仕潜水员（Master Scuba Diver），专长是清理水下垃圾和保护珊瑚礁。高中的时候我还创办了学校的潜水社，除了教大家潜水技术，也想把这个想法传下去：有些体验，值得你算清楚了去冒一次险。<br></br></p>
+<h2 id="What-Drives-Me"><a href="#What-Drives-Me" class="headerlink" title="我为什么做这些"></a>我为什么做这些</h2><p>我不只是喜欢做东西，我觉得技术应该能把人和人连起来。不管是给潜水员做个陪潜的机器人，还是把经典的放大器翻新一遍，我开工之前都会先问一句：<em>这东西怎么才能让大家过得更好，而且大家真的用得上？</em></p>
+<h3 id="My-Engineering-Philosophy"><a href="#My-Engineering-Philosophy" class="headerlink" title="我做工程的几条原则："></a>我做工程的几条原则：</h3><p><strong>做出来得有用</strong>：为了技术而技术，顶多算个智力游戏。真正的工程是要解决实际问题的。我照着 CFA3 的思路做的放大器，让 HiFi 变得买得起了；潜伴机器人是想让一个人去做技术潜水的时候更安全；开源的 <a href="/zh/2026/11/08/project-firsthand/">Firsthand</a> 能让 AI agent 实时操作示波器、万用表和电源，只要你手上有同样的仪器，就能免费装上用。</p>
+<p><strong>好技术不该只有少数人用得上</strong>：最好的技术不该被高价挡住，也不该被关在机构的围墙里。所以我把文档公开，把工具开源，在 B 站发讲得很细的视频，设计也尽量做得好上手。只要你有好奇心、肯钻，就应该能学到专业级的工程知识。</p>
+<p><strong>冒险，但是不莽</strong>：想做新东西，就得往没把握的地方走，但是风险要先算清楚。不管是下潜到 30 米，还是给我们的液氧火箭做航电电路，我都会一头顾着野心和创意，一头顾着安全和严谨。</p>
+<p><strong>带着大家一起</strong>：工程不是一个人闷头做的事。我当 VEX 机器人社社长的时候，社员多了 25%，还带队打进了全球总决赛。做视频也聚起了 1 万多个粉丝。知识越分享越多，大家一起做，新东西也出得更快。<br></br></p>
+<h3 id="Where-I-Am-Now"><a href="#Where-I-Am-Now" class="headerlink" title="目前的情况："></a>目前的情况：</h3><ul>
+<li><strong>在读</strong>：佐治亚理工大三，电气工程专业，辅修机器人学（GPA：4.00）</li>
+<li><strong>手上的事</strong>：<ul>
+<li>佐治亚理工液体火箭队 YJSP（Yellow Jacket Space Program）航电可靠性负责人，之前是硬件在环（HITL）责任工程师</li>
+<li>RoboRambler（RoboMaster 战队）电控组长</li>
+<li>Laboratory for Emerging Devices and Circuits 本科生研究员</li>
+<li>Firsthand 的作者和维护者，一套给 AI agent 用的开源台架仪器工具（PyPI 上有 3 个包）</li>
+</ul>
+</li>
+<li><strong>实习</strong>：国电南京自动化，嵌入式硬件与精密计量工程实习生（2026 年夏天）：设计了一块 8 通道隔离加热板，现在已经在试产；固件和协议也是我写的，公司加热测试仪的 64 个通道全靠这套东西跑</li>
+<li><strong>技术方向</strong>：<ul>
+<li>模拟电路设计（运放、精密和高速 ADC&#x2F;DAC 系统）</li>
+<li>电力电子（buck-boost、功率级）</li>
+<li>FPGA 开发（Verilog HDL，Zynq-7000&#x2F;UltraScale+ 平台）</li>
+<li>PCB layout（Altium Designer，2 到 10 层混合信号板）</li>
+<li>嵌入式系统（Arm 和 TI C2000 单片机、FreeRTOS）</li>
+</ul>
+</li>
+<li><strong>潜水</strong>：PADI 名仕潜水员，50 多次开放水域潜水，珊瑚保护专长</li>
+<li><strong>做视频</strong>：B 站 100 万+ 播放、1 万+ 粉丝，水月雨签约产品评测</li>
+<li><strong>最近的成绩</strong>：<ul>
+<li>IEEE Robotech 2026 黑客松第 1 名（电子总工程师）</li>
+<li>佐治亚理工 InVenture Prize 2026：µCHIMERA 拿到 $1,000 种子资金（总工程师兼创始人）</li>
+<li>VEX 亚太区机器人锦标赛一等奖，晋级全球总决赛</li>
+</ul>
+</li>
+<li><strong>作品和合作</strong>：Super FDA 和 Dumbbell Lite 放大器的设计者（卖出 12 台）；签约技术视频博主</li>
+</ul>
+<h3 id="Current-Focus"><a href="#Current-Focus" class="headerlink" title="最近在忙的："></a>最近在忙的：</h3><p>手上同时开着好几个项目，都挺让我兴奋的：</p>
+<ul>
+<li><strong><a href="/zh/2026/11/08/project-firsthand/">Firsthand</a></strong>：三个开源工具，让 AI agent 通过命令行程序和 MCP（AI agent 调用工具的一种标准方式）来控制我的示波器、万用表和电源。示波器的 USB 3 协议是我逆向出来的，所以每秒 2 亿个采样点可以直接送进 agent 自己写的脚本里。</li>
+<li>YJSP 的<strong>火箭航电</strong>：我现在是航电可靠性负责人，正在设计一台坠毁了数据也能保住的飞行数据记录仪，也就是黑匣子。之前当 HITL 责任工程师的时候，我把 <a href="/zh/2026/03/16/project-hitl/">HITL 系统</a>从原理图一路做到了焊好的 6 层混合信号 PCB。它围着飞行航电跑一个 10 kHz 的闭环，假装自己是整枚火箭，34 路模拟通道顶替的就是火箭上的传感器和阀门。现在它是队里的 CI 测试台。</li>
+<li>RoboRambler 的<strong>机器人电路</strong>：一个 25 A 双向超级电容变换器，电流环跑在 TI C2000 单片机上，每个开关周期算一次，也就是 250 kHz；一个<a href="/zh/2026/04/05/project-usb-can-uart/">带四路 CAN 和三路 UART 的 USB hub</a>；还有一块 10 层的控制板（Zynq FPGA 加 C2000，还在设计），打算在 FPGA 上跑强化学习的运动策略。</li>
+<li>Laboratory for Emerging Devices and Circuits 的<strong>铁电电容读出</strong>：28 nm 芯片上有飞法级的铁电电容（nvCap）阵列，我做的是怎么在微秒级的时间里把电容读出来，而且是非破坏性的。</li>
+</ul>
+<p>今年早些时候我还设计了 <a href="/zh/2026/01/15/project-uChimera/">µCHIMERA</a>，一个可以叠起来的能量采集器，给不带电池的可穿戴设备用，太阳能、温差、压电三种输入都能接。</p>
+<div class="about-flex-row">
+  <a href="/zh/2026/11/08/project-firsthand/"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="(max-width: 768px) 50vw, 400px" style="background:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkABABoJaACdAD6DfFimREAAOAtmksdXM3cQdCXHuVXPB1kHxF2IkjD3w1YtXYqkkrUi9IxlIo4kxcbkd5rpT2QRxUxDtICBGgAAAA=) center/cover" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" alt="Firsthand 的工作台：电源、万用表、电子负载和示波器" loading='lazy'></a>
+  <a href="/zh/2026/01/15/project-uChimera/"><img decoding="async" width="1920" height="1080" srcset="/pics/stacked-d2c69b60a4-400.webp 400w, /pics/stacked-d2c69b60a4-800.webp 800w, /pics/stacked-d2c69b60a4-1280.webp 1280w, /pics/stacked-d2c69b60a4-1920.webp 1920w" sizes="(max-width: 768px) 50vw, 400px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJbACxB1/AqdqyL/gAP7s9Tre1/G2ku4/vIEdsMjze4YirCClnUAGe8cMOlC+e3GuxmSxVNuvAM4XMihzIbG51iNMycilbkAAAA==) center/cover" src="/2026/01/15/project-uChimera/Stacked.jpg" alt="叠起来的 µCHIMERA 能量采集器" loading='lazy'></a>
+</div>
+<p style="text-align: center; font-style: italic;">Firsthand 的工作台（左）和叠起来的 µCHIMERA（右）</p>
+
+<p>不过比起哪一个具体的项目，我更想做的是给长期目标打好底子：<strong>开一家自己的音频电子公司，让烧友和专业人士都用得上实验室级的性能</strong>。这也是那次和水月雨 CEO 聊完以后，我一直想做的事。<br></br></p>
+<h2 id="The-Road-Ahead"><a href="#The-Road-Ahead" class="headerlink" title="接下来"></a>接下来</h2><p>在佐治亚理工读书，我经常会想起音响店里的那个下午，我想做大家都用得上的好东西，就是从那时候开始的。不管是凌晨 3 点还在调 FPGA 时序，带着黑客松的队伍硬啃一个难做的项目，还是在计划下一次潜水，我心里想的都是同一句话：</p>
+<blockquote>
+<p><strong>“潜水也好，做实验也好，别的什么事也好，可能出岔子的地方都太多了。但是可能碰上的好事也很多。”</strong></p>
+</blockquote>
+<p><strong>算清楚了的险，值得冒。熬的那些夜，也值得。说到底，做工程不只是解决技术问题，还要把原来够不着的东西变得够得着，把想做的事真的做出来，让别人看了也想动手试试。</strong></p>
+<hr>
+<p><em>想看更多技术内容？去翻翻我的<a href="/zh/categories/Technical-Projects/">技术项目</a>，或者<a href="/zh/resume/">下载我的简历</a></em></p>
+<p><em>想知道电路背后的故事？都在<a href="/zh/categories/Stories-Writing/">随笔</a>里</em></p>
+<p><em>想看最近在弄什么，还有短一点的技术记录？去看<a href="/zh/categories/Tech-Notes/">技术笔记</a></em></p>
+</div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#The-Sound-of-Innovation"><span class="toc-number">1.</span> <span class="toc-text">从听个响说起</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#The-Moment-Everything-Changed"><span class="toc-number">1.1.</span> <span class="toc-text">音响店里的那个下午</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Late-Night-Workshop"><span class="toc-number">1.1.1.</span> <span class="toc-text">半夜开工的卧室</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#An-Unexpected-Connection"><span class="toc-number">1.1.2.</span> <span class="toc-text">测评测出来的缘分</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Calculated-Risks-Meaningful-Rewards"><span class="toc-number">1.2.</span> <span class="toc-text">险可以冒，但是要先算清楚</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Thirty-Meters-Down"><span class="toc-number">1.2.1.</span> <span class="toc-text">水下三十米</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#What-Drives-Me"><span class="toc-number">1.3.</span> <span class="toc-text">我为什么做这些</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#My-Engineering-Philosophy"><span class="toc-number">1.3.1.</span> <span class="toc-text">我做工程的几条原则：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Where-I-Am-Now"><span class="toc-number">1.3.2.</span> <span class="toc-text">目前的情况：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Current-Focus"><span class="toc-number">1.3.3.</span> <span class="toc-text">最近在忙的：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-Road-Ahead"><span class="toc-number">1.4.</span> <span class="toc-text">接下来</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/zh/categories/Tech-Notes/"><span class="card-category-list-name">技术笔记</span><span class="card-category-list-count">6</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/zh/categories/Technical-Projects/"><span class="card-category-list-name">技术项目</span><span class="card-category-list-count">5</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/zh/categories/Stories-Writing/"><span class="card-category-list-name">随笔</span><span class="card-category-list-count">6</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/zh/tags/Servo-Control/" style="font-size: 1.1em; color: #999">舵机控制</a> <a href="/zh/tags/Signal-Analyzer/" style="font-size: 1.3em; color: #99a1ac">信号分析仪</a> <a href="/zh/tags/PCB-Design/" style="font-size: 1.5em; color: #99a9bf">PCB 设计</a> <a href="/zh/tags/DAC/" style="font-size: 1.1em; color: #999">DAC</a> <a href="/zh/tags/Arduino/" style="font-size: 1.1em; color: #999">Arduino</a> <a href="/zh/tags/Robotics/" style="font-size: 1.2em; color: #999da3">机器人</a> <a href="/zh/tags/CAN-Bus/" style="font-size: 1.1em; color: #999">CAN 总线</a> <a href="/zh/tags/Identity/" style="font-size: 1.1em; color: #999">自我认同</a> <a href="/zh/tags/Open-Source/" style="font-size: 1.1em; color: #999">开源</a> <a href="/zh/tags/HDMI/" style="font-size: 1.1em; color: #999">HDMI</a> <a href="/zh/tags/Energy-Harvesting/" style="font-size: 1.1em; color: #999">能量采集</a> <a href="/zh/tags/MCP/" style="font-size: 1.2em; color: #999da3">MCP</a> <a href="/zh/tags/Audio-Engineering/" style="font-size: 1.1em; color: #999">音频工程</a> <a href="/zh/tags/AI-Agents/" style="font-size: 1.2em; color: #999da3">AI agent</a> <a href="/zh/tags/RoboMaster/" style="font-size: 1.2em; color: #999da3">RoboMaster</a> <a href="/zh/tags/Leadership/" style="font-size: 1.1em; color: #999">领导力</a> <a href="/zh/tags/Testing/" style="font-size: 1.2em; color: #999da3">测试</a> <a href="/zh/tags/Quick-Note/" style="font-size: 1.4em; color: #99a5b6">随手记</a> <a href="/zh/tags/Hackathon/" style="font-size: 1.1em; color: #999">黑客松</a> <a href="/zh/tags/Entrepreneurship/" style="font-size: 1.1em; color: #999">创业</a> <a href="/zh/tags/Analog-Design/" style="font-size: 1.1em; color: #999">模拟电路</a> <a href="/zh/tags/Embedded-Systems/" style="font-size: 1.4em; color: #99a5b6">嵌入式</a> <a href="/zh/tags/Retro-Computing/" style="font-size: 1.1em; color: #999">老电脑</a> <a href="/zh/tags/Vintage-Hardware/" style="font-size: 1.1em; color: #999">老硬件</a> <a href="/zh/tags/Power-Electronics/" style="font-size: 1.3em; color: #99a1ac">电力电子</a> <a href="/zh/tags/Medical-Devices/" style="font-size: 1.1em; color: #999">医疗设备</a> <a href="/zh/tags/ESP32/" style="font-size: 1.1em; color: #999">ESP32</a> <a href="/zh/tags/Engineering/" style="font-size: 1.2em; color: #999da3">工程</a> <a href="/zh/tags/Reflection/" style="font-size: 1.5em; color: #99a9bf">感想</a> <a href="/zh/tags/Zynq/" style="font-size: 1.1em; color: #999">Zynq</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span><a class="card-more-btn" href="/zh/archives/"
+            title="查看更多">
+            <i class="fas fa-angle-right"></i>
+          </a></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/12/">
+            <span class="card-archive-list-date">
+              2026 年 12 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/11/">
+            <span class="card-archive-list-date">
+              2026 年 11 月
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/04/">
+            <span class="card-archive-list-date">
+              2026 年 4 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/03/">
+            <span class="card-archive-list-date">
+              2026 年 3 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/02/">
+            <span class="card-archive-list-date">
+              2026 年 2 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/01/">
+            <span class="card-archive-list-date">
+              2026 年 1 月
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2025/09/">
+            <span class="card-archive-list-date">
+              2025 年 9 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2025/08/">
+            <span class="card-archive-list-date">
+              2025 年 8 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">17</div></div><div class="webinfo-item"><div class="item-name">本站总字数 :</div><div class="item-count">32167</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-24T05:34:22.906Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

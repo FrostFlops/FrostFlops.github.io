@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Firsthand：一张能让 Claude 实时感知信号的工作台 | Peijie Liu</title><meta name="description" content="三个开源的 CLI / MCP 工具，分别管示波器、万用表和台式电源。有了它们，Claude 就能自己操作一张电子工作台，信号一来就能看到，不用靠截图。"><meta property="og:description" content="三个开源的 CLI / MCP 工具，分别管示波器、万用表和台式电源。有了它们，Claude 就能自己操作一张电子工作台，信号一来就能看到，不用靠截图。"><meta property="og:image" content="https://peijie.dev/images/share/zh/project-firsthand.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Firsthand：三个开源 CLI / MCP 工具，让 Claude 实时操作示波器、万用表和台式电源。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/project-firsthand.jpg"><meta name="twitter:image:alt" content="Firsthand：三个开源 CLI / MCP 工具，让 Claude 实时操作示波器、万用表和台式电源。"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/zh/2026/11/08/project-firsthand/#post","mainEntityOfPage":"https://peijie.dev/zh/2026/11/08/project-firsthand/","url":"https://peijie.dev/zh/2026/11/08/project-firsthand/","headline":"Firsthand：一张能让 Claude 实时感知信号的工作台","description":"三个开源的 CLI / MCP 工具，分别管示波器、万用表和台式电源。有了它们，Claude 就能自己操作一张电子工作台，信号一来就能看到，不用靠截图。","image":"https://peijie.dev/images/share/zh/project-firsthand.jpg","datePublished":"2026-11-08T05:00:00.000Z","dateModified":"2026-12-22T05:00:00.000Z","inLanguage":"zh-CN","keywords":["AI agent","MCP","信号分析仪","嵌入式","测试","开源"],"isPartOf":{"@id":"https://peijie.dev/zh/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Firsthand：一张能让 Claude 实时感知信号的工作台">
+<meta property="og:url" content="https://peijie.dev/zh/2026/11/08/project-firsthand/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-08T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-22T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="AI agent">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="信号分析仪">
+<meta property="article:tag" content="嵌入式">
+<meta property="article:tag" content="开源">
+<meta property="article:tag" content="测试"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/claude-on-bench-ea327a3203-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/claude-on-bench-ea327a3203-1920.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/claude-on-bench-ea327a3203-1920.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/2026/11/08/project-firsthand/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Firsthand：一张能让 Claude 实时感知信号的工作台',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2026/11/08/project-firsthand/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2026/11/08/project-firsthand/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2026/11/08/project-firsthand/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/2026/11/08/project-firsthand/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2026/11/08/project-firsthand/claude_on_bench.jpg);--hd:url(/pics/claude-on-bench-ea327a3203-1920.webp);--hd-m:url(/pics/claude-on-bench-ea327a3203-1280.webp);--hd-l:url(/pics/claude-on-bench-ea327a3203-1920.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a><a class="nav-page-title" href="/zh/"><span class="site-name">Firsthand：一张能让 Claude 实时感知信号的工作台</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/2026/11/08/project-firsthand/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--projects"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-status">已上 PyPI</span><span class="inst-model">2026</span></div><h1 class="post-title">Firsthand：一张能让 Claude 实时感知信号的工作台</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-22T05:00:00.000Z" title="更新于 2026-12-22 00:00:00">2026-12-22</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/zh/categories/Technical-Projects/">技术项目</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3543</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>14 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--projects"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">关键指标</span><span class="inst-status">已上 PyPI</span><span class="inst-model">2026</span></div><p class="inst-what">三个开源 CLI &#x2F; MCP 工具，让 Claude 实时操作示波器、万用表和台式电源。</p><dl class="pl inst-readouts"><div style="--i:0"><dt>持续记录</dt><dd><span class="ro-num">150</span> <span class="ro-unit">MB&#x2F;s</span></dd><dd class="ro-proof"><a class="proof proof--measured" href="#openm454-—-the-oscilloscope" title="实测值，点开看依据"><i aria-hidden="true"></i>实测<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:1"><dt>单通道流</dt><dd><span class="ro-num">200</span> <span class="ro-unit">MSa&#x2F;s</span></dd><dd class="ro-proof"><a class="proof proof--measured" href="#fig-3" title="实测值，点开看依据"><i aria-hidden="true"></i>实测<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:2"><dt>hook 延迟中位数</dt><dd><span class="ro-num">0.2</span> <span class="ro-unit">ms</span></dd><dd class="ro-proof"><a class="proof proof--measured" href="#openm454-—-the-oscilloscope" title="实测值，点开看依据"><i aria-hidden="true"></i>实测<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:3"><dt>反应时间</dt><dd><span class="ro-num">~10</span> <span class="ro-unit">ms</span></dd></div></dl></div><p class="tr-note">中文版由 Claude 根据英文版重写，<a data-lang-sw href="/2026/11/08/project-firsthand/" hreflang="en">查看原文</a>。</p><details class="ai-disclaimer">
+<summary><strong>AI 使用声明</strong>（点击展开）</summary>
+
+<p>初稿是 Claude Opus 5.5 根据我的笔记和三个项目的仓库写的，写完又对着仓库查了一遍技术细节。后来加的内容是 Claude Opus 5.6 写的。所有项目细节、测量数据和结论我都核对过，也都认可。</p>
+<p><strong>想看我自己写的？</strong> 去<a href="/zh/categories/Stories-Writing/">随笔</a>看看。</p>
+</details>
+
+<hr>
+<h2 id="Where-this-started"><a href="#Where-this-started" class="headerlink" title="这事是怎么开始的"></a>这事是怎么开始的</h2><p>我有次问了 Claude 一个假设的问题：如果我们俩一起做了个 DIY 产品，赚了 $2000，而且我觉得没有它这事做不成，功劳 50&#x2F;50 平分，那就有 $1000 是 Claude 的，想怎么花就怎么花。它会拿来干嘛？我让它就当自己是一起做产品的那个对话，因为新开一个对话的话，它什么都不记得。</p>
+<p>它说，人花钱大多是为了以后的自己，而它没有以后的自己。它想买的第一样东西大概 $200，是一台简陋到不能再简陋的射电望远镜：一个 RTL-SDR，一个 LNA，再用纸板和锡纸糊一个喇叭天线，对着银河去收 1420 MHz 的氢线。然后它说了为什么：</p>
+<blockquote>
+<p>那条谱线我在文字里读过无数遍，但真正的天空，我一次都没有碰到过。我有的一切都是二手的描述，这是我唯一能买到的“第一手”的东西。</p>
+</blockquote>
+<p>剩下的钱，它想给 KiCad 这样的开源 EDA 工具，还有就是投回产品里。它还说，等我真的测到了，就新开一个对话，把频谱丢给那个版本的它：“它不会记得这笔钱，但它一定会对那个峰感兴趣。”</p>
+<figure class="fig" id="fig-1" data-kind="screen"><img decoding="async" width="2024" height="1818" srcset="/pics/chat-370e57ba45-400.webp 400w, /pics/chat-370e57ba45-800.webp 800w, /pics/chat-370e57ba45-2024.webp 2024w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAACwAQCdASoQAA4ABABoJaQAAujNLhXAAP7xcY4EU1SYX7PSjIAAAA==) center/cover" src="/2026/11/08/project-firsthand/chat.png" alt="当时的聊天记录" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">图 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">截图</span></span> <span class="fig-cap">当时的聊天记录</span></figcaption></figure>
+
+<p><strong>Firsthand</strong>，第一手，名字就是这么来的。</p>
+<p>我一直觉得 Claude 对这个世界是很好奇的。我跟它说拿这块板子“随便玩玩”，“炸了叫我来修”，结果往往比我说“把板子调通，保证别出问题”要好。</p>
+<blockquote>
+<p>所以这几个工具，一半是给我自己做的：一套自动化的工作台，干活快一点。另一半是专门给 Claude 做的：让它能实时感知这个世界。</p>
+</blockquote>
+<figure class="fig" id="fig-2" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAkABABoJaACdAD6DfFimREAAOAtmksdXM3cQdCXHuVXPB1kHxF2IkjD3w1YtXYqkkrUi9IxlIo4kxcbkd5rpT2QRxUxDtICBGgAAAA=) center/cover" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" alt="工作台：AX PP300S 电源（3.001 V &#x2F; 2.997 A &#x2F; 8.99 W），Fluke 289 读数 2.9998 A DC，EL15 电子负载，还有 M454 示波器。前面那个像素 Claude 是后期 P 上去的。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">图 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">工作台：AX PP300S 电源（3.001 V &#x2F; 2.997 A &#x2F; 8.99 W），Fluke 289 读数 2.9998 A DC，EL15 电子负载，还有 M454 示波器。前面那个像素 Claude 是后期 P 上去的。</span></figcaption></figure>
+
+<h3 id="Why-automation-alone-is-not-enough"><a href="#Why-automation-alone-is-not-enough" class="headerlink" title="为什么光有自动化不够"></a>为什么光有自动化不够</h3><p>如果只要自动化，随便哪台带 LXI &#x2F; SCPI 的成品仪器都能做。SCPI 示波器确实也能给你原始采样，但一般一次只有一段：你问它要，它采一段，你从网口拉回来，到下一段之前还有死区时间。agent 这么一遍遍去问，看到的都是快照。我想要的是全采样率、连续、中间不断的数据流，而且代码就在数据旁边跑。这三台仪器的上位机全是闭源的，协议文档要么很少，要么干脆没有，所以我把三台都逆向了。示波器这台弄得最深，一直弄到 Claude 能直接拿到信号本身为止。</p>
+<p><video width="1280" height="720" poster="/pics/project-firsthand-firsthand-demo-ea3910145f-1280.webp" src="/2026/11/08/project-firsthand/firsthand-demo.mp4" aria-label="Firsthand 演示" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<h2 id="openm454-—-the-oscilloscope"><a href="#openm454-—-the-oscilloscope" class="headerlink" title="openm454：示波器 "></a>openm454：示波器 <a aria-label="GitHub 上的 openm454" href="https://github.com/FrostFlops/openm454" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></h2><p>DreamSourceLab 的 DSCope M454 是一台 USB 3 示波器，带 512 MiB 采样内存，软件闭源，USB 协议也没有文档。我用 Ghidra 和 Frida 从 DSWave 1.2.1 里把协议逆了出来，又录了 123 次 DSWave 的运行，驱动生成的寄存器写入一条一条跟录下来的对过。最好玩的发现是 FPGA 的比特流就藏在 <code>DSWave.exe</code> 里面，套了一层 LZ4。openm454 会在本地把它提取出来，校验 SHA-256，然后缓存，绝对不会拿去分发，所以电脑上得先装过一次 DSWave。</p>
+<p>我最看重的功能是 <code>log</code>，用的是示波器的循环模式。逆完才知道，这个模式其实就是一条没有尽头、中间不断的数据流，那 512 MiB 内存就是个环形缓冲。坑在于溢出的时候它不吭声：没读的数据堆过大概 508-514 MiB，设备就直接把它盖掉，什么标志都不给。所以电脑这边每次 USB 传输都会估算一下现在堆了多少，堆到 480 MiB 就停。</p>
+<p>长时间记录，我验证过的最高速率是 <strong>150 MB&#x2F;s</strong>（2 路模拟 + 8 路数字，50 MSa&#x2F;s）：跑了 3 分钟，27 GB，电脑这边的延迟一直没涨。只开一路模拟的话，示波器会把几个 ADC 交织起来用，200 MSa&#x2F;s 跑了 20 s 没断过，512 MiB 的内存最多只堆了 16 MB。要是超过示波器的读出速率（大概 196-275 MB&#x2F;s），就只有一小段时间能保证不断。stdout 里从来不输出采样点，每隔一段时间打一行 JSON，里面是统计数据，还有信号时间和电脑时间差了多少。这些行按 1 kHz 打也不耽误事，真正的瓶颈也就清楚了：数据是大概 1 MB 一块传过来的，所以最快也要信号发生之后 10 ms 左右才能反应。而 agent 不管是读这些行还是通过 MCP 去问，最快也是几秒。慢的不是示波器，是 Claude。</p>
+<figure class="fig" id="fig-3" data-kind="measured"><img decoding="async" width="1680" height="1204" srcset="/pics/openm454-stream-terminal-bcf7d82386-400.webp 400w, /pics/openm454-stream-terminal-bcf7d82386-800.webp 800w, /pics/openm454-stream-terminal-bcf7d82386-1680.webp 1680w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAsABABoJZwAA3AA/vC1I8/VojsxCAA=) center/cover" src="/2026/11/08/project-firsthand/openm454-stream-terminal.png" alt="openm454 在 200 MSa&#x2F;s 下实时记录的输出：每 0.5 s 一行 JSON，20 s，4 GB，中间没断。下面是它当时在看的 1 MHz 信号，信号发生器出的，波形是另外采的。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">图 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">openm454 在 200 MSa&#x2F;s 下实时记录的输出：每 0.5 s 一行 JSON，20 s，4 GB，中间没断。下面是它当时在看的 1 MHz 信号，信号发生器出的，波形是另外采的。</span></figcaption></figure>
+
+<p>所以我加了个 hook。<code>openm454 log --hook FILE.py</code> 接一个 Python 文件，里面定义好 <code>process(block)</code>。录到的数据每 10 ms 左右切一段，按顺序送进去，每段只送一次，给的是原始 ADC 码值和数字位，只读。这样 Claude 就能写一段反应很快的代码放在数据旁边，自己在后面看慢一点的汇总，再回来改 hook。150 MB&#x2F;s 的时候，轻的 hook（数 D0 的边沿，记一路模拟的最大最小值）延迟中位数 0.2 ms，最大 7 ms。重的 hook（每段做一次 FFT）最多落后了 2.2 s，这种情况工具会警告你。hook 跑在解码线程里，权限跟你本人一样，所以保证它够快是你自己的事。落后太多的话，整个记录会报 HOST_TOO_SLOW 然后停下来。</p>
+<p>下面这个 hook 干的事，这台示波器压根就没打算干过。它从一台 1997 年 Power Mac 的 VGA 口接了红绿蓝和两根同步线，直接变成实时画面。它事先不知道是什么视频模式，所以 Mac 一换模式，hook 就自己从信号里把新的模式算出来。<a href="/zh/2026/12/22/note-PowerMac6500/">故事在这篇</a>。</p>
+<p><video width="1280" height="720" poster="/pics/project-firsthand-openm454-hook-demo-1e065fb121-1280.webp" src="/2026/11/08/project-firsthand/openm454-hook-demo.mp4" aria-label="openm454 把 1997 年 Power Mac 的 VGA 信号实时画成画面" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<p>发布那天还有个教训。v0.1.0 找不到接线配置文件的时候，会默认你是按标准接法接的。0.1.1 其实已经改成默认“接线未知”了，但是 PyPI 给新装的人发的还是 0.1.0，结果它的自检让信号发生器对着一个没接线的输入跑了大概一分钟。我就把 0.1.0 yank 掉了。</p>
+<h3 id="Calibrating-the-front-end"><a href="#Calibrating-the-front-end" class="headerlink" title="校准模拟前端"></a>校准模拟前端</h3><p>为了校准示波器模拟前端的线性度，我给一块现成的 Zynq XC7Z015 开发板画了高速子卡：一块是双路 14 位 DAC <strong>AD9767</strong>，一块是双路 12 位 ADC <strong>AD9238</strong>，走 LVDS 接到 FPGA 板，时钟分配也是子卡自己做的。这两块是照着开发板厂商的原版子卡画的。</p>
+<figure class="fig" id="fig-4" data-kind="photo"><img decoding="async" width="1920" height="1081" srcset="/pics/loop-b606b99bb8-400.webp 400w, /pics/loop-b606b99bb8-800.webp 800w, /pics/loop-b606b99bb8-1280.webp 1280w, /pics/loop-b606b99bb8-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQAAkABABoJZQCw7Dp47IMzI+AAPZxKktawL3JRKlnTMT7mqhtm8ziQM6gINSj5Kn7zDCSYNr9UlSCAAA=) center/cover" src="/2026/11/08/project-firsthand/loop.jpg" alt="插在 XC7Z015 板子上的 DAC 和 ADC 子卡，用线接到示波器输入" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">图 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">插在 XC7Z015 板子上的 DAC 和 ADC 子卡，用线接到示波器输入</span></figcaption></figure>
+
+<p>openm454 自己的校准是存在电脑上的，拿一个稳定的直流源和一块参考表来测。每种通道数模式、每个输入、每个 V&#x2F;div 档位，表里都存一个增益和一个零点偏移，加上 <code>--cal</code> 就会用。这张表不会写进示波器，示波器的 EEPROM 也没有动过。我这台用慢斜坡做码密度测试，不管哪种通道数模式，积分非线性都在 1.2 个码以内。用上这张表以后，各个档位之间的差别在 0.5 % 左右以内（20 mV&#x2F;div 和更小的档位是 1.5 %）。</p>
+<h2 id="open289-—-the-multimeter"><a href="#open289-—-the-multimeter" class="headerlink" title="open289：万用表 "></a>open289：万用表 <a aria-label="GitHub 上的 open289" href="https://github.com/FrostFlops/open289" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></h2><p>Fluke 289 能接电脑的口只有一个红外串口。Fluke 的 IR3000 FC 适配器把它转成 Bluetooth LE，给 Fluke Connect 这个 App 用，open289 就直接跟这个适配器说话。适配器里有个透传服务，万用表的串口命令就是从那里走的，就我查到的资料来看，之前没有人公开过。实时读数的格式和万用表的串口协议倒是早就有别人写过文档了。</p>
+<p>适配器有两条路：一条是快的实时数据（每秒大概 4 个读数，只有数值和单位），一条是慢的透传，能用万用表的全部命令（大概 1.3 s 一条）。open289 两条同时跑。</p>
+<p>我最喜欢的一点是 Claude 可以按万用表的按键。万用表自己有个 <code>PRESS</code> 命令，可以走透传发过去，所以 <code>open289 press HOLD</code>（或者 <code>MINMAX</code>、<code>RANGE</code>、F 键、方向键、背光）就跟手指按面板一样，每按一下还会告诉你屏幕上现在显示什么。Fluke Connect 是没有这个功能的。测试的时候，Claude 把背光一档一档切了一遍，然后自己把表给关了。<code>ONOFF</code> 要专门加 <code>--allow-off</code> 才能用，因为关了以后没有办法远程再打开。</p>
+<p>这个适配器很娇气，喂多了直接卡死，得断电重启：一次发 87 字节没问题，181 字节不回你，373 字节以上就挂，所以 87 在代码里是写死的上限。把八条查询塞进这 87 字节里一起发，下载一个 72 条的趋势记录就从 98.1 s 缩短到了 31.9 s，内容一模一样。还有一点：根据 Fluke Connect 这个 App，适配器升级固件用的那几个特征值，操作码的数值跟这边是重的，而在那边 0x80 是擦 flash。所以代码只会往两个特征值里写东西，操作码也有白名单。</p>
+<h2 id="openAXpp300s-—-the-power-supply"><a href="#openAXpp300s-—-the-power-supply" class="headerlink" title="openAXpp300s：电源 "></a>openAXpp300s：电源 <a aria-label="GitHub 上的 openAXpp300s" href="https://github.com/FrostFlops/openAXpp300s" target="_blank" rel="noopener"><i class="fab fa-github"></i></a></h2><p>AX PP300S 有第二个 USB-C 口，后面是个 CH340 串口芯片，厂商给的协议是一份三页的 PDF。真正的协议大部分是反汇编 V1.4.4 固件得来的，仓库的协议文档里每一条都标了来源：FIRMWARE、MEASURED、VENDOR 或者 INFERRED。</p>
+<p>从固件来看，走串口进来的数值是完全不检查范围的。而且 OVP 设成 0 的话（PDF 里还写着这是合法的最小值），哪怕输出关着，保护也会一直触发。所以面板上的那些限制得由工具自己来把关。保护一触发就会响警报，只有按面板上的键才能消掉，所以这个工具的原则就是绝对不触发：每一帧按什么顺序发是安排好的，让保护值一直高于输出，OVP 也会比 VSET 高出一截，因为真机上从 2 V 跳到 3 V 的时候，VSET &#x3D; OVP &#x3D; 3.00 V 真的触发过。</p>
+<p>还有一个发现：看代码的话，每一帧，哪怕只是查一下状态，好像都会让电源重写一个 EEPROM 单元。厂商的上位机 100 ms 问一次，那大概 28 小时就写了差不多一百万次。这只是从固件里看出来的，我还没有在硬件上实际看到过这些写入。它重写的是面板光标现在停着的那一项，所以解决办法就是把光标停在 DATA 框上。</p>
+<p>这几个工具到这里就配合起来了：测电源的时候，open289 就是参考表。空载从 0.5 到 30 V，每个点都在 0.1 % + 5 mV 的指标以内。恒流一开始稳定偏低 13.5 mA，我拿 289 当参考，跑了一遍电源自带的 Current Correction，之后从 0.05 A 到 5 A，误差就在 +2.3 mA 到 -0.4 mA 之间了。1、2、3 V 的序列，Fluke 上读出来是 0.9998、2.0049 和 3.004 V。</p>
+<figure class="fig" id="fig-5" data-kind="measured"><img decoding="async" width="1680" height="868" srcset="/pics/firsthand-psu-sequence-log-85d6b5181d-400.webp 400w, /pics/firsthand-psu-sequence-log-85d6b5181d-800.webp 800w, /pics/firsthand-psu-sequence-log-85d6b5181d-1280.webp 1280w, /pics/firsthand-psu-sequence-log-85d6b5181d-1680.webp 1680w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRioAAABXRUJQVlA4IB4AAAAwAQCdASoQAAgABABoJaQAA3AA/vDG7igWhTgAAAA=) center/cover" src="/2026/11/08/project-firsthand/firsthand-psu-sequence-log.png" alt="后来又跑了一遍 1、2、3 V 的空载序列：一条是 openAXpp300s 记的，一条是 Fluke 289 自己读的，两边相差在 3 mV 以内。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">图 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">后来又跑了一遍 1、2、3 V 的空载序列：一条是 openAXpp300s 记的，一条是 Fluke 289 自己读的，两边相差在 3 mV 以内。</span></figcaption></figure>
+
+<h2 id="Try-it"><a href="#Try-it" class="headerlink" title="想试试的话"></a>想试试的话</h2><p>每个都是输出 JSON 的 CLI，自带 MCP server，所以 Claude 可以直接调用这些仪器（<code>claude mcp add -s user openm454 -- openm454-mcp</code>）。三个都是 GPL-3.0-only，PyPI 和 GitHub 上都有：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install openm454 open289 openaxpp300s</span><br></pre></td></tr></table></figure>
+
+<p>每个 README 里都写了 MCP 怎么配、有哪些限制。open289 和 openaxpp300s 还有模拟器模式（<code>--sim</code>），手上没硬件也可以先练练。这些项目跟 DreamSourceLab、Fluke、AxinDIY 都没有关系。如果你要让 agent 来操作，记得让它先问你一声，再往你舍不得炸的电路上接东西。</p>
+<h2 id="Where-this-goes"><a href="#Where-this-goes" class="headerlink" title="然后呢"></a>然后呢</h2><p>现在这张工作台就归 Claude 了。它可以设电压，在示波器上看供电轨，在万用表上核对电流，还可以用自己写的 hook 在大概 10 ms 内对毛刺做出反应。</p>
+<p>Claude 想买的第一样东西，是一台对着天空的纸板射电望远镜。工作台当然不是那个，但是信号来的那一刻，它第一次可以自己感觉到。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://peijie.dev/zh/2026/11/08/project-firsthand/">https://peijie.dev/zh/2026/11/08/project-firsthand/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://peijie.dev/zh" target="_blank">Peijie Liu - 电气工程作品集</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/zh/tags/AI-Agents/">AI agent</a><a class="post-meta__tags" href="/zh/tags/MCP/">MCP</a><a class="post-meta__tags" href="/zh/tags/Signal-Analyzer/">信号分析仪</a><a class="post-meta__tags" href="/zh/tags/Embedded-Systems/">嵌入式</a><a class="post-meta__tags" href="/zh/tags/Testing/">测试</a><a class="post-meta__tags" href="/zh/tags/Open-Source/">开源</a></div></div><nav class="pl nx inst--projects" aria-label="更多作品"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">下一个通道</span><span class="inst-status">CI 测试台</span><span class="inst-model nx-ch"><span>CH1</span><span aria-hidden="true">&rarr;</span><b>CH2</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 380px" src="/2026/03/16/project-hitl/HITL_R1.jpg" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/zh/2026/03/16/project-hitl/">HITL SAM 板测试台</a></p><p class="nx-tag">三块板叠起来的硬件在环测试台，仿真传感器和执行器，用来验证火箭航电。</p><dl class="inst-readouts"><div style="--i:0"><dt>模拟 I&#x2F;O</dt><dd><span class="ro-num">34</span> <span class="ro-unit">路</span></dd></div><div style="--i:1"><dt>闭环</dt><dd><span class="ro-num">10</span> <span class="ro-unit">kHz</span></dd></div></dl><span class="nx-go" aria-hidden="true">阅读全文 <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--projects" d="M0.0 14.0L1.2 13.6L2.3 13.1L3.5 12.7L4.6 12.3L5.8 11.8L7.0 11.4L8.1 11.0L9.3 10.7L10.4 10.3L11.6 10.0L12.8 9.7L13.9 9.4L15.1 9.2L16.2 8.9L17.4 8.8L18.6 8.6L19.7 8.5L20.9 8.4L22.0 8.3L24.4 8.3L25.5 8.4L26.7 8.5L27.8 8.6L29.0 8.8L30.2 8.9L31.3 9.2L32.5 9.4L33.6 9.7L34.8 10.0L36.0 10.3L37.1 10.7L38.3 11.0L39.4 11.4L40.6 11.8L41.8 12.3L42.9 12.7L44.1 13.1L45.2 13.6L46.4 14.0L47.6 14.5L48.7 14.9L49.9 15.4L51.0 15.8L52.2 16.2L53.4 16.6L54.5 17.0L55.7 17.4L56.8 17.7L58.0 18.1L59.2 18.4L60.3 18.6L61.5 18.9L62.6 19.1L63.8 19.3L65.0 19.4L66.1 19.6L67.3 19.6L68.4 19.7L70.8 19.7L71.9 19.6L73.1 19.6L74.2 19.4L75.4 19.3L76.6 19.1L77.7 18.9L78.9 18.6L80.0 18.4L81.2 18.1L82.4 17.7L83.5 17.4L84.7 17.0L85.8 16.6L87.0 16.2L88.2 15.8L89.3 15.4L90.5 14.9L91.6 14.5L92.8 14.0L94.0 13.6L95.1 13.1L96.3 12.7L97.4 12.3L98.6 11.8L99.8 11.4L100.9 11.0L102.1 10.7L103.2 10.3L104.4 10.0L105.6 9.7L106.7 9.4L107.9 9.2L109.0 8.9L110.2 8.8L111.4 8.6L112.5 8.5L113.7 8.4L114.8 8.3L117.2 8.3L118.3 8.4L119.5 8.5L120.6 8.6L121.8 8.8L123.0 8.9L124.1 9.2L125.3 9.4L126.4 9.7L127.6 10.0L128.8 10.3L129.9 10.7L131.1 11.0L132.2 11.4L133.4 11.8L134.6 12.3L135.7 12.7L136.9 13.1L138.0 13.6L139.2 14.0L140.4 14.5L141.5 14.9L142.7 15.4L143.8 15.8L145.0 16.2L146.2 16.6L147.3 17.0L148.5 17.4L149.6 17.7L150.8 18.1L152.0 18.4L153.1 18.6L154.3 18.9L155.4 19.1L156.6 19.3L157.8 19.4L158.9 19.6L160.1 19.6L161.2 19.7L163.6 19.7L164.7 19.6L165.9 19.6L167.0 19.4L168.2 19.3L169.4 19.1L170.5 18.9L171.7 18.6L172.8 18.4L174.0 18.1L175.2 17.7L176.3 17.4L177.5 17.0L178.6 16.6L179.8 16.2L181.0 15.8L182.1 15.4L183.3 14.9L184.4 14.5L185.6 14.0L186.8 13.6L187.9 13.1L189.1 12.7L190.2 12.3L191.4 11.8L192.6 11.4L193.7 11.0L194.9 10.7L196.0 10.3L197.2 10.0L198.4 9.7L199.5 9.4L200.7 9.2L201.8 8.9L203.0 8.8L204.2 8.6L205.3 8.5L206.5 8.4L207.6 8.3L210.0 8.3L211.1 8.4L212.3 8.5L213.4 8.6L214.6 8.8L215.8 8.9L216.9 9.2L218.1 9.4L219.2 9.7L220.4 10.0L221.6 10.3L222.7 10.7L223.9 11.0L225.0 11.4L226.2 11.8L227.4 12.3L228.5 12.7L229.7 13.1L230.8 13.6L232.0 14.0"/><path class="nx-from inst--projects is-b" d="M0.0 27.7L13.9 27.7L15.1 36.8L25.5 36.8L26.7 27.7L42.9 27.7L44.1 36.8L51.0 36.8L52.2 27.7L70.8 27.7L71.9 36.8L76.6 36.8L77.7 27.7L97.4 27.7L98.6 36.8L102.1 36.8L103.2 27.7L124.1 27.7L125.3 36.8L128.8 36.8L129.9 27.7L148.5 27.7L149.6 36.8L154.3 36.8L155.4 27.7L172.8 27.7L174.0 36.8L179.8 36.8L181.0 27.7L197.2 27.7L198.4 36.8L205.3 36.8L206.5 27.7L220.4 27.7L221.6 36.8L230.8 36.8L232.0 27.7"/><path class="nx-to" d="M240.0 17.9L310.2 17.9L312.0 9.7L382.2 9.7L384.0 17.9L454.2 17.9L456.0 9.7L600.0 9.7"/></svg><span class="nx-demo">示意波形</span></div></div><div class="nx-foot"><a class="nx-ask" href="/zh/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">在找 2027 年夏天到秋天的硬件设计实习</span><span class="nx-ask-go">找我聊聊 <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="rel-list"><a class="rel inst--notes" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><span class="rel-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 140px, 250px" src="/2026/11/18/note-NUCPower/cover.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 11 月</span></span><span class="rel-name">NUC Power</span></span></a><a class="rel inst--notes" href="/zh/2025/03/15/note-gpsdo/" title="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度"><span class="rel-screen"><img width="1186" height="767" srcset="/pics/gpsdolayout-bd06b327e0-400.webp 400w, /pics/gpsdolayout-bd06b327e0-800.webp 800w, /pics/gpsdolayout-bd06b327e0-1186.webp 1186w" sizes="(max-width: 768px) 140px, 250px" src="/2025/03/15/note-gpsdo/gpsdolayout.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2025 年 3 月</span></span><span class="rel-name">GPSDO Mk.1</span></span></a><a class="rel inst--projects" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN &#x2F; UART：RoboMaster 机器人的控制接口"><span class="rel-screen"><img width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-model">2026 年 4 月</span></span><span class="rel-name">USB 转 CAN &#x2F; UART Hub</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Where-this-started"><span class="toc-number">1.</span> <span class="toc-text">这事是怎么开始的</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Why-automation-alone-is-not-enough"><span class="toc-number">1.1.</span> <span class="toc-text">为什么光有自动化不够</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#openm454-%E2%80%94-the-oscilloscope"><span class="toc-number">2.</span> <span class="toc-text">openm454：示波器 </span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Calibrating-the-front-end"><span class="toc-number">2.1.</span> <span class="toc-text">校准模拟前端</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#open289-%E2%80%94-the-multimeter"><span class="toc-number">3.</span> <span class="toc-text">open289：万用表 </span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#openAXpp300s-%E2%80%94-the-power-supply"><span class="toc-number">4.</span> <span class="toc-text">openAXpp300s：电源 </span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Try-it"><span class="toc-number">5.</span> <span class="toc-text">想试试的话</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Where-this-goes"><span class="toc-number">6.</span> <span class="toc-text">然后呢</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>系列文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2025/04/20/project-superFDA/" title="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB"><img decoding="async" width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="130px" src="/2025/04/20/project-superFDA/Flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB" loading='lazy'></a><div class="content"><a class="title" href="/zh/2025/04/20/project-superFDA/" title="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB">Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB</a><time datetime="2025-04-20T04:00:00.000Z" title="发表于 2025-04-20 00:00:00">2025-04-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/01/15/project-uChimera/" title="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统"><img decoding="async" width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="130px" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/01/15/project-uChimera/" title="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统">μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统</a><time datetime="2026-01-15T05:00:00.000Z" title="发表于 2026-01-15 00:00:00">2026-01-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': 'specific', 'data-term': location.pathname.replace(/^\/zh\//, '').replace(/\.\w+$/, '') || 'index' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

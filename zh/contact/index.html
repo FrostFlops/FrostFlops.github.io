@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>联系 | Peijie Liu</title><meta name="description" content="新项目、合作都可以聊，单纯聊聊技术也行。"><meta property="og:description" content="新项目、合作都可以聊，单纯聊聊技术也行。"><meta property="og:title" content="联系"><meta property="og:image" content="https://peijie.dev/images/share/zh/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peijie Liu - 电气工程作品集"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/default.jpg"><meta name="twitter:image:alt" content="Peijie Liu - 电气工程作品集"><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peijie.dev/zh/contact/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:modified_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="电气工程, 佐治亚理工, 模拟电路, FPGA, 机器人, PCB 设计, 音响发烧友, DIY"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/background-8b1dcb6135-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/background-8b1dcb6135-1920.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/background-8b1dcb6135-2560.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/contact/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '联系',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/contact/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/contact/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/contact/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/contact/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="page type-contact" id="body-wrap"><header class="not-home-page fixed" id="page-header" style="background-image: url(/images/background.png);--hd:url(/pics/background-8b1dcb6135-1920.webp);--hd-m:url(/pics/background-8b1dcb6135-1280.webp);--hd-l:url(/pics/background-8b1dcb6135-2560.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/contact/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><div class="inst-bar np-kicker"><span class="inst-led" aria-hidden="true"></span><span class="np-path">peijie.dev <i aria-hidden="true">/</i> contact</span></div><h1 id="site-title">联系</h1></div></header><main tabindex="-1" class="layout hide-aside" id="content-inner"><div id="page"><div class="container" id="article-container"><div class="pl ct" data-ct data-tz="America&#x2F;New_York" data-place="亚特兰大"><header class="ct-top"><div class="ct-hello"><p class="eyebrow">联系我 · 频道开着</p><h2 class="ct-title">来聊聊！</h2><p class="ct-intro">新项目、合作都可以聊，单纯聊聊工程和技术我也很乐意。下面随便挑一个方式找我就行！</p></div><section class="ct-panel ct-link" aria-labelledby="ct-h-link"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><h2 class="ct-bar-t" id="ct-h-link">直接找我</h2><span class="inst-status ct-state" data-ct-state hidden></span></div><p class="ct-next" data-ct-next>周一到周五：18:00 - 22:00（美东时间） · 周三还有：10:00 - 15:00（美东时间） · 周五还有：10:00 - 12:00（美东时间） · 周日：12:00 - 18:00（美东时间）</p><h3 class="ct-h ct-sr">邮箱</h3><ul class="ct-list"><li class="ct-line" data-line="academic" data-address="pliu369@gatech.edu" style="--inst:#6f9bd6"><span class="ct-ic" aria-hidden="true"><i class="fas fa-graduation-cap"></i></span><span class="ct-line-main"><span class="ct-line-k">学术<em class="ct-pick" hidden>推荐</em></span><a class="ct-line-v" href="mailto:pliu369@gatech.edu">pliu369<wbr>@gatech.edu</a><span class="ct-line-note">学术问题、科研合作，还有佐治亚理工相关的事</span></span><button type="button" class="ct-copy" data-copy="pliu369@gatech.edu" data-copy-name="学术邮箱" aria-label="复制 pliu369@gatech.edu"><i class="far fa-copy" aria-hidden="true"></i><span class="ct-copy-t">复制</span></button></li><li class="ct-line" data-line="personal" data-address="liupeijie0716@outlook.com" style="--inst:#a585cf"><span class="ct-ic" aria-hidden="true"><i class="fas fa-bolt"></i></span><span class="ct-line-main"><span class="ct-line-k">个人<em class="ct-pick" hidden>推荐</em></span><a class="ct-line-v" href="mailto:liupeijie0716@outlook.com">liupeijie0716<wbr>@outlook.com</a><span class="ct-line-note">想一起折腾点什么，发这里</span></span><button type="button" class="ct-copy" data-copy="liupeijie0716@outlook.com" data-copy-name="个人邮箱" aria-label="复制 liupeijie0716@outlook.com"><i class="far fa-copy" aria-hidden="true"></i><span class="ct-copy-t">复制</span></button></li></ul></section></header><div class="ct-main"><section class="ct-panel ct-tx" id="ct-compose" aria-labelledby="ct-h-tx"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><h2 class="ct-bar-t" id="ct-h-tx">给我留言</h2><span class="ct-tag" data-ct-tag aria-hidden="true"></span><span class="ct-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><form class="ct-form" action="https:&#x2F;&#x2F;formspree.io&#x2F;f&#x2F;xblqlovr" method="POST"><fieldset class="ct-topics"><legend class="ct-label">主题</legend><div class="ct-topic-row"><label class="ct-topic"><input type="radio" name="subject" value="collaboration" required data-label="项目合作" data-email="personal" data-prompt="你在做什么？我能帮上什么忙？"><span class="ct-topic-in"><i class="fas fa-diagram-project" aria-hidden="true"></i><span>项目合作</span></span></label><label class="ct-topic"><input type="radio" name="subject" value="internship" required data-label="实习机会" data-email="academic" data-prompt="什么团队、什么岗位、什么时间，具体做什么。"><span class="ct-topic-in"><i class="fas fa-briefcase" aria-hidden="true"></i><span>实习机会</span></span></label><label class="ct-topic"><input type="radio" name="subject" value="research" required data-label="科研交流" data-email="academic" data-prompt="你在研究什么问题？我能做点什么？"><span class="ct-topic-in"><i class="fas fa-flask" aria-hidden="true"></i><span>科研交流</span></span></label><label class="ct-topic"><input type="radio" name="subject" value="technical" required data-label="技术问题" data-email="personal" data-prompt="想做什么、试过什么、最后怎么样了。"><span class="ct-topic-in"><i class="fas fa-microchip" aria-hidden="true"></i><span>技术问题</span></span></label><label class="ct-topic"><input type="radio" name="subject" value="other" required data-label="其他" data-email="personal" data-prompt="聊什么都行。"><span class="ct-topic-in"><i class="fas fa-comment-dots" aria-hidden="true"></i><span>其他</span></span></label></div><small class="ct-err" id="ct-e-subject" hidden></small></fieldset><div class="ct-row"><label class="ct-field"><span class="ct-label">姓名</span><input type="text" name="name" autocomplete="name" required><small class="ct-err" id="ct-e-name" hidden></small></label><label class="ct-field"><span class="ct-label">邮箱</span><input type="email" name="email" autocomplete="email" inputmode="email" required><small class="ct-err" id="ct-e-email" hidden></small></label></div><label class="ct-field"><span class="ct-label">内容 <span class="ct-count" data-ct-count aria-hidden="true"></span></span><textarea name="message" rows="6" aria-label="内容" required></textarea><small class="ct-err" id="ct-e-message" hidden></small></label><input type="hidden" name="_subject" value=""><input class="ct-hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="ct-tx-row"><div class="ct-scope" aria-hidden="true"><canvas class="ct-cv"></canvas></div><button type="submit" class="pl-btn pl-btn--solid ct-go"><b class="ct-go-t">发送</b> <span aria-hidden="true">&rarr;</span></button></div><div class="ct-send"><p class="ct-status" data-ct-status role="status" aria-live="polite"></p><a class="ct-mailto" data-ct-mailto href="mailto:pliu369@gatech.edu">或者用邮箱 App 写</a></div></form><div class="ct-done" data-ct-done hidden><div class="ct-done-top"><span class="ct-done-ic" aria-hidden="true"><i class="fas fa-check"></i></span><div><h3 class="ct-done-h" tabindex="-1">发出去了。</h3><p class="ct-done-p" data-ct-done-text></p></div></div><dl class="ct-lcd ct-receipt"><div><dt>主题</dt><dd data-ct-r-subject></dd></div><div><dt>发送时间</dt><dd data-ct-r-time></dd></div><div><dt>回复会发到</dt><dd data-ct-r-mail></dd></div></dl><p class="ct-done-p" data-ct-r-next></p><button type="button" class="pl-btn" data-ct-again>再写一条</button></div></section><div class="ct-side"><section class="ct-panel ct-nets" aria-labelledby="ct-h-net"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><h2 class="ct-bar-t" id="ct-h-net">社交平台</h2></div><p class="ct-sub">我最近在弄什么，这几个地方都能看到：</p><ul class="ct-list"><li><a class="ct-line ct-net" href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener" style="--inst:#4d9de0"><span class="ct-ic" aria-hidden="true"><i class="fab fa-linkedin"></i></span><span class="ct-line-main"><span class="ct-line-k">LinkedIn</span><span class="ct-line-note">工作动态</span></span><span class="ct-sr"> （在新标签页打开）</span><i class="fas fa-arrow-right ct-ext" aria-hidden="true"></i></a></li><li><a class="ct-line ct-net" href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener" style="--inst:#9a968c"><span class="ct-ic" aria-hidden="true"><i class="fab fa-github"></i></span><span class="ct-line-main"><span class="ct-line-k">GitHub</span><span class="ct-line-note">开源项目</span></span><span class="ct-sr"> （在新标签页打开）</span><i class="fas fa-arrow-right ct-ext" aria-hidden="true"></i></a></li><li><a class="ct-line ct-net" href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener" style="--inst:#fb7299"><span class="ct-ic" aria-hidden="true"><i class="fab fa-bilibili"></i></span><span class="ct-line-main"><span class="ct-line-k">Bilibili</span><span class="ct-line-note">技术视频：DIY 和评测</span></span><span class="ct-sr"> （在新标签页打开）</span><i class="fas fa-arrow-right ct-ext" aria-hidden="true"></i></a></li><li><a class="ct-line ct-net" href="https:&#x2F;&#x2F;www.youtube.com&#x2F;@FrostFlops" target="_blank" rel="noopener" style="--inst:#ff5b4f"><span class="ct-ic" aria-hidden="true"><i class="fab fa-youtube"></i></span><span class="ct-line-main"><span class="ct-line-k">YouTube</span><span class="ct-line-note">@FrostFlops</span></span><span class="ct-sr"> （在新标签页打开）</span><i class="fas fa-arrow-right ct-ext" aria-hidden="true"></i></a></li></ul></section><section class="ct-panel ct-loc" aria-labelledby="ct-h-loc"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><h2 class="ct-bar-t" id="ct-h-loc">我在哪</h2></div><p class="ct-loc-l"><strong>目前在</strong>：美国佐治亚州亚特兰大</p><p class="ct-loc-l"><strong>佐治亚理工学院</strong></p><p class="ct-loc-l">电气与计算机工程学院</p><div class="ct-mail"><p class="ct-loc-l"><strong>邮寄地址</strong>：<br>334114 Georgia Tech Station<br>Atlanta, GA 30332-1400</p><button type="button" class="ct-copy" data-copy="334114 Georgia Tech Station&#10;Atlanta, GA 30332-1400" data-copy-name="邮寄地址" aria-label="复制邮寄地址"><i class="far fa-copy" aria-hidden="true"></i><span class="ct-copy-t">复制</span></button></div></section></div></div><section class="ct-panel ct-avail" aria-labelledby="ct-h-av" data-ct-week data-slots="[{&quot;i&quot;:0,&quot;d&quot;:[1,2,3,4,5],&quot;a&quot;:1080,&quot;b&quot;:1320},{&quot;i&quot;:1,&quot;d&quot;:[3],&quot;a&quot;:600,&quot;b&quot;:900},{&quot;i&quot;:2,&quot;d&quot;:[5],&quot;a&quot;:600,&quot;b&quot;:720},{&quot;i&quot;:3,&quot;d&quot;:[7],&quot;a&quot;:720,&quot;b&quot;:1080}]"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><h2 class="ct-bar-t" id="ct-h-av">什么时候方便</h2><span class="ct-tzsw" role="group" aria-label="按哪边的时间显示" hidden><button type="button" data-tz="there" aria-pressed="true">亚特兰大时间</button><button type="button" data-tz="here" aria-pressed="false">你的时间</button></span></div><div class="ct-avail-body"><dl class="ct-lcd ct-clocks"><div><dt>亚特兰大</dt><dd data-ct-there>--:--</dd></div><div data-ct-here-cell><dt>你这边</dt><dd data-ct-here>--:--</dd></div><div data-ct-count-cell hidden><dt data-ct-count-k></dt><dd data-ct-count-v></dd></div></dl><div class="ct-week" aria-hidden="true"><div class="ct-week-rows"><div class="ct-day"><span class="ct-day-k">周一</span><span class="ct-day-track" data-day="0"><i class="ct-slot" style="left:75.00%;width:16.67%"></i></span></div><div class="ct-day"><span class="ct-day-k">周二</span><span class="ct-day-track" data-day="1"><i class="ct-slot" style="left:75.00%;width:16.67%"></i></span></div><div class="ct-day"><span class="ct-day-k">周三</span><span class="ct-day-track" data-day="2"><i class="ct-slot" style="left:75.00%;width:16.67%"></i><i class="ct-slot" style="left:41.67%;width:20.83%"></i></span></div><div class="ct-day"><span class="ct-day-k">周四</span><span class="ct-day-track" data-day="3"><i class="ct-slot" style="left:75.00%;width:16.67%"></i></span></div><div class="ct-day"><span class="ct-day-k">周五</span><span class="ct-day-track" data-day="4"><i class="ct-slot" style="left:75.00%;width:16.67%"></i><i class="ct-slot" style="left:41.67%;width:8.33%"></i></span></div><div class="ct-day"><span class="ct-day-k">周六</span><span class="ct-day-track" data-day="5"></span></div><div class="ct-day"><span class="ct-day-k">周日</span><span class="ct-day-track" data-day="6"><i class="ct-slot" style="left:50.00%;width:25.00%"></i></span></div></div><div class="ct-axis"><span style="left:0%">0:00</span><span style="left:25%">6:00</span><span style="left:50%">12:00</span><span style="left:75%">18:00</span><span style="left:100%">24:00</span></div><p class="ct-legend"><i class="ct-slot"></i>答复时段<span class="ct-now-leg"><i class="ct-now-key"></i>现在</span></p></div><div class="ct-hours"><h3 class="ct-h">答复时段（学期中）</h3><ul class="ct-hour-list"><li data-slot="0"><strong>周一到周五</strong>：18:00 - 22:00（美东时间）<span class="ct-local" hidden></span></li><li data-slot="1"><strong>周三还有</strong>：10:00 - 15:00（美东时间）<span class="ct-local" hidden></span></li><li data-slot="2"><strong>周五还有</strong>：10:00 - 12:00（美东时间）<span class="ct-local" hidden></span></li><li data-slot="3"><strong>周日</strong>：12:00 - 18:00（美东时间）<span class="ct-local" hidden></span></li></ul><h3 class="ct-h">时区</h3><p class="ct-tz">美国东部时间（EST&#x2F;EDT）</p><p class="ct-tz"><em>不在美国的话，记得算一下时差</em></p></div></div></section><section class="ct-panel ct-seek" aria-labelledby="ct-h-seek"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><h2 class="ct-bar-t" id="ct-h-seek">我在找什么</h2></div><div class="ct-seek-body"><div><h3 class="ct-h">这些机会欢迎来找我：</h3><ul class="ct-opens"><li><span class="ct-open-led" aria-hidden="true"></span><span><strong>2027 年夏天到秋天的实习</strong>：硬件设计和嵌入式系统</span></li><li><span class="ct-open-led" aria-hidden="true"></span><span><strong>研究合作</strong>：模拟电路 / FPGA 开发</span></li><li><span class="ct-open-led" aria-hidden="true"></span><span><strong>开源项目</strong>：只要是我做得来的硬件都行</span></li></ul></div><div><h3 class="ct-h">感兴趣的方向：</h3><ul class="ct-chips"><li>模拟电路、放大器设计</li><li>软件定义无线电（SDR）</li><li>航天航电系统</li><li>高速数据采集</li><li>音频工程和 DSP</li><li>水下机器人</li></ul></div></div></section><p class="ct-live" data-ct-live role="status" aria-live="polite"></p></div>
+</div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="#ct-compose">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

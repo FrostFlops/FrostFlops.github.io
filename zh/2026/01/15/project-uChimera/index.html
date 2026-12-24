@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统 | Peijie Liu</title><meta name="description" content="给无电池可穿戴设备做的可堆叠能量采集器，有太阳能、温差、压电三种模块。设计目标：太阳能 MPPT 覆盖 5 μW–510 mW，TEG 40 mV 冷启动。"><meta property="og:description" content="给无电池可穿戴设备做的可堆叠能量采集器，有太阳能、温差、压电三种模块。设计目标：太阳能 MPPT 覆盖 5 μW–510 mW，TEG 40 mV 冷启动。"><meta property="og:image" content="https://peijie.dev/images/share/zh/project-uChimera.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="μCHIMERA：可堆叠的能量采集器，太阳能、温差、压电都能采，给无电池可穿戴设备设计的。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/project-uChimera.jpg"><meta name="twitter:image:alt" content="μCHIMERA：可堆叠的能量采集器，太阳能、温差、压电都能采，给无电池可穿戴设备设计的。"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/zh/2026/01/15/project-uChimera/#post","mainEntityOfPage":"https://peijie.dev/zh/2026/01/15/project-uChimera/","url":"https://peijie.dev/zh/2026/01/15/project-uChimera/","headline":"μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统","description":"给无电池可穿戴设备做的可堆叠能量采集器，有太阳能、温差、压电三种模块。设计目标：太阳能 MPPT 覆盖 5 μW–510 mW，TEG 40 mV 冷启动。","image":"https://peijie.dev/images/share/zh/project-uChimera.jpg","datePublished":"2026-01-15T05:00:00.000Z","dateModified":"2026-12-21T05:00:00.000Z","inLanguage":"zh-CN","keywords":["电力电子","PCB 设计","嵌入式","能量采集","医疗设备"],"isPartOf":{"@id":"https://peijie.dev/zh/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统">
+<meta property="og:url" content="https://peijie.dev/zh/2026/01/15/project-uChimera/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-01-15T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="PCB 设计">
+<meta property="article:tag" content="医疗设备">
+<meta property="article:tag" content="嵌入式">
+<meta property="article:tag" content="电力电子">
+<meta property="article:tag" content="能量采集"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/chimera-flyer-049dcd30d7-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/chimera-flyer-049dcd30d7-1707.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/chimera-flyer-049dcd30d7-1707.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/2026/01/15/project-uChimera/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2026/01/15/project-uChimera/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2026/01/15/project-uChimera/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2026/01/15/project-uChimera/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/2026/01/15/project-uChimera/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2026/01/15/project-uChimera/chimera_flyer.jpg);--hd:url(/pics/chimera-flyer-049dcd30d7-1707.webp);--hd-m:url(/pics/chimera-flyer-049dcd30d7-1280.webp);--hd-l:url(/pics/chimera-flyer-049dcd30d7-1707.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a><a class="nav-page-title" href="/zh/"><span class="site-name">μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/2026/01/15/project-uChimera/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--projects"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-status">设计目标</span><span class="inst-model">2026</span></div><h1 class="post-title">μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-01-15T05:00:00.000Z" title="发表于 2026-01-15 00:00:00">2026-01-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-21T05:00:00.000Z" title="更新于 2026-12-21 00:00:00">2026-12-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/zh/categories/Technical-Projects/">技术项目</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2728</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>11 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--projects"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">关键指标</span><span class="inst-status">设计目标</span><span class="inst-model">2026</span></div><p class="inst-what">可堆叠的能量采集器，太阳能、温差、压电都能采，给无电池可穿戴设备设计的。</p><p class="inst-role"><span>角色</span> 创始人兼总工程师：电路设计、系统架构、pogo pin 设计、固件</p><dl class="pl inst-readouts"><div style="--i:0"><dt>待机电流</dt><dd><span class="ro-num">&lt;1</span> <span class="ro-unit">μA</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Ultra-Low-Quiescent-Current-Design" title="设计目标，还没实测，点开看出处"><i aria-hidden="true"></i>目标<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:1"><dt>TEG 冷启动</dt><dd><span class="ro-num">40</span> <span class="ro-unit">mV</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Thermoelectric-Generator-Module-LTC3108" title="设计目标，还没实测，点开看出处"><i aria-hidden="true"></i>目标<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:2"><dt>太阳能范围</dt><dd><span class="ro-num is-xlong">5 μW - 510 mW</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Solar-Energy-Module-LTC3105-BQ25570" title="设计目标，还没实测，点开看出处"><i aria-hidden="true"></i>目标<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:3"><dt>压电输出</dt><dd><span class="ro-num is-long">88 mW RMS</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Piezoelectric-Module-LTC3588" title="设计目标，还没实测，点开看出处"><i aria-hidden="true"></i>目标<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div></dl></div><p class="tr-note">中文版由 Claude 根据英文版重写，<a data-lang-sw href="/2026/01/15/project-uChimera/" hreflang="en">查看原文</a>。</p><details class="ai-disclaimer">
+<summary><strong>AI 使用声明</strong>（点击展开）</summary>
+
+<p>这篇技术文档用 Claude-Sonnet-4 校对过，改的是可读性、语法和格式。所有技术内容、项目细节、电路设计、测量数据和结论我都核对过。</p>
+<p><strong>想看我自己写的？</strong> 去<a href="/zh/categories/Stories-Writing/">随笔</a>看看。</p>
+</details>
+
+<hr>
+<h2 id="Project-Overview"><a href="#Project-Overview" class="headerlink" title="项目简介"></a>项目简介</h2><p><strong>μCHIMERA（Micro Composite Harvesting &amp; Integrated Modular Energy Regeneration Array）</strong><br><em>日期：2026-01-15</em><br><em>更新：2026-12-21</em></p>
+<p>这个项目是一套可以一层层叠起来的能量采集系统，给不带电池的可穿戴和植入式医疗设备供电用。采集模块有三种：<strong>太阳能</strong>、<strong>温差（TEG）</strong> 和<strong>压电（PZT）</strong>，采来的能量存进一套 <strong>50F 混合储能</strong>，由单片机统一管理。</p>
+<p><strong>重点</strong>（性能数字都是设计目标）：</p>
+<ul>
+<li>参加了佐治亚理工 2026 年的 InVenture Prize，拿到 <strong>$1,000</strong> 的原型种子资金</li>
+<li>设计了电源变换电路，目标是<strong>自耗电休眠时 &lt;1μA，工作时 &lt;18μA</strong>；4 个通道可以堆叠，带能量路由、优先级管理和负载匹配</li>
+<li>每种采集模块都围绕一颗低功耗 PMIC 来设计（太阳能是 BQ25570 &#x2F; LTC3105，TEG 是 LTC3108，压电是 LTC3588）</li>
+<li>温差发电模块的目标是 <strong>40mV 输入</strong>就能冷启动</li>
+<li>太阳能模块的目标是 <strong>5μW 到 510mW</strong> 都能采，带 MPPT，室内弱光也能用（最低输入 0.12V）</li>
+<li>压电模块的目标是从随机振动里最多采到 <strong>88mW RMS</strong></li>
+</ul>
+<figure class="fig" id="fig-1" data-kind="poster"><img decoding="async" width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAQCdASoQAAwABABoJQAAQrN4VZpwAP7RtvVnseFwJeOvKc7HxzDbYB8+xN26GRe9f1Yl9nCI/KKKwXrsck2esA26uPCzvjdxibYnWOlAUvGj0cntyLffFWAAAA==) center/cover" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" alt="μCHIMERA 多源能量采集系统" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">图 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">海报</span></span> <span class="fig-cap">μCHIMERA 多源能量采集系统</span></figcaption></figure>
+
+<hr>
+<h2 id="Team"><a href="#Team" class="headerlink" title="团队"></a>团队</h2><p>这个项目是为佐治亚理工的 InVenture Prize 比赛做的，队友来自不同专业，个个都很厉害。没有他们就没有这个项目，特别感谢！</p>
+<table>
+<thead>
+<tr>
+<th scope="col">角色</th>
+<th scope="col">成员</th>
+<th scope="col">负责什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>创始人兼总工程师</strong></td>
+<td>Peijie Liu</td>
+<td>电路设计（全部模块和主板）、系统架构、pogo pin 设计、固件</td>
+</tr>
+<tr>
+<td><strong>太阳能模块责任工程师</strong></td>
+<td><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/zerun-wang/">Zerun Wang</a></td>
+<td>结构设计、堆叠方式、3D 打印和制作</td>
+</tr>
+<tr>
+<td><strong>PZT 模块工程师</strong></td>
+<td><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/lyu_hongyi/">Hongyi Lyu</a></td>
+<td>结构 3D 建模、产品渲染图</td>
+</tr>
+<tr>
+<td><strong>TEG 模块责任工程师</strong></td>
+<td><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/aimeeyutingzheng/">Yuting Zheng Aimee</a></td>
+<td>结构和整合、市场调研、商业计划、专业文档</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="Motivation-Towards-Energy-Autonomous-Medical-Devices"><a href="#Motivation-Towards-Energy-Autonomous-Medical-Devices" class="headerlink" title="为什么要做：让医疗设备自己养活自己"></a>为什么要做：让医疗设备自己养活自己</h2><p>可穿戴设备，还有心脏起搏器这种植入式的医疗设备，都有一个很头疼的问题：电池会用完，用完就得换。植入式设备换一次电池就是一次有创手术，感染风险更高，病人也遭罪。可穿戴设备好一点，但是老要充电，连续的健康监测就断了。</p>
+<p><em>那如果医疗设备能自己从环境里采集能量，不用换电池就能一直跑下去呢？</em></p>
+<p>μCHIMERA 就是从这个问题开始的。其实人身上和周围到处都有能量：体热会形成温差，可以拿来温差发电；人一动就有机械能，可以用压电片转成电；光也可以，哪怕是室内的灯光。难的是这些能量都非常小，既要高效地采下来，又要把几路合在一起管好。</p>
+<h3 id="Target-Applications"><a href="#Target-Applications" class="headerlink" title="可以用在哪"></a>可以用在哪</h3><ul>
+<li><strong>植入式医疗设备</strong>：心脏起搏器、神经刺激器、给药泵</li>
+<li><strong>可穿戴健康监测</strong>：连续血糖仪、心电贴片、运动手环</li>
+<li><strong>智能穿戴</strong>：智能手表、智能戒指、助听器</li>
+<li><strong>工业物联网</strong>：偏远位置的传感器节点、结构健康监测</li>
+</ul>
+<h3 id="Module-Stacking-System"><a href="#Module-Stacking-System" class="headerlink" title="模块怎么叠"></a>模块怎么叠</h3><p>μCHIMERA 是模块化的，用得上哪种采集模块就叠哪种，按自己的应用来配。</p>
+<figure class="fig" id="fig-2" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/pre-stack-ee4f3cbb54-400.webp 400w, /pics/pre-stack-ee4f3cbb54-800.webp 800w, /pics/pre-stack-ee4f3cbb54-1280.webp 1280w, /pics/pre-stack-ee4f3cbb54-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJbACw7D1etKN03gAAP7prSqSW/dIEWfPt7yS0VDo8uFd5k4UVNm6WeNUYIyWZz1aJMK2AnoX7q5+CO2ZCfrHEkf2yARskEAAAA==) center/cover" src="/2026/01/15/project-uChimera/Pre_Stack.jpg" alt="准备叠起来的 μCHIMERA 模块" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">图 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">准备叠起来的 μCHIMERA 模块</span></figcaption></figure>
+
+<figure class="fig" id="fig-3" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/stacked-d2c69b60a4-400.webp 400w, /pics/stacked-d2c69b60a4-800.webp 800w, /pics/stacked-d2c69b60a4-1280.webp 1280w, /pics/stacked-d2c69b60a4-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJbACxB1/AqdqyL/gAP7s9Tre1/G2ku4/vIEdsMjze4YirCClnUAGe8cMOlC+e3GuxmSxVNuvAM4XMihzIbG51iNMycilbkAAAA==) center/cover" src="/2026/01/15/project-uChimera/Stacked.jpg" alt="全部叠好的 μCHIMERA" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">图 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">全部叠好的 μCHIMERA</span></figcaption></figure>
+
+<hr>
+<h2 id="System-Architecture"><a href="#System-Architecture" class="headerlink" title="系统架构"></a>系统架构</h2><h3 id="Core-Design-Philosophy"><a href="#Core-Design-Philosophy" class="headerlink" title="设计思路"></a>设计思路</h3><p>μCHIMERA 用的是<strong>模块化可堆叠架构</strong>：每个采集模块自己干自己的活，采到的能量都送进同一个储能池。这样有几个好处：</p>
+<ol>
+<li><strong>好扩展</strong>：只叠用得上的模块就行</li>
+<li><strong>有冗余</strong>：某一种能量暂时没有了，系统照样能跑</li>
+<li><strong>各调各的</strong>：每个模块的 PMIC 都按自己那种能量源的特性来调</li>
+</ol>
+<h3 id="Energy-Flow-Architecture"><a href="#Energy-Flow-Architecture" class="headerlink" title="能量怎么走"></a>能量怎么走</h3><p>储能和能量管理分成好几级：</p>
+<table>
+<thead>
+<tr>
+<th scope="col">阶段</th>
+<th scope="col">器件</th>
+<th scope="col">作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>采集</strong></td>
+<td>每种能量源专用的 PMIC</td>
+<td>最大功率点跟踪，升压</td>
+</tr>
+<tr>
+<td><strong>缓冲</strong></td>
+<td>0.47F 超级电容（每个模块一个）</td>
+<td>模块自己先存着，5.5V</td>
+</tr>
+<tr>
+<td><strong>转移</strong></td>
+<td>理想二极管阵列</td>
+<td>控制能量往主储能里送</td>
+</tr>
+<tr>
+<td><strong>储备</strong></td>
+<td>50F 超级电容（主板上）</td>
+<td>集中储能，给负载供电</td>
+</tr>
+<tr>
+<td><strong>稳压</strong></td>
+<td>超低 Iq 的 buck</td>
+<td>给负载输出稳定的 3.3V</td>
+</tr>
+</tbody></table>
+<h3 id="Module-Operation-Cycle"><a href="#Module-Operation-Cycle" class="headerlink" title="一个模块的工作循环"></a>一个模块的工作循环</h3><p>每个采集模块都自己跑一个循环，先充电，再转移：</p>
+<ol>
+<li><strong>采集</strong>：PMIC 把能量源的电压升上来，给模块上的 0.47F 超级电容充到 5.5V</li>
+<li><strong>就绪</strong>：模块电压超过 5V，就拉起 <strong>Power Good（PG）</strong> 信号</li>
+<li><strong>准备转移</strong>：主板检测到 PG，看一下系统状态，再给出 <strong>Enable（EN）</strong> 打开理想二极管</li>
+<li><strong>转移能量</strong>：能量从模块的超级电容流进 50F 主储能</li>
+<li><strong>截止</strong>：模块电压掉到 3.3V 以下（buck 的压差不够了），PG 撤掉，模块回去继续采集</li>
+</ol>
+<h3 id="Intelligent-Power-Management"><a href="#Intelligent-Power-Management" class="headerlink" title="电源管理"></a>电源管理</h3><p>整个系统由主板上的 <strong>nRF52840</strong> 单片机来管：</p>
+<ul>
+<li><strong>库仑计</strong>：记录 50F 储能里总共存了多少能量</li>
+<li><strong>负载统计</strong>：看前几个周期的放电规律</li>
+<li><strong>动态限流</strong>：根据各模块的 PG 状态和负载需求，调整充电的限流值</li>
+<li><strong>安全关机</strong>：能量用完之前先发 <strong>SHDN</strong> 信号，让负载设备能正常关机</li>
+</ul>
+<figure class="fig" id="fig-4" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/intergrated-cf1d096eea-400.webp 400w, /pics/intergrated-cf1d096eea-800.webp 800w, /pics/intergrated-cf1d096eea-1280.webp 1280w, /pics/intergrated-cf1d096eea-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAkABABoJagCdEf/gUkbXgV4AP4DHytgYCt0fFfilZ7NYne/QqVr7KLvY8npqc7HKDMaSP3lS6FPW34DFeDbzhqsWvmF7ENys1Esgts7HNHK5AAAAA==) center/cover" src="/2026/01/15/project-uChimera/Intergrated.jpg" alt="组装好的 μCHIMERA 模块" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">图 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">组装好的 μCHIMERA 模块</span></figcaption></figure>
+
+<hr>
+<h2 id="Harvesting-Modules"><a href="#Harvesting-Modules" class="headerlink" title="采集模块"></a>采集模块</h2><h3 id="Solar-Energy-Module-LTC3105-BQ25570"><a href="#Solar-Energy-Module-LTC3105-BQ25570" class="headerlink" title="太阳能模块（LTC3105&#x2F;BQ25570）"></a>太阳能模块（LTC3105&#x2F;BQ25570）</h3><p>太阳能模块主要针对室内。室内照度一般只有 200-500 lux，比户外低好几个数量级。</p>
+<p><strong>主要特点：</strong></p>
+<ul>
+<li>要高效率 MPPT 就用 BQ25570，要更低的冷启动电压就用 LTC3105（二极管压降拓扑）</li>
+<li>最低输入电压按 <strong>0.12V</strong> 设计，应付昏暗的室内光</li>
+<li>功率范围按 <strong>5μW 到 510mW</strong> 设计</li>
+<li>MPPT 效率：整个工作范围内 &gt;97%（设计目标）</li>
+</ul>
+<figure class="fig" id="fig-5" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/solar-pcb-dcd71b41c6-400.webp 400w, /pics/solar-pcb-dcd71b41c6-800.webp 800w, /pics/solar-pcb-dcd71b41c6-1280.webp 1280w, /pics/solar-pcb-dcd71b41c6-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAkABABoJQBOgMVfrFNooAAA/VJzQF2L2nIFTT6MlRy+IIrLNvW3HXjiOYZhcMu2Dx51pl74+z2vv0M8SQiBRS0ZSedx/pDo+e0qAAA=) center/cover" src="/2026/01/15/project-uChimera/SOLAR_PCB.jpg" alt="焊好的太阳能采集模块" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">图 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">焊好的太阳能采集模块</span></figcaption></figure>
+
+<h3 id="Thermoelectric-Generator-Module-LTC3108"><a href="#Thermoelectric-Generator-Module-LTC3108" class="headerlink" title="温差发电模块（LTC3108）"></a>温差发电模块（LTC3108）</h3><p>TEG 模块靠体热和空气之间的温差发电，皮肤表面的温差一般只有 1-5°C。</p>
+<p><strong>主要特点：</strong></p>
+<ul>
+<li>冷启动按 <strong>40mV</strong> 输入设计</li>
+<li>芯片自带变压器驱动，不用外接振荡器</li>
+<li>温差越大，输出功率越大</li>
+</ul>
+<figure class="fig" id="fig-6" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/teg-pcb-3b13c790f8-400.webp 400w, /pics/teg-pcb-3b13c790f8-800.webp 800w, /pics/teg-pcb-3b13c790f8-1280.webp 1280w, /pics/teg-pcb-3b13c790f8-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJaACdAD0t177APwAAP7BpBavMpZSVVIfbG62TbTvfCUKFvvoMfSY1Vxaa06NH3rng7KcSW3+2FbiZ5ksOAgCMXuZj1nUOQIAAA==) center/cover" src="/2026/01/15/project-uChimera/TEG_PCB.jpg" alt="焊好的 TEG 采集模块" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-6">图 6</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">焊好的 TEG 采集模块</span></figcaption></figure>
+
+<h3 id="Piezoelectric-Module-LTC3588"><a href="#Piezoelectric-Module-LTC3588" class="headerlink" title="压电模块（LTC3588）"></a>压电模块（LTC3588）</h3><p>PZT 模块把振动和运动的机械能变成电，人的活动、环境里的振动都很适合拿来采。</p>
+<p><strong>主要特点：</strong></p>
+<ul>
+<li>全桥整流，低损耗二极管已经集成在里面</li>
+<li>压电片出来的交流可以直接接进来</li>
+<li>按随机振动下最高 <strong>88mW RMS</strong> 设计</li>
+<li>buck 输出电压可以选：1.8V、2.5V、3.3V 或者 3.6V</li>
+</ul>
+<figure class="fig" id="fig-7" data-kind="render"><img decoding="async" width="1920" height="1080" srcset="/pics/exploded-view-045a4cce1b-400.webp 400w, /pics/exploded-view-045a4cce1b-800.webp 800w, /pics/exploded-view-045a4cce1b-1280.webp 1280w, /pics/exploded-view-045a4cce1b-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkABABoJaQAAlw2hj5AAP7x4KofYUSNysmQDHMwXkNDKNbSFuKl3C6pYYoOAAA=) center/cover" src="/2026/01/15/project-uChimera/exploded_view.png" alt="μCHIMERA 爆炸图：模块化结构" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-7">图 7</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">渲染</span></span> <span class="fig-cap">μCHIMERA 爆炸图：模块化结构</span></figcaption></figure>
+
+<hr>
+<h2 id="Circuit-Design-Details"><a href="#Circuit-Design-Details" class="headerlink" title="电路细节"></a>电路细节</h2><h3 id="Power-Path-Management"><a href="#Power-Path-Management" class="headerlink" title="电源路径"></a>电源路径</h3><p>每个模块往主板送能量，都要经过一颗 <strong>MAX40200</strong> 理想二极管控制器。传统的肖特基二极管正向压降大约 400mV，MAX40200 在小电流下<strong>压降 &lt;10mV</strong>。采的本来就是微瓦级的能量，这点压降非常要紧。</p>
+<h3 id="Ultra-Low-Quiescent-Current-Design"><a href="#Ultra-Low-Quiescent-Current-Design" class="headerlink" title="超低静态电流"></a>超低静态电流</h3><p>每颗器件都是冲着静态电流最小去挑的：</p>
+<table>
+<thead>
+<tr>
+<th scope="col">器件</th>
+<th scope="col">作用</th>
+<th scope="col">静态电流</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LTC3108</td>
+<td>TEG 升压</td>
+<td>6μA</td>
+</tr>
+<tr>
+<td>LTC3105</td>
+<td>太阳能升压</td>
+<td>12μA</td>
+</tr>
+<tr>
+<td>BQ25570</td>
+<td>太阳能升压 + buck</td>
+<td>0.48μA</td>
+</tr>
+<tr>
+<td>LTC3588-1</td>
+<td>PZT 整流 + buck</td>
+<td>1.7uA</td>
+</tr>
+<tr>
+<td>MAX40200</td>
+<td>理想二极管</td>
+<td>1μA</td>
+</tr>
+<tr>
+<td>TPS62840</td>
+<td>主 buck</td>
+<td>60nA</td>
+</tr>
+</tbody></table>
+<p>休眠自耗电的设计目标是 <strong>&lt;1μA</strong>（不算超级电容自己的漏电）。它说的是系统不工作、也采不到能量的时候，从自己的储能里吃掉多少电流，理想二极管和其他器件的漏电都算在里面。它不是上面表里那些工作电流加起来的数。</p>
+<h3 id="Main-Board-Intelligence"><a href="#Main-Board-Intelligence" class="headerlink" title="主板上的单片机"></a>主板上的单片机</h3><p>选 nRF52840 是因为它的功耗超低：</p>
+<ul>
+<li><strong>休眠电流</strong>：开着 RTC 是 0.3μA</li>
+<li><strong>BLE</strong>：可以无线上报状态（以后再做）</li>
+<li><strong>模拟输入</strong>：直接监测所有模块的电压</li>
+<li><strong>PWM 输出</strong>：动态控制限流值</li>
+</ul>
+<hr>
+<h2 id="PCB-Design"><a href="#PCB-Design" class="headerlink" title="PCB 设计"></a>PCB 设计</h2><h3 id="Main-Board-Mother-Board"><a href="#Main-Board-Mother-Board" class="headerlink" title="主板（母板）"></a>主板（母板）</h3><p>50F 超级电容、MCU、库仑计和 4 通道的模块接口都在主板上。</p>
+<figure class="fig" id="fig-8" data-kind="layout"><img decoding="async" width="1920" height="1727" srcset="/pics/mpcb2d-410673e850-400.webp 400w, /pics/mpcb2d-410673e850-800.webp 800w, /pics/mpcb2d-410673e850-1280.webp 1280w, /pics/mpcb2d-410673e850-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAA4ABABoJZwAApJv9/aAAP73gnIrs0jptcvInPzSh11gxIYAAA==) center/cover" src="/2026/01/15/project-uChimera/MPCB2D.png" alt="μCHIMERA 主板的 2D layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-8">图 8</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">μCHIMERA 主板的 2D layout</span></figcaption></figure>
+
+<p><strong>设计时考虑的：</strong></p>
+<ul>
+<li>用 2 层板，省点打样费</li>
+<li>库仑计的采样电阻用开尔文接法</li>
+<li>连接器的封装是模块化的，以后好扩展</li>
+</ul>
+<h3 id="Child-Board-Harvesting-Modules"><a href="#Child-Board-Harvesting-Modules" class="headerlink" title="子板（采集模块）"></a>子板（采集模块）</h3><p>所有采集模块的外形都一样，所以能竖着叠起来。</p>
+<figure class="fig" id="fig-9" data-kind="layout" style="--fw:719px"><img decoding="async" width="1920" height="1922" srcset="/pics/cpcb2d-966f21e05e-400.webp 400w, /pics/cpcb2d-966f21e05e-800.webp 800w, /pics/cpcb2d-966f21e05e-1280.webp 1280w, /pics/cpcb2d-966f21e05e-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAgCdASoQABAABABoJbACdAD1fJAXKoEmnigA/vMOP81MtXmoDF1D0n0Bdq4pe8xBJnuRZWIPclGbfEWcsUIK7eOlvhK4AAA=) center/cover" src="/2026/01/15/project-uChimera/CPCB2D.png" alt="μCHIMERA 子板的 2D layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-9">图 9</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">μCHIMERA 子板的 2D layout</span></figcaption></figure>
+
+<p><strong>设计时考虑的：</strong></p>
+<ul>
+<li>也是 2 层板，画得很紧凑，尽量省钱</li>
+<li>板边连接器统一，模块之间靠它通信</li>
+<li>给可选的滤波器件留了封装</li>
+</ul>
+<hr>
+<h2 id="Specifications-Summary"><a href="#Specifications-Summary" class="headerlink" title="参数汇总"></a>参数汇总</h2><p>这张表里的性能数字都是设计目标。</p>
+<table>
+<thead>
+<tr>
+<th scope="col">参数</th>
+<th scope="col">数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>太阳能模块</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>输入电压范围</td>
+<td>0.12V - 5V</td>
+</tr>
+<tr>
+<td>功率范围</td>
+<td>5μW - 510mW</td>
+</tr>
+<tr>
+<td>MPPT 效率</td>
+<td>&gt;97%</td>
+</tr>
+<tr>
+<td><strong>TEG 模块</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>冷启动电压</td>
+<td>40mV</td>
+</tr>
+<tr>
+<td><strong>PZT 模块</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>最大输出功率</td>
+<td>88mW RMS</td>
+</tr>
+<tr>
+<td>输出电压选项</td>
+<td>1.8V &#x2F; 2.5V &#x2F; 3.3V &#x2F; 3.6V</td>
+</tr>
+<tr>
+<td><strong>系统</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>主储能容量</td>
+<td>50F @ 5.5V</td>
+</tr>
+<tr>
+<td>模块储能容量</td>
+<td>0.47F @ 5.5V（每个）</td>
+</tr>
+<tr>
+<td>稳压输出</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>休眠自耗电</td>
+<td>&lt;1μA</td>
+</tr>
+<tr>
+<td>可堆叠模块数</td>
+<td>4（可扩展）</td>
+</tr>
+<tr>
+<td>MCU</td>
+<td>nRF52840</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="Future-Plans"><a href="#Future-Plans" class="headerlink" title="接下来"></a>接下来</h2><h3 id="Near-Term-Development"><a href="#Near-Term-Development" class="headerlink" title="近期"></a>近期</h3><ol>
+<li><strong>无线监测</strong>：用 nRF52840 的 BLE 上报状态</li>
+<li><strong>自适应 MPPT</strong>：用机器学习来跟踪，应付经常变化的环境</li>
+<li><strong>外壳</strong>：给可穿戴应用做一个定制的注塑外壳</li>
+</ol>
+<h3 id="Future-Module-Expansion"><a href="#Future-Module-Expansion" class="headerlink" title="以后可以加的模块"></a>以后可以加的模块</h3><p>这个堆叠架构还能接别的采集技术：</p>
+<ul>
+<li><strong>毫米波&#x2F;射频采集</strong>：采环境里的射频能量</li>
+<li><strong>生物燃料电池</strong>：用体液（葡萄糖、乳酸）发电</li>
+<li><strong>TENG（摩擦纳米发电机）</strong>：从接触和摩擦里采能量</li>
+<li><strong>湿气发电</strong>：靠湿度差发电</li>
+</ul>
+<h3 id="Commercialization-Path"><a href="#Commercialization-Path" class="headerlink" title="商业化"></a>商业化</h3><ul>
+<li>找医疗器械厂商合作，先做试点</li>
+<li>给科研机构做评估套件</li>
+<li>争取向 FDA 做预提交（Pre-Submission），为植入式设备的应用做准备</li>
+</ul>
+<hr>
+<h2 id="Resources"><a href="#Resources" class="headerlink" title="资料"></a>资料</h2><ul>
+<li><strong>原理图</strong>：找我要就行</li>
+<li><strong>PCB 文件</strong>：授权的事请联系我</li>
+<li><strong>InVenture Prize</strong>：<a target="_blank" rel="noopener" href="https://inventureprize.gatech.edu/">Georgia Tech InVenture Prize 2026</a></li>
+</ul>
+<hr>
+<p><em>对这个项目有问题？去<a href="/zh/contact/">联系</a>页面或者我的 <a target="_blank" rel="noopener" href="https://space.bilibili.com/490557212/">B 站主页</a>找我都行。</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://peijie.dev/zh/2026/01/15/project-uChimera/">https://peijie.dev/zh/2026/01/15/project-uChimera/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://peijie.dev/zh" target="_blank">Peijie Liu - 电气工程作品集</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/zh/tags/Power-Electronics/">电力电子</a><a class="post-meta__tags" href="/zh/tags/PCB-Design/">PCB 设计</a><a class="post-meta__tags" href="/zh/tags/Embedded-Systems/">嵌入式</a><a class="post-meta__tags" href="/zh/tags/Energy-Harvesting/">能量采集</a><a class="post-meta__tags" href="/zh/tags/Medical-Devices/">医疗设备</a></div></div><nav class="pl nx inst--notes" aria-label="更多作品"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">下一个通道</span><span class="inst-status">运行中</span><span class="inst-model nx-ch"><span>CH5</span><span aria-hidden="true">&rarr;</span><b>CH6</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 380px" src="/2026/12/22/note-PowerMac6500/cover.jpg" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/zh/2026/12/22/note-PowerMac6500/">浏览器里的 Power Mac 6500</a></p><p class="nx-tag">捡来的 1997 年 Mac，一根网线，开个网页就能用。</p><dl class="inst-readouts"><div style="--i:0"><dt>分辨率</dt><dd><span class="ro-num is-long">800x600</span></dd></div><div style="--i:1"><dt>浏览器里</dt><dd><span class="ro-num">74</span> <span class="ro-unit">fps</span></dd></div></dl><span class="nx-go" aria-hidden="true">阅读全文 <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--projects" d="M0.0 35.7L1.2 34.7L2.3 33.7L3.5 32.8L4.6 31.9L5.8 31.1L7.0 30.2L8.1 29.5L9.3 28.7L10.4 27.9L11.6 27.2L12.8 26.5L13.9 25.9L15.1 25.2L16.2 24.6L17.4 24.0L18.6 23.4L19.7 22.8L20.9 22.3L22.0 21.8L23.2 21.3L24.4 20.8L25.5 20.3L26.7 19.9L27.8 19.4L29.0 19.0L30.2 18.6L31.3 18.2L32.5 17.8L33.6 17.4L34.8 17.1L36.0 16.7L37.1 16.4L38.3 16.1L39.4 15.8L40.6 15.5L41.8 15.2L42.9 14.9L44.1 14.6L45.2 14.4L46.4 14.1L47.6 13.9L48.7 13.7L49.9 13.4L51.0 13.2L52.2 13.0L53.4 12.8L54.5 12.6L55.7 12.4L56.8 12.2L58.0 12.1L59.2 11.9L60.3 11.7L61.5 11.6L62.6 11.4L63.8 11.3L65.0 11.1L66.1 11.0L67.3 10.9L68.4 10.7L69.6 10.6L70.8 10.5L71.9 10.4L73.1 10.3L74.2 10.2L75.4 10.1L76.6 10.0L77.7 9.9L78.9 9.8L80.0 9.7L81.2 9.6L82.4 9.5L83.5 9.4L84.7 9.3L85.8 9.3L87.0 9.2L88.2 9.1L89.3 9.1L90.5 9.0L91.6 8.9L92.8 8.9L94.0 8.8L95.1 8.7L96.3 8.7L97.4 8.6L98.6 8.6L99.8 8.5L100.9 8.5L102.1 8.4L104.4 8.4L105.6 35.6L106.7 34.6L107.9 33.7L109.0 32.7L110.2 31.9L111.4 31.0L112.5 30.2L113.7 29.4L114.8 28.6L116.0 27.9L117.2 27.2L118.3 26.5L119.5 25.8L120.6 25.1L121.8 24.5L123.0 23.9L124.1 23.3L125.3 22.8L126.4 22.2L127.6 21.7L128.8 21.2L129.9 20.7L131.1 20.3L132.2 19.8L133.4 19.4L134.6 19.0L135.7 18.5L136.9 18.1L138.0 17.8L139.2 17.4L140.4 17.0L141.5 16.7L142.7 16.4L143.8 16.1L145.0 15.7L146.2 15.5L147.3 15.2L148.5 14.9L149.6 14.6L150.8 14.4L152.0 14.1L153.1 13.9L154.3 13.6L155.4 13.4L156.6 13.2L157.8 13.0L158.9 12.8L160.1 12.6L161.2 12.4L162.4 12.2L163.6 12.0L164.7 11.9L165.9 11.7L167.0 11.6L168.2 11.4L169.4 11.3L170.5 11.1L171.7 11.0L172.8 10.8L174.0 10.7L175.2 10.6L176.3 10.5L177.5 10.4L178.6 10.3L179.8 10.1L181.0 10.0L182.1 9.9L183.3 9.8L184.4 9.8L185.6 9.7L186.8 9.6L187.9 9.5L189.1 9.4L190.2 9.3L191.4 9.3L192.6 9.2L193.7 9.1L194.9 9.0L196.0 9.0L197.2 8.9L198.4 8.9L199.5 8.8L200.7 8.7L201.8 8.7L203.0 8.6L204.2 8.6L205.3 8.5L206.5 8.5L207.6 8.4L210.0 8.4L211.1 35.5L212.3 34.5L213.4 33.6L214.6 32.7L215.8 31.8L216.9 30.9L218.1 30.1L219.2 29.3L220.4 28.5L221.6 27.8L222.7 27.1L223.9 26.4L225.0 25.7L226.2 25.1L227.4 24.5L228.5 23.9L229.7 23.3L230.8 22.7L232.0 22.2"/><path class="nx-to" d="M240.0 16.3L283.2 16.3L285.0 6.4L292.2 6.4L294.0 16.3L463.2 16.3L465.0 6.4L472.2 6.4L474.0 16.3L600.0 16.3"/><path class="nx-to is-b" d="M240.0 30.6L241.8 29.1L243.6 27.8L245.4 26.6L247.2 25.7L249.0 25.1L250.8 24.9L252.6 25.0L254.4 25.4L256.2 26.2L258.0 27.2L259.8 28.5L261.6 29.8L263.4 31.3L265.2 32.6L267.0 33.9L268.8 34.9L270.6 35.7L272.4 36.1L274.2 36.2L276.0 36.0L277.8 35.4L279.6 34.5L281.4 33.3L283.2 32.0L285.0 30.6L286.8 29.1L288.6 27.8L290.4 26.6L292.2 25.7L294.0 25.1L295.8 24.9L297.6 25.0L299.4 25.4L301.2 26.2L303.0 27.2L304.8 28.5L306.6 29.8L308.4 31.3L310.2 32.6L312.0 33.9L313.8 34.9L315.6 35.7L317.4 36.1L319.2 36.2L321.0 36.0L322.8 35.4L324.6 34.5L326.4 33.3L328.2 32.0L330.0 30.6L331.8 29.1L333.6 27.8L335.4 26.6L337.2 25.7L339.0 25.1L340.8 24.9L342.6 25.0L344.4 25.4L346.2 26.2L348.0 27.2L349.8 28.5L351.6 29.8L353.4 31.3L355.2 32.6L357.0 33.9L358.8 34.9L360.6 35.7L362.4 36.1L364.2 36.2L366.0 36.0L367.8 35.4L369.6 34.5L371.4 33.3L373.2 32.0L375.0 30.6L376.8 29.1L378.6 27.8L380.4 26.6L382.2 25.7L384.0 25.1L385.8 24.9L387.6 25.0L389.4 25.4L391.2 26.2L393.0 27.2L394.8 28.5L396.6 29.8L398.4 31.3L400.2 32.6L402.0 33.9L403.8 34.9L405.6 35.7L407.4 36.1L409.2 36.2L411.0 36.0L412.8 35.4L414.6 34.5L416.4 33.3L418.2 32.0L420.0 30.6L421.8 29.1L423.6 27.8L425.4 26.6L427.2 25.7L429.0 25.1L430.8 24.9L432.6 25.0L434.4 25.4L436.2 26.2L438.0 27.2L439.8 28.5L441.6 29.8L443.4 31.3L445.2 32.6L447.0 33.9L448.8 34.9L450.6 35.7L452.4 36.1L454.2 36.2L456.0 36.0L457.8 35.4L459.6 34.5L461.4 33.3L463.2 32.0L465.0 30.6L466.8 29.1L468.6 27.8L470.4 26.6L472.2 25.7L474.0 25.1L475.8 24.9L477.6 25.0L479.4 25.4L481.2 26.2L483.0 27.2L484.8 28.5L486.6 29.8L488.4 31.3L490.2 32.6L492.0 33.9L493.8 34.9L495.6 35.7L497.4 36.1L499.2 36.2L501.0 36.0L502.8 35.4L504.6 34.5L506.4 33.3L508.2 32.0L510.0 30.6L511.8 29.1L513.6 27.8L515.4 26.6L517.2 25.7L519.0 25.1L520.8 24.9L522.6 25.0L524.4 25.4L526.2 26.2L528.0 27.2L529.8 28.5L531.6 29.8L533.4 31.3L535.2 32.6L537.0 33.9L538.8 34.9L540.6 35.7L542.4 36.1L544.2 36.2L546.0 36.0L547.8 35.4L549.6 34.5L551.4 33.3L553.2 32.0L555.0 30.6L556.8 29.1L558.6 27.8L560.4 26.6L562.2 25.7L564.0 25.1L565.8 24.9L567.6 25.0L569.4 25.4L571.2 26.2L573.0 27.2L574.8 28.5L576.6 29.8L578.4 31.3L580.2 32.6L582.0 33.9L583.8 34.9L585.6 35.7L587.4 36.1L589.2 36.2L591.0 36.0L592.8 35.4L594.6 34.5L596.4 33.3L598.2 32.0L600.0 30.6"/></svg><span class="nx-demo">示意波形</span></div></div><div class="nx-foot"><a class="nx-prev inst--projects" href="/zh/2026/04/05/project-usb-can-uart/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH4</span><span class="nx-prev-n"><span class="nx-sr">上一个：</span>USB 转 CAN &#x2F; UART Hub</span></a><a class="nx-ask" href="/zh/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">在找 2027 年夏天到秋天的硬件设计实习</span><span class="nx-ask-go">找我聊聊 <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="rel-list"><a class="rel inst--projects" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><span class="rel-screen"><img width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/03/16/project-hitl/HITL_R1.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-model">2026 年 3 月</span></span><span class="rel-name">HITL SAM 板测试台</span></span></a><a class="rel inst--notes" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><span class="rel-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 140px, 250px" src="/2026/11/18/note-NUCPower/cover.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 11 月</span></span><span class="rel-name">NUC Power</span></span></a><a class="rel inst--notes" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板"><span class="rel-screen"><img width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/02/03/note-ServoShield/PCB3D.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 2 月</span></span><span class="rel-name">舵机驱动扩展板</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Project-Overview"><span class="toc-number">1.</span> <span class="toc-text">项目简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Team"><span class="toc-number">2.</span> <span class="toc-text">团队</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Motivation-Towards-Energy-Autonomous-Medical-Devices"><span class="toc-number">3.</span> <span class="toc-text">为什么要做：让医疗设备自己养活自己</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Target-Applications"><span class="toc-number">3.1.</span> <span class="toc-text">可以用在哪</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Module-Stacking-System"><span class="toc-number">3.2.</span> <span class="toc-text">模块怎么叠</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#System-Architecture"><span class="toc-number">4.</span> <span class="toc-text">系统架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Core-Design-Philosophy"><span class="toc-number">4.1.</span> <span class="toc-text">设计思路</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Energy-Flow-Architecture"><span class="toc-number">4.2.</span> <span class="toc-text">能量怎么走</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Module-Operation-Cycle"><span class="toc-number">4.3.</span> <span class="toc-text">一个模块的工作循环</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Intelligent-Power-Management"><span class="toc-number">4.4.</span> <span class="toc-text">电源管理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Harvesting-Modules"><span class="toc-number">5.</span> <span class="toc-text">采集模块</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Solar-Energy-Module-LTC3105-BQ25570"><span class="toc-number">5.1.</span> <span class="toc-text">太阳能模块（LTC3105&#x2F;BQ25570）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Thermoelectric-Generator-Module-LTC3108"><span class="toc-number">5.2.</span> <span class="toc-text">温差发电模块（LTC3108）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Piezoelectric-Module-LTC3588"><span class="toc-number">5.3.</span> <span class="toc-text">压电模块（LTC3588）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Circuit-Design-Details"><span class="toc-number">6.</span> <span class="toc-text">电路细节</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Power-Path-Management"><span class="toc-number">6.1.</span> <span class="toc-text">电源路径</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ultra-Low-Quiescent-Current-Design"><span class="toc-number">6.2.</span> <span class="toc-text">超低静态电流</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Main-Board-Intelligence"><span class="toc-number">6.3.</span> <span class="toc-text">主板上的单片机</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PCB-Design"><span class="toc-number">7.</span> <span class="toc-text">PCB 设计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Main-Board-Mother-Board"><span class="toc-number">7.1.</span> <span class="toc-text">主板（母板）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Child-Board-Harvesting-Modules"><span class="toc-number">7.2.</span> <span class="toc-text">子板（采集模块）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Specifications-Summary"><span class="toc-number">8.</span> <span class="toc-text">参数汇总</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Future-Plans"><span class="toc-number">9.</span> <span class="toc-text">接下来</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Near-Term-Development"><span class="toc-number">9.1.</span> <span class="toc-text">近期</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Future-Module-Expansion"><span class="toc-number">9.2.</span> <span class="toc-text">以后可以加的模块</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Commercialization-Path"><span class="toc-number">9.3.</span> <span class="toc-text">商业化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-number">10.</span> <span class="toc-text">资料</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>系列文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2025/04/20/project-superFDA/" title="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB"><img decoding="async" width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="130px" src="/2025/04/20/project-superFDA/Flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB" loading='lazy'></a><div class="content"><a class="title" href="/zh/2025/04/20/project-superFDA/" title="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB">Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB</a><time datetime="2025-04-20T04:00:00.000Z" title="发表于 2025-04-20 00:00:00">2025-04-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/01/15/project-uChimera/" title="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统"><img decoding="async" width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="130px" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/01/15/project-uChimera/" title="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统">μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统</a><time datetime="2026-01-15T05:00:00.000Z" title="发表于 2026-01-15 00:00:00">2026-01-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': 'specific', 'data-term': location.pathname.replace(/^\/zh\//, '').replace(/\.\w+$/, '') || 'index' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子 | Peijie Liu</title><meta name="description" content="电池一快没电，我们机器人上的电脑就自己关机。这块 buck 应该能治好它。其中一部分是 Claude 画的，顺便说说让它画板子是什么体验。"><meta property="og:description" content="电池一快没电，我们机器人上的电脑就自己关机。这块 buck 应该能治好它。其中一部分是 Claude 画的，顺便说说让它画板子是什么体验。"><meta property="og:image" content="https://peijie.dev/images/share/zh/note-NUCPower.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NUC Power：给机器人上的小主机供电的 19.2 V buck，按 6S 电池快放空也能稳住来设计的。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/note-NUCPower.jpg"><meta name="twitter:image:alt" content="NUC Power：给机器人上的小主机供电的 19.2 V buck，按 6S 电池快放空也能稳住来设计的。"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/zh/2026/11/18/note-NUCPower/#post","mainEntityOfPage":"https://peijie.dev/zh/2026/11/18/note-NUCPower/","url":"https://peijie.dev/zh/2026/11/18/note-NUCPower/","headline":"NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子","description":"电池一快没电，我们机器人上的电脑就自己关机。这块 buck 应该能治好它。其中一部分是 Claude 画的，顺便说说让它画板子是什么体验。","image":"https://peijie.dev/images/share/zh/note-NUCPower.jpg","datePublished":"2026-11-18T05:00:00.000Z","dateModified":"2026-12-23T05:00:00.000Z","inLanguage":"zh-CN","keywords":["随手记","电力电子","PCB 设计","RoboMaster","AI agent","MCP"],"isPartOf":{"@id":"https://peijie.dev/zh/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">
+<meta property="og:url" content="https://peijie.dev/zh/2026/11/18/note-NUCPower/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-18T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="AI agent">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="PCB 设计">
+<meta property="article:tag" content="RoboMaster">
+<meta property="article:tag" content="电力电子">
+<meta property="article:tag" content="随手记"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/cover-1d2abf386e-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cover-1d2abf386e-1600.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cover-1d2abf386e-1600.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/2026/11/18/note-NUCPower/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2026/11/18/note-NUCPower/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2026/11/18/note-NUCPower/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2026/11/18/note-NUCPower/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/2026/11/18/note-NUCPower/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2026/11/18/note-NUCPower/cover.png);--hd:url(/pics/cover-1d2abf386e-1600.webp);--hd-m:url(/pics/cover-1d2abf386e-1280.webp);--hd-l:url(/pics/cover-1d2abf386e-1600.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a><a class="nav-page-title" href="/zh/"><span class="site-name">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/2026/11/18/note-NUCPower/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--notes"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-status">已送去打样</span><span class="inst-model">2026</span></div><h1 class="post-title">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-23T05:00:00.000Z" title="更新于 2026-12-23 00:00:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/zh/categories/Tech-Notes/">技术笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">1423</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>6 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--notes"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">关键指标</span><span class="inst-status">已送去打样</span><span class="inst-model">2026</span></div><p class="inst-what">给机器人上的小主机供电的 19.2 V buck，按 6S 电池快放空也能稳住来设计的。</p><dl class="pl inst-readouts"><div style="--i:0"><dt>输入</dt><dd><span class="ro-num is-long">20-28 V</span></dd><dd class="ro-proof"><a class="proof proof--design" href="#The-board" title="按这个设计的，文中没有实测，点开看出处"><i aria-hidden="true"></i>设计值<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:1"><dt>输出</dt><dd><span class="ro-num">19.2</span> <span class="ro-unit">V</span></dd><dd class="ro-proof"><a class="proof proof--design" href="#The-board" title="按这个设计的，文中没有实测，点开看出处"><i aria-hidden="true"></i>设计值<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:2"><dt>电流</dt><dd><span class="ro-num is-xlong">8 A，峰值 10 A</span></dd><dd class="ro-proof"><a class="proof proof--design" href="#The-board" title="按这个设计的，文中没有实测，点开看出处"><i aria-hidden="true"></i>设计值<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:3"><dt>尺寸</dt><dd><span class="ro-num is-long">58 x 20 mm</span></dd><dd class="ro-proof"><a class="proof proof--design" href="#fig-5" title="按这个设计的，文中没有实测，点开看出处"><i aria-hidden="true"></i>设计值<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div></dl></div><p class="tr-note">中文版由 Claude 根据英文版重写，<a data-lang-sw href="/2026/11/18/note-NUCPower/" hreflang="en">查看原文</a>。</p><details class="ai-disclaimer">
+<summary><strong>AI 使用声明</strong>（点击展开）</summary>
+
+<p>这篇是 Claude Opus 5.6 根据我的笔记、原理图和设计日志写的初稿。里面的细节、数据和结论我都核对过，没问题才发的。</p>
+<p><strong>想看我自己写的？</strong> 去<a href="/zh/categories/Stories-Writing/">随笔</a>看看。</p>
+</details>
+
+<hr>
+<h2 id="The-computer-that-kept-turning-off"><a href="#The-computer-that-kept-turning-off" class="headerlink" title="老是自己关机的电脑"></a>老是自己关机的电脑</h2><p>去年打 ARC 的时候，我们的机器人有个怪毛病：比赛打到后面，电池快没电了，车上的电脑就直接关机。</p>
+<p>这台小主机要 19 V。车上的电池是 6S 高压 LiPo，满电 26.1 V。中间接的是一块亚马逊上买的 buck 模块，问题就出在这：它的占空比最高只能到 85% 左右。buck 的输出最多就是输入乘占空比，所以 85% 要出 19 V，输入至少得有 22.4 V。电池掉到这个电压以下，其实还有不少电，但是电脑已经用不上了。</p>
+<p>所以今年我想弄一块占空比拉到很高也能正常工作的 buck，而且越小越好。</p>
+<h2 id="The-board"><a href="#The-board" class="headerlink" title="板子"></a>板子</h2><figure class="fig" id="fig-1" data-kind="render"><img decoding="async" width="1920" height="724" srcset="/pics/render-221ef551ca-400.webp 400w, /pics/render-221ef551ca-800.webp 800w, /pics/render-221ef551ca-1280.webp 1280w, /pics/render-221ef551ca-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAYABABoJQBdgCC6/asAAP2cMiDZFpn69AfcHiEROupVZtCeLbmEDsA7y3/tKt0Dbm64LizK2Au3IuwAAA==) center/cover" src="/2026/11/18/note-NUCPower/render.png" alt="3D 渲染图：左边接电池，右边出 19 V" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">图 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">渲染</span></span> <span class="fig-cap">3D 渲染图：左边接电池，右边出 19 V</span></figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th scope="col">参数</th>
+<th scope="col">数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入</td>
+<td>20 到 28 V</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>19.2 V，8 A（峰值 10 A）</td>
+</tr>
+<tr>
+<td>控制芯片</td>
+<td>TI LM61495，534 kHz</td>
+</tr>
+<tr>
+<td>电感</td>
+<td>10 µH</td>
+</tr>
+<tr>
+<td>板子</td>
+<td>58 × 20 mm，4 层</td>
+</tr>
+</tbody></table>
+<p>20 V 进，19.2 V 出，占空比就是 96%。</p>
+<p>电池慢慢没电的时候，旧模块和这块板应该会是这样：</p>
+<link rel="stylesheet" href="/css/bench.css?v=c4fa69eb"><script src="/js/bench.js?v=6792f6d7" data-pjax defer></script><section class="pl bn bn--sag bn-nuc inst--notes" data-bn="sag" aria-label="电池放电推算"><div class="inst-bar bn-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">电池放电推算</span><span class="bn-hint">把电池电压往下拉。</span><button class="sb-run bn-play" type="button" data-play="放电" data-stop="停"><span class="sb-run-dot" aria-hidden="true"></span><span data-text>放电</span></button><span class="inst-status bn-chip">计算值，理想 buck</span></div><div class="bn-body" data-from="26.1" data-to="20" data-need="19"><div class="bn-plot"><div class="bn-lcd bn-chart"><div class="bn-in" data-y="16.5 20" style="--x:100%"><div class="bn-grid" aria-hidden="true"><span style="--y:85.7143%">17 V</span><span style="--y:57.1429%">18 V</span><span style="--y:28.5714%">19 V</span><span style="--y:0%">20 V</span></div><i class="bn-need" style="--y:28.5714%" aria-hidden="true"><span>电脑要 19 V</span></i><svg class="bn-lines" width="390" height="240" fill="none" stroke="currentColor" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="bn-l0" d="M0.0 285.7L606.6 285.7L614.8 286.4L1000.0 857.1"/><path class="bn-l1" d="M0.0 228.6L1000.0 228.6"/></svg><span class="bn-name bn-name--0" style="--y:85.7143%" aria-hidden="true">旧模块</span><span class="bn-name bn-name--1" style="--y:22.8571%" aria-hidden="true">这块板</span><i class="bn-knee" style="--x:61.4272%;--y:28.5714%" aria-hidden="true"><span>22.4 V</span></i><i class="bn-pt bn-pt--0" style="--y:85.7143%" aria-hidden="true"></i><i class="bn-pt bn-pt--1" style="--y:22.8571%" aria-hidden="true"></i><input class="bn-range" type="range" dir="rtl" min="20" max="26.1" step="0.1" value="20" aria-label="电池电压"><span class="bn-cursor" aria-hidden="true"><i></i></span></div></div><div class="bn-xt" aria-hidden="true"><span style="--x:1.6393%">26</span><span style="--x:18.0328%">25</span><span style="--x:34.4262%">24</span><span style="--x:50.8197%">23</span><span style="--x:67.2131%">22</span><span style="--x:83.6066%">21</span><span style="--x:100%">20</span></div><div class="bn-xl" aria-hidden="true"><span>电池电压, V</span><span>这块板的下限</span></div></div><div class="bn-info"><dl class="inst-readouts bn-ros bn-batt"><div class="bn-ro"><dt>电池</dt><dd><span class="ro-num" data-batt>20.0</span> <span class="ro-unit">V</span></dd></div></dl><div class="bn-unit bn-unit--0 is-off" data-target="19" data-max="85"><div class="bn-unit-h"><i class="bn-dot" aria-hidden="true"></i><b>旧模块</b><small>占空比最高 85%</small></div><svg class="bn-pwm" width="200" height="26" fill="none" stroke="currentColor" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34L0.0 34L0.0 6L68.0 6L68.0 34L80.0 34L80.0 6L148.0 6L148.0 34L160.0 34L160.0 6L200.0 6"/></svg><dl class="inst-readouts bn-ros"><div class="bn-ro"><dt>占空比</dt><dd><span class="ro-num" data-duty>85</span> <span class="ro-unit">%</span></dd></div><div class="bn-ro"><dt>输出</dt><dd><span class="ro-num" data-out>17.00</span> <span class="ro-unit">V</span></dd></div></dl><div class="bn-state"><svg class="bn-pc" width="24" height="20" fill="none" stroke="currentColor" viewBox="0 0 48 40" aria-hidden="true"><rect class="pc-scr" x="5" y="3" width="38" height="25" rx="3"/><path class="pc-txt" d="M11 10h13M11 15h20M11 20h9"/><path class="pc-st" d="M24 28v5M15 35.500h18"/></svg><span data-state data-on="电脑开着" data-off="电脑关机">电脑关机</span></div></div><div class="bn-unit bn-unit--1" data-target="19.2" data-max="100"><div class="bn-unit-h"><i class="bn-dot" aria-hidden="true"></i><b>这块板</b><small>设定 19.2 V</small></div><svg class="bn-pwm" width="200" height="26" fill="none" stroke="currentColor" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34L0.0 34L0.0 6L76.8 6L76.8 34L80.0 34L80.0 6L156.8 6L156.8 34L160.0 34L160.0 6L200.0 6"/></svg><dl class="inst-readouts bn-ros"><div class="bn-ro"><dt>占空比</dt><dd><span class="ro-num" data-duty>96</span> <span class="ro-unit">%</span></dd></div><div class="bn-ro"><dt>输出</dt><dd><span class="ro-num" data-out>19.20</span> <span class="ro-unit">V</span></dd></div></dl><div class="bn-state"><svg class="bn-pc" width="24" height="20" fill="none" stroke="currentColor" viewBox="0 0 48 40" aria-hidden="true"><rect class="pc-scr" x="5" y="3" width="38" height="25" rx="3"/><path class="pc-txt" d="M11 10h13M11 15h20M11 20h9"/><path class="pc-st" d="M24 28v5M15 35.500h18"/></svg><span data-state data-on="电脑开着" data-off="电脑关机">电脑开着</span></div></div></div></div><div class="bn-foot"><p>理想计算：输出 &#x3D; 输入 × 占空比，不算损耗。供电低于 19 V 就当电脑关机。新板子还没有实测。</p><details class="bn-table"><summary>用表格看全部数值</summary><table><thead><tr><th scope="col">电池</th><th scope="col">旧模块：占空比</th><th scope="col">旧模块：输出</th><th scope="col">这块板：占空比</th><th scope="col">这块板：输出</th></tr></thead><tbody><tr><th scope="row">26.1 V</th><td>73%</td><td>19.00 V，电脑开着</td><td>74%</td><td>19.20 V，电脑开着</td></tr><tr><th scope="row">24.0 V</th><td>79%</td><td>19.00 V，电脑开着</td><td>80%</td><td>19.20 V，电脑开着</td></tr><tr><th scope="row">22.4 V</th><td>85%</td><td>19.00 V，电脑开着</td><td>86%</td><td>19.20 V，电脑开着</td></tr><tr><th scope="row">21.0 V</th><td>85%</td><td>17.85 V，电脑关机</td><td>91%</td><td>19.20 V，电脑开着</td></tr><tr><th scope="row">20.0 V</th><td>85%</td><td>17.00 V，电脑关机</td><td>96%</td><td>19.20 V，电脑开着</td></tr></tbody></table></details></div></section>
+
+<figure class="fig" id="fig-2" data-kind="schematic"><img decoding="async" width="2170" height="550" srcset="/pics/schematic-0e2ab03a73-400.webp 400w, /pics/schematic-0e2ab03a73-800.webp 800w, /pics/schematic-0e2ab03a73-2170.webp 2170w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAQABABoJaQAA3AA/vJPPCv4sAAA) center/cover" src="/2026/11/18/note-NUCPower/schematic.png" alt="LM61495 buck：左边进电池，右边出 19.2 V" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">图 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">原理图</span></span> <span class="fig-cap">LM61495 buck：左边进电池，右边出 19.2 V</span></figcaption></figure>
+
+<p>板子就是一根直条，两头各一个 XT30，直接串在线中间就行。</p>
+<h2 id="Letting-Claude-draw-it"><a href="#Letting-Claude-draw-it" class="headerlink" title="让 Claude 来画"></a>让 Claude 来画</h2><p>这也是我第一次让 Claude 画 PCB。它通过 MCP 连上嘉立创 EDA 专业版，摆器件、铺铜、跑 DRC 都能自己来。</p>
+<p>一开始我让它整块板子全包，跟它说照着 TI datasheet 里的 layout 抄。它摆出来是这样的：</p>
+<figure class="fig" id="fig-3" data-kind="layout"><img decoding="async" width="1430" height="735" srcset="/pics/layout-claude-a22e1afb15-400.webp 400w, /pics/layout-claude-a22e1afb15-800.webp 800w, /pics/layout-claude-a22e1afb15-1430.webp 1430w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAQCdASoQAAgABABoJQBOgB6QnMqgAP70kIBvxOjrRI87+ui1L0FwNeXHF4uqqGXLbjzU7x3KTP2K+EoAAA==) center/cover" src="/2026/11/18/note-NUCPower/layout-claude.png" alt="Claude（Fable 5.2）摆的布局" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">图 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">Claude（Fable 5.2）摆的布局</span></figcaption></figure>
+
+<p>芯片边上那一圈摆得差不多：输入的小电容贴着两边的引脚，datasheet 就是这么要求的。剩下的部分当电源用就不行了。大电容离电流走的地方老远，两个接口没对齐，有几个小器件还叠在一起，板子也会比实际需要的大很多。</p>
+<p>我直接扔了，自己从头摆：</p>
+<figure class="fig" id="fig-4" data-kind="layout"><img decoding="async" width="1105" height="340" srcset="/pics/layout-mine-8968973dfb-400.webp 400w, /pics/layout-mine-8968973dfb-1105.webp 1105w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAUABABoJYgCdADp7v5UAAD+9FbRC9giUoyqWbnnlp8il3qCEI2uS6zqobePtpQAAA==) center/cover" src="/2026/11/18/note-NUCPower/layout-mine.png" alt="我摆的布局：电流从左到右一条直线" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">图 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">我摆的布局：电流从左到右一条直线</span></figcaption></figure>
+
+<p>画电源，布局就是设计。器件摆对了，铜该怎么铺基本就只有一种合理的画法。摆不对，后面怎么拉线都救不回来。</p>
+<p>有些决定其实都不算 layout 的事。摆到一半我发现，吸收浪涌的那颗大输入电容，封装要是小一号，所有东西就都能对齐，整块板子还能再短一截。那就回去把料换了。没有哪本 datasheet 会教你这么干，都是把器件推来推去的时候看出来的。</p>
+<p>然后我把板子还给 Claude，就一条规矩：别动我的器件。铺铜、走线、中间的间距，还有过孔，都是它画的。</p>
+<figure class="fig" id="fig-5" data-kind="layout"><img decoding="async" width="1920" height="860" srcset="/pics/pcb-e9986780ed-400.webp 400w, /pics/pcb-e9986780ed-800.webp 800w, /pics/pcb-e9986780ed-1280.webp 1280w, /pics/pcb-e9986780ed-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAcABABoJbACdAEPglBsAAD+6V7HlFyxA27hoBV3yZcFYoKoJWnkqggWb4y9f1Nj9F7UbvCbhWAA) center/cover" src="/2026/11/18/note-NUCPower/pcb.png" alt="画完的板子" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">图 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">画完的板子</span></figcaption></figure>
+
+<p>这部分弄得不错，省得我一直点鼠标。但是还得有人看着。我跟它说过孔不要钱，它就打了 680 个。我说这有点多了吧，它又给我改成 97 个。最后定在 150 个左右，每 0.5 A 一个。</p>
+<h2 id="So-can-it-do-layout"><a href="#So-can-it-do-layout" class="headerlink" title="所以它到底能不能画 layout？"></a>所以它到底能不能画 layout？</h2><p>画完这一块，我是这么看的：</p>
+<ul>
+<li><strong>摆器件还是得我来</strong>，至少电源是这样，射频我觉得也一样。好不好全看器件放在哪。</li>
+<li><strong>铺铜、走线、打过孔可以交给它。</strong> 这活又烦规则又清楚，手滑了还有 DRC 兜着。</li>
+<li><strong>简单的 MCU 板子说不定一次就能画成。</strong> 那种基本就是连连看，不过我还没试过。</li>
+</ul>
+<p>agent 干这个以后肯定会强很多，但是换电容那种决定，我还是怀疑它短期内做不出来。FPGA 布线也好，画芯片版图也好，目标是定死的，工具照着目标跑就行。画板子的时候目标自己会变：换颗料能省几毫米，或者多给几毫米，电感就能凉快点，而且从来没人写过你可以这么换。</p>
+<p>我觉得用不了多久，画板子就会变成这样：</p>
+<ol>
+<li>人定目标。</li>
+<li>AI 画原理图，跑仿真。</li>
+<li>人调整用料，决定怎么摆。</li>
+<li>AI 走线、铺铜。</li>
+<li>哪里塞不下，人挪几个器件，AI 再重新走线。</li>
+</ol>
+<h2 id="Status"><a href="#Status" class="headerlink" title="进度"></a>进度</h2><p>板子已经送去打样了。回来以后我会把实测数据补上，先测最要紧的那个：电池掉到 20 V，电脑还开着。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://peijie.dev/zh/2026/11/18/note-NUCPower/">https://peijie.dev/zh/2026/11/18/note-NUCPower/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://peijie.dev/zh" target="_blank">Peijie Liu - 电气工程作品集</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/zh/tags/Quick-Note/">随手记</a><a class="post-meta__tags" href="/zh/tags/Power-Electronics/">电力电子</a><a class="post-meta__tags" href="/zh/tags/PCB-Design/">PCB 设计</a><a class="post-meta__tags" href="/zh/tags/RoboMaster/">RoboMaster</a><a class="post-meta__tags" href="/zh/tags/AI-Agents/">AI agent</a><a class="post-meta__tags" href="/zh/tags/MCP/">MCP</a></div></div><nav class="pl nx inst--notes" aria-label="更多作品"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">下一个通道</span><span class="inst-status">第一名</span><span class="inst-model nx-ch"><span>CH7</span><span aria-hidden="true">&rarr;</span><b>CH8</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1920" height="1483" srcset="/pics/certificate-2d82ca2a35-400.webp 400w, /pics/certificate-2d82ca2a35-800.webp 800w, /pics/certificate-2d82ca2a35-1280.webp 1280w, /pics/certificate-2d82ca2a35-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 380px" src="/2026/01/26/note-TackyAstroach/certificate.png" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/zh/2026/01/26/note-TackyAstroach/">子母机器人</a></p><p class="nx-tag">四足母车带着一台侦察小车，还能把它放出去。黑客松作品，电路全是洞洞板飞线。</p><dl class="inst-readouts"><div style="--i:0"><dt>制作时间</dt><dd><span class="ro-num">36</span> <span class="ro-unit">小时</span></dd></div><div style="--i:1"><dt>成绩</dt><dd><span class="ro-num is-long">第 1 名</span></dd></div></dl><span class="nx-go" aria-hidden="true">阅读全文 <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--notes" d="M0.0 10.2L34.8 10.2L36.0 33.8L38.3 33.8L39.4 10.2L74.2 10.2L75.4 33.8L76.6 33.8L77.7 10.2L112.5 10.2L113.7 33.8L114.8 33.8L116.0 10.2L150.8 10.2L152.0 33.8L154.3 33.8L155.4 10.2L190.2 10.2L191.4 33.8L192.6 33.8L193.7 10.2L228.5 10.2L229.7 33.8L230.8 33.8L232.0 10.2"/><path class="nx-to" d="M240.0 17.4L241.8 7.6L243.6 17.4L245.4 7.6L247.2 17.4L249.0 7.6L250.8 17.4L252.6 7.6L254.4 7.6L256.2 17.4L258.0 7.6L259.8 17.4L261.6 7.6L263.4 17.4L301.2 17.4L303.0 7.6L304.8 7.6L306.6 17.4L308.4 7.6L310.2 17.4L312.0 7.6L313.8 17.4L315.6 7.6L317.4 7.6L319.2 17.4L321.0 7.6L322.8 17.4L324.6 7.6L326.4 17.4L360.6 17.4L362.4 7.6L364.2 17.4L366.0 7.6L367.8 17.4L369.6 17.4L371.4 7.6L373.2 17.4L375.0 7.6L376.8 17.4L378.6 7.6L380.4 17.4L382.2 17.4L384.0 7.6L385.8 17.4L420.0 17.4L421.8 7.6L423.6 17.4L425.4 7.6L427.2 17.4L429.0 7.6L430.8 17.4L432.6 7.6L434.4 7.6L436.2 17.4L438.0 7.6L439.8 17.4L441.6 7.6L443.4 17.4L445.2 7.6L447.0 17.4L481.2 17.4L483.0 7.6L484.8 7.6L486.6 17.4L488.4 7.6L490.2 17.4L492.0 7.6L493.8 17.4L495.6 7.6L497.4 7.6L499.2 17.4L501.0 7.6L502.8 17.4L504.6 7.6L506.4 17.4L540.6 17.4L542.4 7.6L544.2 17.4L546.0 7.6L547.8 17.4L549.6 17.4L551.4 7.6L553.2 17.4L555.0 7.6L556.8 17.4L558.6 7.6L560.4 17.4L562.2 17.4L564.0 7.6L565.8 17.4L600.0 17.4"/><path class="nx-to is-b" d="M240.0 31.5L600.0 31.5"/></svg><span class="nx-demo">示意波形</span></div></div><div class="nx-foot"><a class="nx-prev inst--notes" href="/zh/2026/12/22/note-PowerMac6500/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH6</span><span class="nx-prev-n"><span class="nx-sr">上一个：</span>浏览器里的 Power Mac 6500</span></a><a class="nx-ask" href="/zh/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">在找 2027 年夏天到秋天的硬件设计实习</span><span class="nx-ask-go">找我聊聊 <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="rel-list"><a class="rel inst--notes" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板"><span class="rel-screen"><img width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/02/03/note-ServoShield/PCB3D.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 2 月</span></span><span class="rel-name">舵机驱动扩展板</span></span></a><a class="rel inst--projects" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><span class="rel-screen"><img width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-model">2026 年 11 月</span></span><span class="rel-name">Firsthand</span></span></a><a class="rel inst--projects" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN &#x2F; UART：RoboMaster 机器人的控制接口"><span class="rel-screen"><img width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-model">2026 年 4 月</span></span><span class="rel-name">USB 转 CAN &#x2F; UART Hub</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#The-computer-that-kept-turning-off"><span class="toc-number">1.</span> <span class="toc-text">老是自己关机的电脑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-board"><span class="toc-number">2.</span> <span class="toc-text">板子</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Letting-Claude-draw-it"><span class="toc-number">3.</span> <span class="toc-text">让 Claude 来画</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#So-can-it-do-layout"><span class="toc-number">4.</span> <span class="toc-text">所以它到底能不能画 layout？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Status"><span class="toc-number">5.</span> <span class="toc-text">进度</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>系列文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/01/26/note-TackyAstroach/" title="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记"><img decoding="async" width="1920" height="1483" srcset="/pics/certificate-2d82ca2a35-400.webp 400w, /pics/certificate-2d82ca2a35-800.webp 800w, /pics/certificate-2d82ca2a35-1280.webp 1280w, /pics/certificate-2d82ca2a35-1920.webp 1920w" sizes="130px" src="/2026/01/26/note-TackyAstroach/certificate.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/01/26/note-TackyAstroach/" title="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记">36 小时手搓一台子母机器人：IEEE Robotech 电路笔记</a><time datetime="2026-01-26T05:00:00.000Z" title="发表于 2026-01-26 00:00:00">2026-01-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器"><img decoding="async" width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="130px" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="DAC729：拿 30 年前的老芯片搓一台 18 位解码器" loading='lazy'></a><div class="content"><a class="title" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器">DAC729：拿 30 年前的老芯片搓一台 18 位解码器</a><time datetime="2022-01-12T05:00:00.000Z" title="发表于 2022-01-12 00:00:00">2022-01-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板"><img decoding="async" width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="130px" src="/2026/02/03/note-ServoShield/PCB3D.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="黑客松打完，重新画一块像样的舵机驱动板" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板">黑客松打完，重新画一块像样的舵机驱动板</a><time datetime="2026-02-03T05:00:00.000Z" title="发表于 2026-02-03 00:00:00">2026-02-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2025/03/15/note-gpsdo/" title="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度"><img decoding="async" width="1186" height="767" srcset="/pics/gpsdolayout-bd06b327e0-400.webp 400w, /pics/gpsdolayout-bd06b327e0-800.webp 800w, /pics/gpsdolayout-bd06b327e0-1186.webp 1186w" sizes="130px" src="/2025/03/15/note-gpsdo/gpsdolayout.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度" loading='lazy'></a><div class="content"><a class="title" href="/zh/2025/03/15/note-gpsdo/" title="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度">GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度</a><time datetime="2025-03-15T04:00:00.000Z" title="发表于 2025-03-15 00:00:00">2025-03-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': 'specific', 'data-term': location.pathname.replace(/^\/zh\//, '').replace(/\.\w+$/, '') || 'index' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

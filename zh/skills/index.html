@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>技能清单 | Peijie Liu</title><meta name="description" content="平时在用的：C、Verilog、Python，STM32 和 Xilinx FPGA，ADC/DAC，模拟与电源，PCB 设计，还有仿真和各种测试仪器。"><meta property="og:description" content="平时在用的：C、Verilog、Python，STM32 和 Xilinx FPGA，ADC/DAC，模拟与电源，PCB 设计，还有仿真和各种测试仪器。"><meta property="og:title" content="技能清单"><meta property="og:image" content="https://peijie.dev/images/share/zh/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peijie Liu - 电气工程作品集"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/default.jpg"><meta name="twitter:image:alt" content="Peijie Liu - 电气工程作品集"><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peijie.dev/zh/skills/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:modified_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="电气工程, 佐治亚理工, 模拟电路, FPGA, 机器人, PCB 设计, 音响发烧友, DIY"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/cfa33-23c615c980-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cfa33-23c615c980-1920.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cfa33-23c615c980-1920.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/skills/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '技能清单',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/skills/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/skills/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/skills/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/skills/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="page type-skills" id="body-wrap"><header class="not-home-page fixed" id="page-header" style="background-image: url(/images/cfa33.jpg);--hd:url(/pics/cfa33-23c615c980-1920.webp);--hd-m:url(/pics/cfa33-23c615c980-1280.webp);--hd-l:url(/pics/cfa33-23c615c980-1920.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/skills/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><div class="inst-bar np-kicker"><span class="inst-led" aria-hidden="true"></span><span class="np-path">peijie.dev <i aria-hidden="true">/</i> skills</span></div><h1 id="site-title">技能清单</h1></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h2 class="was-h1" id="Technical-Skills-Expertise"><a href="#Technical-Skills-Expertise" class="headerlink" title="技能清单"></a>技能清单</h2><div class="pl mod-tools" data-mod-tools><label class="mod-find"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span class="mod-sr">筛选技能</span><input type="search" class="mod-q" placeholder="搜一下：FPGA、CAN、Altium、功放……" autocomplete="off" spellcheck="false"></label><button type="button" class="mod-all">全部展开</button><span class="mod-count" aria-live="polite"></span><nav class="mod-jump" aria-label="技能分组"><a class="mod-chip mod--orange" href="#Programming-Languages"><span class="mod-no" aria-hidden="true">01</span>编程语言</a><a class="mod-chip mod--gold" href="#Embedded-FPGA-Hardware"><span class="mod-no" aria-hidden="true">02</span>嵌入式与 FPGA</a><a class="mod-chip mod--sage" href="#Data-Converters-Analog-Front-Ends"><span class="mod-no" aria-hidden="true">03</span>数据转换器与模拟前端</a><a class="mod-chip mod--blue" href="#Analog-Power-Design"><span class="mod-no" aria-hidden="true">04</span>模拟与电源</a><a class="mod-chip mod--lavender" href="#PCB-Design"><span class="mod-no" aria-hidden="true">05</span>PCB 设计</a><a class="mod-chip mod--peach" href="#Simulation-Toolchains"><span class="mod-no" aria-hidden="true">06</span>仿真与工具链</a><a class="mod-chip mod--crimson" href="#Test-Measurement"><span class="mod-no" aria-hidden="true">07</span>测试与测量</a><a class="mod-chip mod--orange" href="#Interfaces-Protocols"><span class="mod-no" aria-hidden="true">08</span>接口与协议</a><a class="mod-chip mod--gold" href="#Communication-Leadership"><span class="mod-no" aria-hidden="true">09</span>沟通与领导力</a></nav></div><div class="pl mods"><section class="mod mod--orange" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">01</span><i class="fas fa-code mod-ico" aria-hidden="true"></i><h2 id="Programming-Languages"><a href="#Programming-Languages" class="headerlink" title="编程语言"></a>编程语言</h2><span class="mod-n">2 项</span></header><div class="mod-body"><div class="mod-row"><div class="mod-key"><span class="mod-name">熟练</span><span class="mod-level" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="mod-text">固件写 <strong>C</strong>，RTL 写 <strong>Verilog</strong>，控制仪器和批量跑 ngspice 用 <strong>Python</strong>。</p>
+<ul class="mod-tags"><li>C</li>
+<li>Verilog HDL</li>
+<li>Python</li>
+<li>Tcl</li>
+<li>Arm 汇编</li></ul>
+</div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">有经验</span><span class="mod-level" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="mod-text">用 <strong>MATLAB</strong> 和 Simulink 做信号处理，也写嵌入式 C++ 和 RISC-V 汇编。</p>
+<ul class="mod-tags"><li>MATLAB</li>
+<li>Simulink</li>
+<li>C++</li>
+<li>RISC-V 汇编</li></ul>
+</div></div></section><section class="mod mod--gold" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">02</span><i class="fas fa-microchip mod-ico" aria-hidden="true"></i><h2 id="Embedded-FPGA-Hardware"><a href="#Embedded-FPGA-Hardware" class="headerlink" title="嵌入式与 FPGA"></a>嵌入式与 FPGA</h2><span class="mod-n">4 项</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">STM32（Arm Cortex-M）</span></div>
+<p class="mod-text">从 F0 到 H7 写过<strong>七个系列</strong>的固件，用 FreeRTOS、HAL 和 DMA。</p>
+<ul class="mod-tags"><li>F0</li>
+<li>F1</li>
+<li>F4</li>
+<li>G0</li>
+<li>G4</li>
+<li>H5</li>
+<li>H7</li></ul>
+<div class="mod-detail"><ul>
+<li>正在设计一个抗坠毁的 STM32H5 黑匣子：三重镜像的 2 Gb NOR + 8 Mb FeRAM，数据从无源 CAN FD 旁路监听进来。</li>
+<li>Dumbbell Lite 功放里的 STM32G0：低功耗检测输入信号，自动开关机。</li>
+<li>第一版超级电容控制器用的是 STM32G474；同一套控制算法在 H7 上也跑过，后来才换到 TI F28P650。</li>
+<li>USB 转 CAN 用的是 STM32F072 模块，跑开源的 candleLight 固件。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">TI C2000 实时 MCU</span></div>
+<p class="mod-text">用 F28P650 做数字电源，电流环在 CLA 里<strong>逐周期跑 250 kHz</strong>。</p>
+<ul class="mod-tags"><li>F28P650</li>
+<li>F28388D</li>
+<li>F28388S</li>
+<li>CLB</li>
+<li>EtherCAT</li></ul>
+<div class="mod-detail"><ul>
+<li>把 25 A 双向超级电容 buck-boost 从 STM32G474 搬到 F28P650：电流环从 32 kHz 提到 250 kHz，硬件保护用 CMPSS + CLB 来关断。</li>
+<li>F28388D 上做过 EtherCAT 主站（移植 SOEM）和从站。</li>
+<li>评审过一套电表校准系统里老化的 DSP + CPLD 核心板，提议用一颗 F28388S 换掉，原理图也画了，4 路同步 SPI 用 CLB 实现。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">其他 MCU 平台</span></div>
+<p class="mod-text">TM4C 加热板，8 路加强隔离，40–200 °C 都能稳在 <strong>±0.3 °C</strong>。</p>
+<ul class="mod-tags"><li>TM4C</li>
+<li>Arduino</li>
+<li>ESP32</li>
+<li>nRF52840</li>
+<li>RP2040</li></ul>
+<div class="mod-detail"><ul>
+<li>µCHIMERA 能量采集器用的是 nRF52840；黑客松那台四足机器人，遥控器是 ESP32 加 nRF24L01。</li>
+<li>给 Arduino Uno Q 画的扩展板用 USB-PD 3.1 供电，上面加了一颗 Raspberry Pi Pico 当协处理器，专管舵机时序。</li>
+<li>IEEE Robotech 2026 四足机器人的八个舵机用 PWM 控制，子车用 H 桥。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Xilinx FPGA</span></div>
+<p class="mod-text">Zynq-7000、UltraScale+ 写 Verilog；自己画过带 <strong>DDR3</strong> 的核心板，PCIe、SFP+ 也测过。</p>
+<ul class="mod-tags"><li>Zynq-7000</li>
+<li>UltraScale+</li>
+<li>Artix-7</li>
+<li>Kintex-7</li></ul>
+<div class="mod-detail"><ul>
+<li>自己设计的 XC7Z020 核心板（Artix-7 架构），带两颗 DDR3。</li>
+<li>给买来的 Zynq XC7Z015 开发板做了一块 AD9767 DAC + AD9238 ADC 子卡。</li>
+<li>正在设计一块 10 层控制板（Zynq XC7Z045，Kintex-7 架构，加 TI F28388D），用 FPGA 实时推理基于 MLP 的强化学习运动策略。</li>
+</ul></div></div></div></section><section class="mod mod--sage" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">03</span><i class="fas fa-chart-line mod-ico" aria-hidden="true"></i><h2 id="Data-Converters-Analog-Front-Ends"><a href="#Data-Converters-Analog-Front-Ends" class="headerlink" title="数据转换器与模拟前端"></a>数据转换器与模拟前端</h2><span class="mod-n">4 项</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">硬件在环（HITL）模拟 I&#x2F;O</span></div>
+<p class="mod-text"><strong>34 路</strong>通道，仿出 RTD、压力、热电偶和阀门的信号，ENOB 13.3 位。</p>
+<ul class="mod-tags"><li>13.3-bit ENOB</li>
+<li>10 kHz 闭环</li>
+<li>自校准</li></ul>
+<div class="mod-detail"><ul>
+<li>跑在 10 kHz 的实时闭环火箭仿真里，带自校准和 ADC 回读。</li>
+<li>后级：THP210 全差分放大器、OPA2210 + MOSFET 电流沉、XTR111 电压转电流。</li>
+<li>从原理图做到焊好的 6 层混合信号 PCB；能注入传感器数据和故障，复现任意飞行状态，现在是队里的 CI 测试台。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">飞法级电容读出</span></div>
+<p class="mod-text">非破坏性读 fF 级铁电 nvCap 阵列，1 µs 做到 <strong>0.2 fF rms</strong>（仿真）。</p>
+<ul class="mod-tags"><li>电荷放大器</li>
+<li>CDS</li>
+<li>GF 28 nm</li>
+<li>ngspice</li></ul>
+<div class="mod-detail"><ul>
+<li>在 Laboratory for Emerging Devices and Circuits 做的研究，芯片是 GlobalFoundries 28 nm。</li>
+<li>电荷放大器放在探针这一侧，寄生电容到器件电容的 100 倍以上也扛得住。</li>
+<li>用相关双采样压掉失调和 1&#x2F;f 噪声。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">高速转换器</span></div>
+<p class="mod-text">给 Zynq XC7Z015 开发板做的 AD9767 DAC + AD9238 ADC 子卡，带 <strong>LVDS 链路</strong>和时钟分发。</p>
+<ul class="mod-tags"><li>AD9767</li>
+<li>AD9238</li>
+<li>AD5676R</li>
+<li>LVDS</li></ul>
+<div class="mod-detail"><ul>
+<li>设计这块子卡，是为了校准 DSCope M454 USB 3 示波器前端的线性度。</li>
+<li>HITL 测试板：AD5676R DAC 挂在 50 MHz SPI 上，板子之间走 LVDS。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">高解析音频 DAC</span></div>
+<p class="mod-text">ES9039Q2M 加 I&#x2F;V 和低通输出级，做到 <strong>&gt;21 位 ENOB</strong>。</p>
+<ul class="mod-tags"><li>ES9039Q2M</li>
+<li>I/V + LPF</li>
+<li>R-2R</li>
+<li>18-bit NOS</li></ul>
+<div class="mod-detail"><ul>
+<li>水月雨 DAC 研究：THD -145 dB，THD+N -123 dB。</li>
+<li>一台非过采样的 18 位 R-2R DAC，用采样保持级去毛刺，输出做 Sallen-Key 滤波。</li>
+</ul></div></div></div></section><section class="mod mod--blue" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">04</span><i class="fas fa-bolt mod-ico" aria-hidden="true"></i><h2 id="Analog-Power-Design"><a href="#Analog-Power-Design" class="headerlink" title="模拟与电源"></a>模拟与电源</h2><span class="mod-n">4 项</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">音频功放</span></div>
+<p class="mod-text">Super FDA，200 W 全差分 Class AB，THD <strong>-129 dB</strong>（1 W 阻性负载，1 kHz）。</p>
+<ul class="mod-tags"><li>Class AB</li>
+<li>Class D</li>
+<li>已售 12 台</li></ul>
+<div class="mod-detail"><ul>
+<li>1 W 阻性负载、1 kHz 下 THD+N 是 -110 dB；CMFB、全局&#x2F;局部反馈都能切换，带 MOSFET 偏置补偿。</li>
+<li>相位裕度和增益裕度留得够，反馈线可以直接从音箱端子那头接回来。</li>
+<li>Dumbbell Lite：5×5 cm、80 W 的无滤波器 Class D 功放，功率模式由 MCU 切换。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">功率变换</span></div>
+<p class="mod-text"><strong>25 A</strong> 双向超级电容 buck-boost、占空比最高 98% 的 10 A buck、20 A LDO。</p>
+<ul class="mod-tags"><li>Buck-boost</li>
+<li>Buck</li>
+<li>LDO</li>
+<li>超级电容</li></ul>
+<div class="mod-detail"><ul>
+<li>20 A LDO 是给 Super FDA 供电的，压差 2.5 V。</li>
+<li>HITL 测试板上的低 EMI 扩频电源：24 V 升 48 V 的 boost（LM51571）和 6 V 的 buck（LMR36015）。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">能量采集</span></div>
+<p class="mod-text">µCHIMERA，设计目标 <strong>5 µW 到 510 mW</strong> 太阳能 MPPT、40 mV TEG 冷启动，还能接压电。</p>
+<ul class="mod-tags"><li>MPPT</li>
+<li>TEG</li>
+<li>压电</li>
+<li>InVenture Prize</li></ul>
+<div class="mod-detail"><ul>
+<li>InVenture Prize 2026：拿到 $1,000 种子资金，4 个人的队伍，我是总工程师兼创始人。</li>
+<li>每个模块的 PMIC 给一颗 0.47 F 超级电容充到 5.5 V。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">精密设计</span></div>
+<p class="mod-text">HITL 热电偶通道：噪声 <strong>&lt;1 µVrms</strong>，漂移 &lt;10 ppm&#x2F;°C，失调 &lt;1 mV，匹配 ±0.5 mV。</p>
+<ul class="mod-tags"><li>低噪声</li>
+<li>低漂移</li>
+<li>JFET 输入</li>
+<li>TMP112</li></ul>
+<div class="mod-detail"><ul>
+<li>Super FDA 可以选配 JFET（JFE2140）超低噪声输入级。</li>
+<li>每块 HITL 板上都有一颗 TMP112 做温度补偿。</li>
+</ul></div></div></div></section><section class="mod mod--lavender" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">05</span><i class="fas fa-layer-group mod-ico" aria-hidden="true"></i><h2 id="PCB-Design"><a href="#PCB-Design" class="headerlink" title="PCB 设计"></a>PCB 设计</h2><span class="mod-n">2 项</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Layout</span></div>
+<p class="mod-text">画过 <strong>20 多块板</strong>，2 到 10 层混合信号都有，DDR3 也走过。</p>
+<ul class="mod-tags"><li>Altium Designer</li>
+<li>lcEDA</li>
+<li>OrCAD</li>
+<li>SI Analyzer</li></ul>
+<div class="mod-detail"><ul>
+<li>DDR3 走线：XC7Z020 核心板上两颗；10 层的 XC7Z045 板（还在设计）上四颗（32 位），分两组 fly-by，正反面都有。</li>
+<li>混合信号板用 SI 仿真检查；USB 走阻抗控制的差分对。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">产品化硬件</span></div>
+<p class="mod-text">TM4C 加热板已经在<strong>试产</strong>，8 块一起带电表加热测试仪的全部 64 路。</p>
+<ul class="mod-tags"><li>试产</li>
+<li>TM4C</li>
+<li>RS-485</li></ul>
+<div class="mod-detail"><ul>
+<li>板子的固件是我写的，在现成的 RS-485 机架里协调 8 块板的协议也是。</li>
+<li>Super FDA 和 Dumbbell Lite 功放：Super FDA 的 PCB 改了 5 版，一共卖出 12 台。</li>
+</ul></div></div></div></section><section class="mod mod--peach" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">06</span><i class="fas fa-wave-square mod-ico" aria-hidden="true"></i><h2 id="Simulation-Toolchains"><a href="#Simulation-Toolchains" class="headerlink" title="仿真与工具链"></a>仿真与工具链</h2><span class="mod-n">2 项</span></header><div class="mod-body"><div class="mod-row"><div class="mod-key"><span class="mod-name">电路仿真</span></div>
+<p class="mod-text">噪声分析、CDS 加权的 PSD 积分、<strong>蒙特卡洛</strong>，都用 Python 脚本跑。</p>
+<ul class="mod-tags"><li>ngspice</li>
+<li>LTspice</li>
+<li>PSpice</li>
+<li>TINA-TI</li></ul>
+</div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">固件与 FPGA 工具链</span></div>
+<p class="mod-text">FPGA 做综合和 RTL 仿真；固件用厂商 IDE，也用 <strong>CMake</strong> 编译。</p>
+<ul class="mod-tags"><li>Vivado</li>
+<li>ModelSim</li>
+<li>STM32CubeIDE</li>
+<li>CCS</li></ul>
+</div></div></section><section class="mod mod--crimson" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">07</span><i class="fas fa-gauge-high mod-ico" aria-hidden="true"></i><h2 id="Test-Measurement"><a href="#Test-Measurement" class="headerlink" title="测试与测量"></a>测试与测量</h2><span class="mod-n">4 项</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">示波器与逻辑分析</span></div>
+<p class="mod-text">用 Keysight、Rigol、DSCope 示波器调混合信号，做<strong>协议解码</strong>。</p>
+<ul class="mod-tags"><li>InfiniiVision</li>
+<li>Rigol MSO</li>
+<li>DSCope M454</li></ul>
+<div class="mod-detail"><ul>
+<li>协议解码（I2C、SPI、UART）、FFT 分析、高级触发、差分探头。</li>
+<li>新板子调固件用逻辑分析仪和 JTAG&#x2F;SWD 调试器（ST-Link、J-Link）。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">射频与信号分析</span></div>
+<p class="mod-text">Keysight N9000B CXA 信号分析仪、EXG 信号源、<strong>矢量网络分析仪</strong>。</p>
+<ul class="mod-tags"><li>N9000B CXA</li>
+<li>EXG</li>
+<li>VNA</li>
+<li>相位噪声</li></ul>
+<div class="mod-detail"><ul>
+<li>帮朋友测过一台 GPS 驯服振荡器的中心频率、输出功率和相位噪声：40 ppb 或者更好，再往下就受限于测试仪器了。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">精密与音频测量</span></div>
+<p class="mod-text">Audio Precision <strong>APx555</strong>、6 位半万用表、LCR 表、热成像。</p>
+<ul class="mod-tags"><li>6.5-digit DMM</li>
+<li>Fluke 289</li>
+<li>LCR</li>
+<li>热成像</li></ul>
+<div class="mod-detail"><ul>
+<li>核对台式电源的电压和电流读数，拿 Fluke 289 当参考表。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">仪器自动化</span></div>
+<p class="mod-text"><strong>Firsthand</strong>：开源 MCP 工具，让 AI agent 自己操作示波器、万用表和电源。</p>
+<ul class="mod-tags"><li>PyPI</li>
+<li>MCP</li>
+<li>Ghidra</li>
+<li>Frida</li></ul>
+<div class="mod-detail"><ul>
+<li>PyPI 上有三个 CLI + MCP 包，里面包括 Fluke IR3000 FC 适配器的 Bluetooth LE 客户端。</li>
+<li>用 Ghidra 和 Frida 逆向了一台 USB 3 示波器的协议，200 MSa&#x2F;s 实时送进 agent 写的脚本。</li>
+</ul></div></div></div></section><section class="mod mod--orange" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">08</span><i class="fas fa-tower-broadcast mod-ico" aria-hidden="true"></i><h2 id="Interfaces-Protocols"><a href="#Interfaces-Protocols" class="headerlink" title="接口与协议"></a>接口与协议</h2><span class="mod-n">2 项</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">串行与现场总线</span></div>
+<p class="mod-text">CAN 和 <strong>CAN FD</strong>、EtherCAT 主从站、RS-485，还有 I2C、SPI&#x2F;QSPI、UART、RS-232。</p>
+<ul class="mod-tags"><li>CAN FD</li>
+<li>EtherCAT</li>
+<li>RS-485</li>
+<li>QSPI</li>
+<li>RS-232</li></ul>
+<div class="mod-detail"><ul>
+<li>USB 转 CAN：七口 USB 2.0 hub 后面挂四路 CAN 和三路 UART。</li>
+<li>飞行黑匣子用的无源 CAN FD 旁路监听。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">高速与无线</span></div>
+<p class="mod-text"><strong>USB 3</strong> 连续传 200 MSa&#x2F;s，以太网跑 TCP&#x2F;IP，PCIe 2.0 和 SFP+ 链路也测过。</p>
+<ul class="mod-tags"><li>USB 3</li>
+<li>PCIe 2.0</li>
+<li>SFP+</li>
+<li>以太网</li>
+<li>BLE</li></ul>
+<div class="mod-detail"><ul>
+<li>nRF24L01 无线，指令和遥测用自定义协议，200 ms 失控保护。</li>
+<li>在 FPGA 测试工程里跑通过 PCIe 2.0 和 SFP+ 链路。</li>
+</ul></div></div></div></section><section class="mod mod--gold" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">09</span><i class="fas fa-people-group mod-ico" aria-hidden="true"></i><h2 id="Communication-Leadership"><a href="#Communication-Leadership" class="headerlink" title="沟通与领导力"></a>沟通与领导力</h2><span class="mod-n">4 项</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">带队</span></div>
+<p class="mod-text">RoboRambler <strong>电控组长</strong>，YJSP <strong>航电可靠性负责人</strong>。</p>
+<ul class="mod-tags"><li>RoboRambler</li>
+<li>YJSP</li>
+<li>Robotech 第一</li>
+<li>VEX</li></ul>
+<div class="mod-detail"><ul>
+<li>RoboRambler 是佐治亚理工的 RoboMaster 战队，YJSP（Yellow Jacket Space Program）是佐治亚理工液体火箭队。我之前在 YJSP 当过 HITL 责任工程师和航电工程师。</li>
+<li>µCHIMERA 的总工程师兼创始人（4 人团队）；IEEE Robotech 2026 第一名队伍的电子总工程师。</li>
+<li>高中当 VEX 机器人社社长：社员多了 25%，带队打进 VEX 全球总决赛。</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">写作与展示</span></div>
+<p class="mod-text">写项目文章和开源文档，还有一篇<strong>已发表的会议论文</strong>。</p>
+<ul class="mod-tags"><li>项目文章</li>
+<li>README</li>
+<li>会议论文</li>
+<li>路演</li></ul>
+<div class="mod-detail"><ul>
+<li>论文发在 2023 International Conference on Machine Learning and Automation（<a target="_blank" rel="noopener" href="https://doi.org/10.54254/2755-2721/34/20230311">doi:10.54254&#x2F;2755-2721&#x2F;34&#x2F;20230311</a>）。</li>
+<li>在 InVenture Prize 2026 上给 µCHIMERA 路演（拿到 $1,000 种子资金）。</li>
+<li>Firsthand 的协议文档里，每条结论都标了来源：FIRMWARE、MEASURED、VENDOR 或 INFERRED。</li>
+</ul></div></div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">做视频</span></div>
+<p class="mod-text">B 站 <strong>100 万+ 播放</strong>、1 万+ 粉丝，做 DIY 和音频产品评测。</p>
+<ul class="mod-tags"><li>Bilibili</li>
+<li>水月雨评测</li>
+<li>直播</li></ul>
+</div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">语言</span></div>
+<p class="mod-text">工作用<strong>中英文</strong>，学术会议和直播也用。</p>
+<ul class="mod-tags"><li>英语流利</li>
+<li>中文母语</li>
+<li>日语入门</li></ul>
+</div></div></section></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Technical-Skills-Expertise"><span class="toc-number">1.</span> <span class="toc-text">技能清单</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Programming-Languages"><span class="toc-number">1.1.</span> <span class="toc-text">编程语言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Embedded-FPGA-Hardware"><span class="toc-number">1.2.</span> <span class="toc-text">嵌入式与 FPGA</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Data-Converters-Analog-Front-Ends"><span class="toc-number">1.3.</span> <span class="toc-text">数据转换器与模拟前端</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Analog-Power-Design"><span class="toc-number">1.4.</span> <span class="toc-text">模拟与电源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PCB-Design"><span class="toc-number">1.5.</span> <span class="toc-text">PCB 设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Simulation-Toolchains"><span class="toc-number">1.6.</span> <span class="toc-text">仿真与工具链</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Test-Measurement"><span class="toc-number">1.7.</span> <span class="toc-text">测试与测量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Interfaces-Protocols"><span class="toc-number">1.8.</span> <span class="toc-text">接口与协议</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Communication-Leadership"><span class="toc-number">1.9.</span> <span class="toc-text">沟通与领导力</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/zh/categories/Tech-Notes/"><span class="card-category-list-name">技术笔记</span><span class="card-category-list-count">6</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/zh/categories/Technical-Projects/"><span class="card-category-list-name">技术项目</span><span class="card-category-list-count">5</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/zh/categories/Stories-Writing/"><span class="card-category-list-name">随笔</span><span class="card-category-list-count">6</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/zh/tags/Servo-Control/" style="font-size: 1.1em; color: #999">舵机控制</a> <a href="/zh/tags/Signal-Analyzer/" style="font-size: 1.3em; color: #99a1ac">信号分析仪</a> <a href="/zh/tags/PCB-Design/" style="font-size: 1.5em; color: #99a9bf">PCB 设计</a> <a href="/zh/tags/DAC/" style="font-size: 1.1em; color: #999">DAC</a> <a href="/zh/tags/Arduino/" style="font-size: 1.1em; color: #999">Arduino</a> <a href="/zh/tags/Robotics/" style="font-size: 1.2em; color: #999da3">机器人</a> <a href="/zh/tags/CAN-Bus/" style="font-size: 1.1em; color: #999">CAN 总线</a> <a href="/zh/tags/Identity/" style="font-size: 1.1em; color: #999">自我认同</a> <a href="/zh/tags/Open-Source/" style="font-size: 1.1em; color: #999">开源</a> <a href="/zh/tags/HDMI/" style="font-size: 1.1em; color: #999">HDMI</a> <a href="/zh/tags/Energy-Harvesting/" style="font-size: 1.1em; color: #999">能量采集</a> <a href="/zh/tags/MCP/" style="font-size: 1.2em; color: #999da3">MCP</a> <a href="/zh/tags/Audio-Engineering/" style="font-size: 1.1em; color: #999">音频工程</a> <a href="/zh/tags/AI-Agents/" style="font-size: 1.2em; color: #999da3">AI agent</a> <a href="/zh/tags/RoboMaster/" style="font-size: 1.2em; color: #999da3">RoboMaster</a> <a href="/zh/tags/Leadership/" style="font-size: 1.1em; color: #999">领导力</a> <a href="/zh/tags/Testing/" style="font-size: 1.2em; color: #999da3">测试</a> <a href="/zh/tags/Quick-Note/" style="font-size: 1.4em; color: #99a5b6">随手记</a> <a href="/zh/tags/Hackathon/" style="font-size: 1.1em; color: #999">黑客松</a> <a href="/zh/tags/Entrepreneurship/" style="font-size: 1.1em; color: #999">创业</a> <a href="/zh/tags/Analog-Design/" style="font-size: 1.1em; color: #999">模拟电路</a> <a href="/zh/tags/Embedded-Systems/" style="font-size: 1.4em; color: #99a5b6">嵌入式</a> <a href="/zh/tags/Retro-Computing/" style="font-size: 1.1em; color: #999">老电脑</a> <a href="/zh/tags/Vintage-Hardware/" style="font-size: 1.1em; color: #999">老硬件</a> <a href="/zh/tags/Power-Electronics/" style="font-size: 1.3em; color: #99a1ac">电力电子</a> <a href="/zh/tags/Medical-Devices/" style="font-size: 1.1em; color: #999">医疗设备</a> <a href="/zh/tags/ESP32/" style="font-size: 1.1em; color: #999">ESP32</a> <a href="/zh/tags/Engineering/" style="font-size: 1.2em; color: #999da3">工程</a> <a href="/zh/tags/Reflection/" style="font-size: 1.5em; color: #99a9bf">感想</a> <a href="/zh/tags/Zynq/" style="font-size: 1.1em; color: #999">Zynq</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span><a class="card-more-btn" href="/zh/archives/"
+            title="查看更多">
+            <i class="fas fa-angle-right"></i>
+          </a></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/12/">
+            <span class="card-archive-list-date">
+              2026 年 12 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/11/">
+            <span class="card-archive-list-date">
+              2026 年 11 月
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/04/">
+            <span class="card-archive-list-date">
+              2026 年 4 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/03/">
+            <span class="card-archive-list-date">
+              2026 年 3 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/02/">
+            <span class="card-archive-list-date">
+              2026 年 2 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2026/01/">
+            <span class="card-archive-list-date">
+              2026 年 1 月
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2025/09/">
+            <span class="card-archive-list-date">
+              2025 年 9 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/zh/archives/2025/08/">
+            <span class="card-archive-list-date">
+              2025 年 8 月
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">17</div></div><div class="webinfo-item"><div class="item-name">本站总字数 :</div><div class="item-count">32167</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-24T05:34:22.906Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

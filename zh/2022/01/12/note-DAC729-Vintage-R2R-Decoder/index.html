@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>DAC729：拿 30 年前的老芯片搓一台 18 位解码器 | Peijie Liu</title><meta name="description" content="淘到一对 90 年代的 DAC729KH，18 位，挺少见的。我给它们配了全分立的数字逻辑和一堆老件，做成一台 NOS 解码器，供电和结构用的是新办法。"><meta property="og:description" content="淘到一对 90 年代的 DAC729KH，18 位，挺少见的。我给它们配了全分立的数字逻辑和一堆老件，做成一台 NOS 解码器，供电和结构用的是新办法。"><meta property="og:image" content="https://peijie.dev/images/share/zh/note-DAC729-Vintage-R2R-Decoder.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DAC729 R-2R 解码器：90 年代的 Burr-Brown 18 位 R-2R 芯片，配分立 74 逻辑，搓成一台 NOS 解码器。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/note-DAC729-Vintage-R2R-Decoder.jpg"><meta name="twitter:image:alt" content="DAC729 R-2R 解码器：90 年代的 Burr-Brown 18 位 R-2R 芯片，配分立 74 逻辑，搓成一台 NOS 解码器。"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/#post","mainEntityOfPage":"https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/","url":"https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/","headline":"DAC729：拿 30 年前的老芯片搓一台 18 位解码器","description":"淘到一对 90 年代的 DAC729KH，18 位，挺少见的。我给它们配了全分立的数字逻辑和一堆老件，做成一台 NOS 解码器，供电和结构用的是新办法。","image":"https://peijie.dev/images/share/zh/note-DAC729-Vintage-R2R-Decoder.jpg","datePublished":"2022-01-12T05:00:00.000Z","dateModified":"2026-12-23T05:00:00.000Z","inLanguage":"zh-CN","keywords":["音频电子","老硬件","DAC","NOS 设计","随手记","平台迁移"],"isPartOf":{"@id":"https://peijie.dev/zh/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DAC729：拿 30 年前的老芯片搓一台 18 位解码器">
+<meta property="og:url" content="https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2022-01-12T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="DAC">
+<meta property="article:tag" content="NOS 设计">
+<meta property="article:tag" content="平台迁移">
+<meta property="article:tag" content="老硬件">
+<meta property="article:tag" content="随手记">
+<meta property="article:tag" content="音频电子"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/dac729-52bc1867ef-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/dac729-52bc1867ef-1922.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/dac729-52bc1867ef-1922.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'DAC729：拿 30 年前的老芯片搓一台 18 位解码器',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2022/01/12/note-DAC729-Vintage-R2R-Decoder/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2022/01/12/note-DAC729-Vintage-R2R-Decoder/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg);--hd:url(/pics/dac729-52bc1867ef-1922.webp);--hd-m:url(/pics/dac729-52bc1867ef-1280.webp);--hd-l:url(/pics/dac729-52bc1867ef-1922.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a><a class="nav-page-title" href="/zh/"><span class="site-name">DAC729：拿 30 年前的老芯片搓一台 18 位解码器</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--notes"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-status">在用</span><span class="inst-model">2022</span></div><h1 class="post-title">DAC729：拿 30 年前的老芯片搓一台 18 位解码器</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2022-01-12T05:00:00.000Z" title="发表于 2022-01-12 00:00:00">2022-01-12</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-23T05:00:00.000Z" title="更新于 2026-12-23 00:00:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/zh/categories/Tech-Notes/">技术笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">2421</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>10 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--notes"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">关键指标</span><span class="inst-status">在用</span><span class="inst-model">2022</span></div><p class="inst-what">90 年代的 Burr-Brown 18 位 R-2R 芯片，配分立 74 逻辑，搓成一台 NOS 解码器。</p><dl class="pl inst-readouts"><div style="--i:0"><dt>THD</dt><dd><span class="ro-num">-99.1</span> <span class="ro-unit">dB</span></dd><dd class="ro-proof"><a class="proof proof--measured" href="#fig-10" title="实测值，点开看依据"><i aria-hidden="true"></i>实测<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:1"><dt>分辨率</dt><dd><span class="ro-num is-long">18-bit R-2R</span></dd></div><div style="--i:2"><dt>供电</dt><dd><span class="ro-num is-long">USB-PD 20 V</span></dd></div></dl></div><p class="tr-note">中文版由 Claude 根据英文版重写，<a data-lang-sw href="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" hreflang="en">查看原文</a>。</p><details class="ai-disclaimer">
+<summary><strong>AI 使用声明</strong>（点击展开）</summary>
+
+<p>这篇搬到新网站的时候，用 AI 稍微顺了一下文字。里面的观察都是我自己的，不过很多 PCB 是从 hifidiy 论坛的设计改来的，下面的提醒里有写。</p>
+<p><strong>想看正经的项目文档？</strong> 去<a href="/zh/categories/Technical-Projects/">技术项目</a>看看。<br><strong>想看我自己写的？</strong> 去<a href="/zh/categories/Stories-Writing/">随笔</a>看看。</p>
+</details>
+
+<hr>
+</details>
+
+<details class="deprecation-warning">
+<summary><strong>老项目提醒</strong>（点击展开）</summary>
+
+<p><strong>这是我早年做的，非常老的一个项目。</strong> 有几件事先说清楚：</p>
+<ul>
+<li>很多 PCB 是从 hifidiy 论坛的设计改的，不是我原创</li>
+<li>有些板子的原理图已经找不全了（hifidiy 砍了服务器）</li>
+<li>layout 放到今天看，不符合高速设计的规矩（居然还有 90° 走线！）</li>
+<li><strong>不建议照着做</strong>，看个乐子就好</li>
+<li><strong>但是这个项目真的很可爱，值得拿出来怀念一下</strong></li>
+</ul>
+</details>
+
+<h2 id="Platform-Migration-Notice"><a href="#Platform-Migration-Notice" class="headerlink" title="先说一下搬家的事"></a>先说一下搬家的事</h2><p><strong>说明：</strong> 我正在把以前发在各个平台的 DIY 项目搬到这个网站，前后攒了快<strong>五年</strong>的东西。得搬一阵子，这篇是第一篇。</p>
+<hr>
+<h2 id="Quick-Context"><a href="#Quick-Context" class="headerlink" title="先看芯片"></a>先看芯片</h2><figure class="fig" id="fig-1" data-kind="photo"><img decoding="async" width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQAAkABABoJagCsAEUejSXO+AA/vDt63IzC3fOAkCJaQOVuilvW7mGeXTljBXOu3P4uWCS9bthgA7KebqKZxq1a0flAfvhtYvjxwWK8I3UKnshxI/kAAAA) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg" alt="DAC729KH，镀金的陶瓷 DIP40 封装，真好看" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">图 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">DAC729KH，镀金的陶瓷 DIP40 封装，真好看</span></figcaption></figure>
+
+<p>我在二手市场淘到一对 <strong>Burr-Brown DAC729KH</strong>，90 年代初的 18 位 R-2R 精密 DAC。封装是密封的 <strong>CerDIP40 陶瓷封装</strong>，引脚镀金，顶上那块屏蔽盖是钎焊在陶瓷基板上的。</p>
+<p><strong>这是我见过最好看的芯片！</strong> 太可爱了！</p>
+<p>玩 Hi-Fi 的人，一想到能让 30 年前的芯片放歌，手就痒得不行。<strong>五年过去了，这台解码器还在我的工作台上占着一个特别的位置，NOS + R-2R 这个味道是真的好听。</strong></p>
+<figure class="fig" id="fig-2" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/benchtop-c050b1a72a-400.webp 400w, /pics/benchtop-c050b1a72a-800.webp 800w, /pics/benchtop-c050b1a72a-1280.webp 1280w, /pics/benchtop-c050b1a72a-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAgCdASoQAAkABABoJYwC7H8AGLVDFLM1VoAA/unvInhuzdieBYCAz2pU9rEEuv6kRLBSLXgkh/fB7ECtfP8xjUwI4R7oGyAAAA==) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/benchtop.jpg" alt="五年后，这台 DAC729 解码器还在我工作台上用着" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">图 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">五年后，这台 DAC729 解码器还在我工作台上用着</span></figcaption></figure>
+
+<hr>
+<h2 id="The-Build-Fully-Discrete-Digital-Logic"><a href="#The-Build-Fully-Discrete-Digital-Logic" class="headerlink" title="开搓：数字部分全用分立逻辑"></a>开搓：数字部分全用分立逻辑</h2><h3 id="Digital-Section-I2S-to-18-bit-Parallel-Conversion"><a href="#Digital-Section-I2S-to-18-bit-Parallel-Conversion" class="headerlink" title="数字部分：I2S 转 18 位并行"></a>数字部分：I2S 转 18 位并行</h3><p>想拿 DAC729 做解码，前面得先处理一下数字信号。活不复杂，就这几步：</p>
+<ol>
+<li><strong>拆 I2S</strong>：左右声道分开</li>
+<li><strong>砍位数</strong>：32 位音频只留最高的 18 位</li>
+<li><strong>串转并</strong>：用移位寄存器做，顺便产生采样保持要用的 LE 信号</li>
+<li><strong>并行送数</strong>：18 位一起送进 DAC729</li>
+</ol>
+<p><strong>这里最关键的一个选择：</strong> 纯 <strong>NOS（不做过采样）</strong>，不升频，也不加数字滤波，模拟味能留多少留多少。</p>
+<p><strong>没用 FPGA。</strong> 我用的是<strong>分立的 74 系列逻辑芯片</strong>，要复古就复古到底！而且专门去找了<strong>飞利浦产的白字 DIP 74 芯片</strong>，不要激光打标的，就为了那个老味道。</p>
+<figure class="fig" id="fig-3" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/mid-8ecfd1cd8e-400.webp 400w, /pics/mid-8ecfd1cd8e-800.webp 800w, /pics/mid-8ecfd1cd8e-1280.webp 1280w, /pics/mid-8ecfd1cd8e-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAkABABoJQBOgMW+1P0fsA/YwAD+Z4nQfuIzak68aYmuWySGVph1m10AchDUN+r4VQg05dwq8gpAfX8jb1hzeU/wUlcxZ2hJgAAA) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/mid.jpg" alt="分立 74 逻辑，全是飞利浦白字" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">图 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">分立 74 逻辑，全是飞利浦白字</span></figcaption></figure>
+
+<h3 id="Analog-Section-Sample-Hold-Circuit"><a href="#Analog-Section-Sample-Hold-Circuit" class="headerlink" title="模拟部分：采样保持"></a>模拟部分：采样保持</h3><p>DAC729 本来就不是给音频做的，所以后面还得加点电路。</p>
+<p>加的是<strong>采样保持电路</strong>，用来去掉毛刺：</p>
+<ul>
+<li>DAC729 的输出还没稳定的时候，先用模拟开关把输出断开</li>
+<li>切换的这一小段时间，靠运放跟随器保持住上一个输出</li>
+<li>开关用的是 <strong>AD7512</strong>，又一颗漂亮的金封 CerDIP！</li>
+</ul>
+<figure class="fig" id="fig-4" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/chips-5036c5a014-400.webp 400w, /pics/chips-5036c5a014-800.webp 800w, /pics/chips-5036c5a014-1280.webp 1280w, /pics/chips-5036c5a014-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQAAkABABoJQBdgB06lr+4WyAA/s3gUnjX77jtPHzGTU5wMGQfBP/ICqlr3oPZxVI2Jfv8o0xdE+MfOhDlqMK1aI9p6JOUn9Q6rjn8IEHym/ABJ8IeaFmfo/gAAA==) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/chips.jpg" alt="全员到齐：DAC729 和 AD7512，都是金封老芯片" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">图 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">全员到齐：DAC729 和 AD7512，都是金封老芯片</span></figcaption></figure>
+
+<h3 id="Output-Stage"><a href="#Output-Stage" class="headerlink" title="输出级"></a>输出级</h3><p>DAC729 里面自带一个高性能、低漂移的 iv 转换，所以我直接用它的电压输出。</p>
+<p><strong>运放一共四颗：</strong></p>
+<ul>
+<li><strong>两颗</strong>做采样保持的跟随器</li>
+<li><strong>两颗</strong>做 Sallen-Key 有源滤波（NOS 没有这一级不行，高频的数字杂波全靠它滤）</li>
+</ul>
+<figure class="fig" id="fig-5" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/top-f77bdfe9ee-400.webp 400w, /pics/top-f77bdfe9ee-800.webp 800w, /pics/top-f77bdfe9ee-1280.webp 1280w, /pics/top-f77bdfe9ee-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoQAAkABABoJZQC7AYulzE/W370zIAA+UriNgQSL0rfLstOKnZqOXwNafOGTFW3mq4NFIv8d+Wbwc7MbL5GdsTHC/b6BnJBnvSYNBwcET9gAA==) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/top.jpg" alt="模拟输出级，元件都是挑过的老件" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">图 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">模拟输出级，元件都是挑过的老件</span></figcaption></figure>
+
+<hr>
+<h2 id="Vintage-Innovation-The-Hybrid-Approach"><a href="#Vintage-Innovation-The-Hybrid-Approach" class="headerlink" title="老件配新办法"></a>老件配新办法</h2><h3 id="All-Out-Vintage-Component-Selection"><a href="#All-Out-Vintage-Component-Selection" class="headerlink" title="用料：能用老件就用老件"></a>用料：能用老件就用老件</h3><p>整条信号通路上都是<strong>高档老件：</strong></p>
+<ul>
+<li>从头到尾都是大个头的<strong>云母电容</strong></li>
+<li>电源去耦用 90 年代黄金时期的 <strong>ELNA Cerafine &#x2F; Nichicon MUSE &#x2F; Sanyo SP</strong></li>
+<li>我做过的项目里，堆料堆得最狠的就是这台</li>
+</ul>
+<figure class="fig" id="fig-6" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/side-ab85f482bf-400.webp 400w, /pics/side-ab85f482bf-800.webp 800w, /pics/side-ab85f482bf-1280.webp 1280w, /pics/side-ab85f482bf-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQAgCdASoQAAkABABoJYgCsAYuHN0U/oQoAP7N2hHocInT9Gf80TOodvdOka37GEm1hZ0wiwciwfvwmK385Q+yNf/XyqgD7lIhcmiGjcDQAA==) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/side.jpg" alt="几块板子叠在一起，元件塞得很满" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-6">图 6</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">几块板子叠在一起，元件塞得很满</span></figcaption></figure>
+
+<h3 id="Modern-Innovation-Stacked-PCB-Architecture"><a href="#Modern-Innovation-Stacked-PCB-Architecture" class="headerlink" title="结构：三块板叠起来"></a>结构：三块板叠起来</h3><p>元件是老的，结构倒是新的，<strong>三块板叠成三层：</strong></p>
+<p><strong>上层：</strong> DAC729 解码 + 模拟后级<br><strong>中层：</strong> 74 系列数字逻辑<br><strong>下层：</strong> 数字输入（USB、光纤、同轴）+ CSR8675 蓝牙模块（支持 LDAC）</p>
+<figure class="fig" id="fig-7" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/bottom-33703f160a-400.webp 400w, /pics/bottom-33703f160a-800.webp 800w, /pics/bottom-33703f160a-1280.webp 1280w, /pics/bottom-33703f160a-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkABABoJQBWAB61siEgUgAA/KaXzid8gSgQgHcLA0lnidrySJRkMW6hVm25F7eo7NdGHiMkYNrBeGfFAgoCAuizMmbGIFAAAA==) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/bottom.jpg" alt="下层：数字输入和蓝牙模块" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-7">图 7</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">下层：数字输入和蓝牙模块</span></figcaption></figure>
+
+<h3 id="Innovative-Power-Supply-Design"><a href="#Innovative-Power-Supply-Design" class="headerlink" title="供电：不用环牛，用充电宝"></a>供电：不用环牛，用充电宝</h3><p>传统 Hi-Fi 都讲究用大环牛，我没按这个来，直接用 <strong>USB-PD 20V 充电宝供电：</strong></p>
+<figure class="fig" id="fig-8" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/integrated-bc35f2d6d7-400.webp 400w, /pics/integrated-bc35f2d6d7-800.webp 800w, /pics/integrated-bc35f2d6d7-1280.webp 1280w, /pics/integrated-bc35f2d6d7-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoQAAkABABoJZQAD4wRAYQx1oD1gAD9uMleDQh3ND0N9ESC9TweHaN8dofsTqO7A5njuhRdeLM2EUAtHXC6dqMKQAA=) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/integrated.jpg" alt="三层装好以后的整机" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-8">图 8</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">三层装好以后的整机</span></figcaption></figure>
+
+<p><strong>麻烦在哪：</strong> DAC729 和运放要 ±15V</p>
+<p><strong>怎么解决：</strong></p>
+<ol>
+<li><strong>两颗 TPS54360</strong> buck 先弄出 ±18V</li>
+<li>后面接高 PSRR 的 LDO，<strong>LT1963&#x2F;LT3015</strong>，把纹波压下去，出来就是干净的 ±15V</li>
+<li>最后得到一组低噪声、高精度的正负电源</li>
+</ol>
+<p>电源板和解码板尺寸一模一样，<strong>叠起来整整齐齐，看着就舒服！</strong></p>
+<figure class="fig" id="fig-9" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/side1-73d0821e28-400.webp 400w, /pics/side1-73d0821e28-800.webp 800w, /pics/side1-73d0821e28-1280.webp 1280w, /pics/side1-73d0821e28-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAQCdASoQAAkABABoJYwC7AEDN5fgAPvL7xaMRtATHG9Dx5ySpJUPNe2NKwl5UzmxHdX1sLcAr7tOMRVJ/YP9ygyXqAAA) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/side1.jpg" alt="从侧面看这一摞 PCB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-9">图 9</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">从侧面看这一摞 PCB</span></figcaption></figure>
+
+<hr>
+<h2 id="Performance-Results"><a href="#Performance-Results" class="headerlink" title="测出来怎么样"></a>测出来怎么样</h2><h3 id="Electrical-Measurements-updated-2025"><a href="#Electrical-Measurements-updated-2025" class="headerlink" title="电气指标（2025 年更新）"></a>电气指标（2025 年更新）</h3><p><strong>DAC729 的素质算是全喂出来了。</strong> 毕竟是超高精度的 DAC，线性度非常好，这台解码器测到了：</p>
+<ul>
+<li><strong>THD：-99.1 dB</strong>，大概率已经把这颗芯片的性能推到极限了！</li>
+<li><strong>ENOB：18.5 位</strong>，这是分析软件 Multitone 显示的，不合理，看下面的说明</li>
+</ul>
+<p><em>2026 年补一句：18.5 位的 ENOB 和上面的 THD 对不上。按那个 THD 算，ENOB 顶多 16 位左右。估计是 Multitone 算错了。</em></p>
+<figure class="fig" id="fig-10" data-kind="measured"><img decoding="async" width="1920" height="1080" srcset="/pics/thd-6e919dd107-400.webp 400w, /pics/thd-6e919dd107-800.webp 800w, /pics/thd-6e919dd107-1280.webp 1280w, /pics/thd-6e919dd107-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAkABABoJZwAAudoVyXt0AD9U/4olTohA9MEG9QEA0BeSL6CtbrgAAA=) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/thd.jpg" alt="THD 实测 -99.1dB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-10">图 10</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">THD 实测 -99.1dB</span></figcaption></figure>
+
+<h3 id="Additional-Test-Results"><a href="#Additional-Test-Results" class="headerlink" title="其他测试"></a>其他测试</h3><p><strong>IMD：</strong></p>
+<figure class="fig" id="fig-11" data-kind="measured"><img decoding="async" width="1920" height="1080" srcset="/pics/imd19k20k-b709c0763e-400.webp 400w, /pics/imd19k20k-b709c0763e-800.webp 800w, /pics/imd19k20k-b709c0763e-1280.webp 1280w, /pics/imd19k20k-b709c0763e-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoQAAkABABoJaQAAudYHsmwAAD9U/4olToh0pTeW+MK5P4NEYFALuO8kxAAAA==) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/imd19k20k.jpg" alt="19kHz + 20kHz 互调失真" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-11">图 11</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">19kHz + 20kHz 互调失真</span></figcaption></figure>
+<figure class="fig" id="fig-12" data-kind="measured"><img decoding="async" width="1920" height="1080" srcset="/pics/imd2508k-a39781904f-400.webp 400w, /pics/imd2508k-a39781904f-800.webp 800w, /pics/imd2508k-a39781904f-1280.webp 1280w, /pics/imd2508k-a39781904f-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAkABABoJaQAAud8MbtZgAD9U/4olToh0pTeW+LiuA/b5CMzYHWnpSC1AAAA) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/imd2508k.jpg" alt="250Hz + 8kHz 互调失真" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-12">图 12</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">250Hz + 8kHz 互调失真</span></figcaption></figure>
+
+<p><strong>多音测试：</strong></p>
+<figure class="fig" id="fig-13" data-kind="measured"><img decoding="async" width="1920" height="1080" srcset="/pics/multitone-a214f17053-400.webp 400w, /pics/multitone-a214f17053-800.webp 800w, /pics/multitone-a214f17053-1280.webp 1280w, /pics/multitone-a214f17053-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAkABABoJZwAAudoazuAQAD9U/4olTohA9MCwp1MErpfYy5Hjfg4AAA=) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/multitone.jpg" alt="32 个音一起放，线性度非常好" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-13">图 13</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">32 个音一起放，线性度非常好</span></figcaption></figure>
+
+<hr>
+<h2 id="Key-Takeaways"><a href="#Key-Takeaways" class="headerlink" title="几点总结"></a>几点总结</h2><ul>
+<li><strong>老芯片还是能打</strong>：90 年代的精密模拟，放到现在一点不虚</li>
+<li><strong>NOS + R2R &#x3D; 好听</strong>：烧友喜欢这个架构是有道理的</li>
+<li><strong>分立 74 逻辑真的能用</strong>，音频采样率它跑得动（当然用 FPGA 会省事很多）</li>
+<li><strong>板子叠起来</strong>，体积小了，信号完整性也没受影响</li>
+<li><strong>DCDC + LDO</strong> 供电，噪声也能做到发烧级</li>
+<li><strong>元件有讲究</strong>：这台的颜值和声音，老件都有功劳</li>
+</ul>
+<hr>
+<h2 id="Lessons-Learned-2026-Perspective"><a href="#Lessons-Learned-2026-Perspective" class="headerlink" title="2026 年回头看"></a>2026 年回头看</h2><p>过了四年多，再看这个项目：</p>
+<ol>
+<li><strong>高速 layout 还是要讲究</strong>：那些 90° 走线能用归能用，但是不理想</li>
+<li><strong>资料一定要存好</strong>：原理图丢了，现在想再做一台就很难</li>
+<li><strong>用了别人的设计要写清楚</strong>：哪些是 hifidiy 论坛来的，当时应该记得更明白一点</li>
+<li><strong>做过头很好玩</strong>，就是不一定有必要</li>
+<li><strong>做完这台，我对老一辈的精密模拟设计是真的服气</strong></li>
+</ol>
+<hr>
+<h2 id="About-the-DAC729-Chip-A-Deep-Dive"><a href="#About-the-DAC729-Chip-A-Deep-Dive" class="headerlink" title="细说 DAC729 这颗芯片"></a>细说 DAC729 这颗芯片</h2><p><strong>Burr-Brown DAC729</strong> 是 90 年代初的 18 位超高分辨率 DAC，一颗芯片就是一整套系统，在那个年代算是精密 DAC 的顶点了：</p>
+<ul>
+<li><strong>混合结构</strong>：单片的 DAC 晶片，加上精密薄膜电阻和运放。</li>
+<li><strong>密封封装</strong>：长期稳定性好（30 多年了，照样正常工作！）</li>
+</ul>
+<p><strong>架构：</strong></p>
+<ul>
+<li>分辨率：18 位（262,144 级）</li>
+<li>DAC 类型：R-2R 梯形网络，加分段电流源</li>
+<li>封装：40 脚密封陶瓷 DIP（CerDIP），引脚镀金</li>
+<li>内部基准：10V 精密基准，温漂 &lt;4ppm&#x2F;°C</li>
+<li>内部运放：低噪声、建立快，带电流缓冲</li>
+</ul>
+<p><strong>性能（抄自 datasheet）：</strong></p>
+<ul>
+<li><strong>线性误差：</strong> ±0.0015% FSR（JH），±0.00076% FSR（KH），这可是 16 位的线性度！</li>
+<li><strong>微分线性：</strong> ±0.003% FSR（JH），±0.0015% FSR（KH）</li>
+<li><strong>建立时间：</strong> 稳定到 16 位精度要 8µs（电压输出模式）</li>
+<li><strong>THD+N：</strong> 典型值比 -105dB 还好（还是开环！）</li>
+<li><strong>输出噪声：</strong> 29µVrms（双极性偏置，10Hz-100kHz）</li>
+<li><strong>增益漂移：</strong> ±3ppm&#x2F;°C（KH 级）</li>
+<li><strong>单调性：</strong> 保证到 16 位（KH）、15 位（JH）</li>
+</ul>
+<p><strong>JH 和 KH 差在哪：</strong><br>datasheet 上正式列出来的就两个等级：</p>
+<ul>
+<li><strong>DAC729JH：</strong> 保证 16 位线性度，线性误差 ±0.0015%</li>
+<li><strong>DAC729KH：</strong> 高一档，线性误差 ±0.00076%（好了一倍！）</li>
+</ul>
+<p>两个等级都带 MSB 微调电路，<strong>用户可以自己调到 18 位线性度</strong>。</p>
+<h3 id="The-Mystery-What-is-KH-2"><a href="#The-Mystery-What-is-KH-2" class="headerlink" title="未解之谜：“KH-2” 到底是什么？"></a>未解之谜：“KH-2” 到底是什么？</h3><figure class="fig" id="fig-14" data-kind="photo"><img decoding="async" width="1920" height="1079" srcset="/pics/kh-2-17800db5d7-400.webp 400w, /pics/kh-2-17800db5d7-800.webp 800w, /pics/kh-2-17800db5d7-1280.webp 1280w, /pics/kh-2-17800db5d7-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJYgCdAYqNN+s8zrAAP7jiBW6n1oP5JAAmUb9Q7QtrgHj5bUiheci4fkWKmnONajyLKP9KUHVc0OAPkXNS4AgF+hOT119XuAAAA==) center/cover" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/KH-2.jpg" alt="芯片上的 KH-2 字样" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-14">图 14</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">芯片上的 KH-2 字样</span></figcaption></figure>
+
+<p>有意思的来了。我这两颗上面印的是 <strong>DAC729KH-2</strong>，但是翻遍 Burr-Brown 官方的 datasheet，都没有这个后缀。里面只有：</p>
+<ul>
+<li>DAC729JH</li>
+<li>DAC729KH  </li>
+<li>DAC729KH-BI</li>
+</ul>
+<p><strong>这个“-2”，我能想到的有三种可能：</strong></p>
+<ol>
+<li><strong>缩写</strong>：“-2”就是“-BI”的简写，说明是做过老化筛选的版本</li>
+<li><strong>分档</strong>：可能是 KH 里面又按性能挑出来的某一档</li>
+<li><strong>没写进手册的军品 &#x2F; 航天级</strong>：有些厂家会给特殊用途另外做等级</li>
+</ol>
+<p><strong>有谁知道“KH-2”是什么意思的，请一定在评论区告诉我！</strong></p>
+<h2 id="Resources-References"><a href="#Resources-References" class="headerlink" title="资料"></a>资料</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://www.alldatasheet.com/datasheet-pdf/view/152619/BURR-BROWN/DAC729.html">DAC729 datasheet</a>（Burr-Brown，项目文件里也放了一份）</li>
+<li>hifidiy 论坛上最早的设计讨论帖（论坛服务器更新以后，已经看不到了）</li>
+</ul>
+<hr>
+<p><em>搬家第一篇就到这里。后面还有更多老件制作、新设计，和一些不太靠谱的决定，敬请期待。</em></p>
+<p><em>这篇是我工程日志的一部分，记的是 5 年多的音频 DIY。想看现在做的、整理得更好的东西，去<a href="/zh/categories/Technical-Projects/">技术项目</a>看看。</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/">https://peijie.dev/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://peijie.dev/zh" target="_blank">Peijie Liu - 电气工程作品集</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/zh/tags/Audio-Electronics/">音频电子</a><a class="post-meta__tags" href="/zh/tags/Vintage-Hardware/">老硬件</a><a class="post-meta__tags" href="/zh/tags/DAC/">DAC</a><a class="post-meta__tags" href="/zh/tags/NOS-Design/">NOS 设计</a><a class="post-meta__tags" href="/zh/tags/Quick-Note/">随手记</a><a class="post-meta__tags" href="/zh/tags/Platform-Migration/">平台迁移</a></div></div><nav class="pl nx inst--notes" aria-label="更多作品"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">下一个通道</span><span class="inst-status">首件</span><span class="inst-model nx-ch"><span>CH9</span><span aria-hidden="true">&rarr;</span><b>CH10</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 380px" src="/2026/02/03/note-ServoShield/PCB3D.png" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/zh/2026/02/03/note-ServoShield/">舵机驱动扩展板</a></p><p class="nx-tag">插在 Arduino Uno Q 上，一根 USB-C 线带 8 个舵机，时序交给 Pico。</p><dl class="inst-readouts"><div style="--i:0"><dt>舵机供电</dt><dd><span class="ro-num is-xlong">8.4 V @ 24 A</span></dd></div><div style="--i:1"><dt>PD 最大输入</dt><dd><span class="ro-num is-xlong">28 V @ 140 W</span></dd></div></dl><span class="nx-go" aria-hidden="true">阅读全文 <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--notes" d="M0.0 22.0L8.1 22.0L9.3 16.6L16.2 16.6L17.4 12.2L24.4 12.2L25.5 9.8L40.6 9.8L41.8 12.2L48.7 12.2L49.9 16.6L56.8 16.6L58.0 22.0L66.1 22.0L67.3 27.4L74.2 27.4L75.4 31.8L82.4 31.8L83.5 34.2L98.6 34.2L99.8 31.8L106.7 31.8L107.9 27.4L114.8 27.4L116.0 22.0L124.1 22.0L125.3 16.6L132.2 16.6L133.4 12.2L140.4 12.2L141.5 9.8L156.6 9.8L157.8 12.2L164.7 12.2L165.9 16.6L172.8 16.6L174.0 22.0L182.1 22.0L183.3 27.4L190.2 27.4L191.4 31.8L198.4 31.8L199.5 34.2L214.6 34.2L215.8 31.8L222.7 31.8L223.9 27.4L230.8 27.4L232.0 22.0"/><path class="nx-to" d="M240.0 10.2L247.2 10.2L249.0 33.8L299.4 33.8L301.2 10.2L308.4 10.2L310.2 33.8L358.8 33.8L360.6 10.2L371.4 10.2L373.2 33.8L418.2 33.8L420.0 10.2L432.6 10.2L434.4 33.8L479.4 33.8L481.2 10.2L495.6 10.2L497.4 33.8L538.8 33.8L540.6 10.2L556.8 10.2L558.6 33.8L598.2 33.8L600.0 10.2"/></svg><span class="nx-demo">示意波形</span></div></div><div class="nx-foot"><a class="nx-prev inst--notes" href="/zh/2026/01/26/note-TackyAstroach/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH8</span><span class="nx-prev-n"><span class="nx-sr">上一个：</span>子母机器人</span></a><a class="nx-ask" href="/zh/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">在找 2027 年夏天到秋天的硬件设计实习</span><span class="nx-ask-go">找我聊聊 <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="rel-list"><a class="rel inst--notes" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><span class="rel-screen"><img width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="(max-width: 768px) 140px, 250px" src="/2026/12/22/note-PowerMac6500/cover.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 12 月</span></span><span class="rel-name">浏览器里的 Power Mac 6500</span></span></a><a class="rel inst--notes" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><span class="rel-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 140px, 250px" src="/2026/11/18/note-NUCPower/cover.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 11 月</span></span><span class="rel-name">NUC Power</span></span></a><a class="rel inst--projects" href="/zh/2025/04/20/project-superFDA/" title="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB"><span class="rel-screen"><img width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2025/04/20/project-superFDA/Flyer.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-model">2025 年 4 月</span></span><span class="rel-name">Super FDA</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Platform-Migration-Notice"><span class="toc-number">1.</span> <span class="toc-text">先说一下搬家的事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Quick-Context"><span class="toc-number">2.</span> <span class="toc-text">先看芯片</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-Build-Fully-Discrete-Digital-Logic"><span class="toc-number">3.</span> <span class="toc-text">开搓：数字部分全用分立逻辑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Digital-Section-I2S-to-18-bit-Parallel-Conversion"><span class="toc-number">3.1.</span> <span class="toc-text">数字部分：I2S 转 18 位并行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Analog-Section-Sample-Hold-Circuit"><span class="toc-number">3.2.</span> <span class="toc-text">模拟部分：采样保持</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Output-Stage"><span class="toc-number">3.3.</span> <span class="toc-text">输出级</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Vintage-Innovation-The-Hybrid-Approach"><span class="toc-number">4.</span> <span class="toc-text">老件配新办法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#All-Out-Vintage-Component-Selection"><span class="toc-number">4.1.</span> <span class="toc-text">用料：能用老件就用老件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Modern-Innovation-Stacked-PCB-Architecture"><span class="toc-number">4.2.</span> <span class="toc-text">结构：三块板叠起来</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Innovative-Power-Supply-Design"><span class="toc-number">4.3.</span> <span class="toc-text">供电：不用环牛，用充电宝</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Performance-Results"><span class="toc-number">5.</span> <span class="toc-text">测出来怎么样</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Electrical-Measurements-updated-2025"><span class="toc-number">5.1.</span> <span class="toc-text">电气指标（2025 年更新）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Additional-Test-Results"><span class="toc-number">5.2.</span> <span class="toc-text">其他测试</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Key-Takeaways"><span class="toc-number">6.</span> <span class="toc-text">几点总结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Lessons-Learned-2026-Perspective"><span class="toc-number">7.</span> <span class="toc-text">2026 年回头看</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#About-the-DAC729-Chip-A-Deep-Dive"><span class="toc-number">8.</span> <span class="toc-text">细说 DAC729 这颗芯片</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Mystery-What-is-KH-2"><span class="toc-number">8.1.</span> <span class="toc-text">未解之谜：“KH-2” 到底是什么？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources-References"><span class="toc-number">9.</span> <span class="toc-text">资料</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>系列文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/01/26/note-TackyAstroach/" title="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记"><img decoding="async" width="1920" height="1483" srcset="/pics/certificate-2d82ca2a35-400.webp 400w, /pics/certificate-2d82ca2a35-800.webp 800w, /pics/certificate-2d82ca2a35-1280.webp 1280w, /pics/certificate-2d82ca2a35-1920.webp 1920w" sizes="130px" src="/2026/01/26/note-TackyAstroach/certificate.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/01/26/note-TackyAstroach/" title="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记">36 小时手搓一台子母机器人：IEEE Robotech 电路笔记</a><time datetime="2026-01-26T05:00:00.000Z" title="发表于 2026-01-26 00:00:00">2026-01-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器"><img decoding="async" width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="130px" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="DAC729：拿 30 年前的老芯片搓一台 18 位解码器" loading='lazy'></a><div class="content"><a class="title" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器">DAC729：拿 30 年前的老芯片搓一台 18 位解码器</a><time datetime="2022-01-12T05:00:00.000Z" title="发表于 2022-01-12 00:00:00">2022-01-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板"><img decoding="async" width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="130px" src="/2026/02/03/note-ServoShield/PCB3D.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="黑客松打完，重新画一块像样的舵机驱动板" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板">黑客松打完，重新画一块像样的舵机驱动板</a><time datetime="2026-02-03T05:00:00.000Z" title="发表于 2026-02-03 00:00:00">2026-02-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2025/03/15/note-gpsdo/" title="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度"><img decoding="async" width="1186" height="767" srcset="/pics/gpsdolayout-bd06b327e0-400.webp 400w, /pics/gpsdolayout-bd06b327e0-800.webp 800w, /pics/gpsdolayout-bd06b327e0-1186.webp 1186w" sizes="130px" src="/2025/03/15/note-gpsdo/gpsdolayout.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度" loading='lazy'></a><div class="content"><a class="title" href="/zh/2025/03/15/note-gpsdo/" title="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度">GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度</a><time datetime="2025-03-15T04:00:00.000Z" title="发表于 2025-03-15 00:00:00">2025-03-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': 'specific', 'data-term': location.pathname.replace(/^\/zh\//, '').replace(/\.\w+$/, '') || 'index' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

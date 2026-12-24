@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac | Peijie Liu</title><meta name="description" content="I carried a dead Power Macintosh 6500 home from the math building. A year later it runs in a browser tab, through an FPGA that guesses its own HDMI bits, and an oscilloscope saved it on the way."><meta property="og:description" content="I carried a dead Power Macintosh 6500 home from the math building. A year later it runs in a browser tab, through an FPGA that guesses its own HDMI bits, and an oscilloscope saved it on the way."><meta property="og:image" content="https://peijie.dev/images/share/en/note-PowerMac6500.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Power Mac 6500 in a Browser: A rescued 1997 Mac, driven from a browser tab over one Ethernet cable."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/en/note-PowerMac6500.jpg"><meta name="twitter:image:alt" content="Power Mac 6500 in a Browser: A rescued 1997 Mac, driven from a browser tab over one Ethernet cable."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/2026/12/22/note-PowerMac6500/#post","mainEntityOfPage":"https://peijie.dev/2026/12/22/note-PowerMac6500/","url":"https://peijie.dev/2026/12/22/note-PowerMac6500/","headline":"Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac","description":"I carried a dead Power Macintosh 6500 home from the math building. A year later it runs in a browser tab, through an FPGA that guesses its own HDMI bits, and an oscilloscope saved it on the way.","image":"https://peijie.dev/images/share/en/note-PowerMac6500.jpg","datePublished":"2026-12-22T05:00:00.000Z","dateModified":"2026-12-24T05:00:00.000Z","inLanguage":"en","keywords":["Quick Note","FPGA","Retro Computing","Zynq","HDMI","Signal Analyzer"],"isPartOf":{"@id":"https://peijie.dev/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac">
+<meta property="og:url" content="https://peijie.dev/2026/12/22/note-PowerMac6500/">
+<meta property="og:site_name" content="Peijie Liu - Electrical Engineering Portfolio">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-22T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="FPGA">
+<meta property="article:tag" content="HDMI">
+<meta property="article:tag" content="Quick Note">
+<meta property="article:tag" content="Retro Computing">
+<meta property="article:tag" content="Signal Analyzer">
+<meta property="article:tag" content="Zynq"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/cover-850f6fd4a4-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cover-850f6fd4a4-1600.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cover-850f6fd4a4-1600.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/2026/12/22/note-PowerMac6500/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"Author: Peijie Liu","link":"Link: ","source":"Source: Peijie Liu - Electrical Engineering Portfolio","info":"Copyright belongs to the author. For commercial use, please contact the author for authorization. For non-commercial use, please indicate the source."}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Peijie Liu - Electrical Engineering Portfolio" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2026/12/22/note-PowerMac6500/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2026/12/22/note-PowerMac6500/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2026/12/22/note-PowerMac6500/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">Skip to content</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/zh/2026/12/22/note-PowerMac6500/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2026/12/22/note-PowerMac6500/cover.jpg);--hd:url(/pics/cover-850f6fd4a4-1600.webp);--hd-m:url(/pics/cover-850f6fd4a4-1280.webp);--hd-l:url(/pics/cover-850f6fd4a4-1600.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">Electrical Engineering Portfolio</span></span></a><a class="nav-page-title" href="/"><span class="site-name">Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="Search ( / )"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/zh/2026/12/22/note-PowerMac6500/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="Menu" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--notes"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-status">Running</span><span class="inst-model">2026</span></div><h1 class="post-title">Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-22T05:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-24T05:00:00.000Z" title="Updated 2026-12-24 00:00:00">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Tech-Notes/">Tech Notes</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">2240</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>14 mins</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--notes"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Key specs</span><span class="inst-status">Running</span><span class="inst-model">2026</span></div><p class="inst-what">A rescued 1997 Mac, driven from a browser tab over one Ethernet cable.</p><dl class="pl inst-readouts"><div style="--i:0"><dt>Video</dt><dd><span class="ro-num is-long">800x600</span></dd></div><div style="--i:1"><dt>In the browser</dt><dd><span class="ro-num">74</span> <span class="ro-unit">fps</span></dd></div><div style="--i:2"><dt>Neural net</dt><dd><span class="ro-num">1,433</span> <span class="ro-unit">params</span></dd></div><div style="--i:3"><dt>Cables to my PC</dt><dd><span class="ro-num">1</span></dd></div></dl></div><details class="ai-disclaimer">
+<summary><strong>AI Assistance Disclosure</strong> (click to expand)</summary>
+
+<p>This note was drafted by Claude Opus 5.6 from my notes, photos and the project&#39;s measurement records. All project details, measurements and conclusions have been checked and approved by the author.</p>
+<p><strong>Interested in my personal writing style?</strong> Check out my <a href="/categories/Stories-Writing/">Stories &amp; Writing</a> for 100% human-authored content.</p>
+</details>
+
+<hr>
+<h2 id="Free-to-a-good-home"><a href="#Free-to-a-good-home" class="headerlink" title="Free to a good home"></a>Free to a good home</h2><p>There is a shelf in the math building where old equipment waits for someone to take it. Last November, right before finals, it had a Power Macintosh 6500&#x2F;275 on it. I took it home by bus.</p>
+<figure class="fig" id="fig-1" data-kind="photo" style="--fw:778px"><img decoding="async" width="1600" height="1481" srcset="/pics/free-to-a-good-home-5912f6e509-400.webp 400w, /pics/free-to-a-good-home-5912f6e509-800.webp 800w, /pics/free-to-a-good-home-5912f6e509-1280.webp 1280w, /pics/free-to-a-good-home-5912f6e509-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAA8ABABoJYgCdAD1/yVqW/nwAP4I9z0NTQCuc2TNXmsWFjS9yeMq6Swl4XbS615xcXtMw2SA9JD+GcjmmZAcvlKa8nS8/88BoIJckZ0WjCeUByANHYAA) center/cover" src="/2026/12/22/note-PowerMac6500/free-to-a-good-home.jpg" alt="The shelf, a few days later" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">FIG. 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The shelf, a few days later</span></figcaption></figure>
+
+<p>It did not power on. Inside I found a lot of dust and some rust.</p>
+<p>I only worked on it in spare moments that week and never expected it to live, so I took few photos. The build makes it easy, though. The whole logic board sits on a tray that slides out of the back and plugs into the case through one edge connector.</p>
+<div style="display:flex;gap:14px;align-items:flex-start;margin:1.2em 0">
+<figure id="fig-2" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="900" height="1600" srcset="/pics/bus-stop-95e0932446-400.webp 400w, /pics/bus-stop-95e0932446-800.webp 800w, /pics/bus-stop-95e0932446-900.webp 900w" sizes="(max-width: 768px) 50vw, 400px" src="bus-stop.jpg" alt="The Power Mac at the bus stop" style="background:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoQAB0APxFysFAsJqSisAgBgCIJZQAD5dGLx9zsmuNKM952e5gVgAD2rSGgR2oyzOOyAM5UM+pA2QpTfzUcv9pwyAlmBfBQqOOcT+9wcmz987O7uEq+sWpgCH7JnzwAllG9fiI0IO9UK6v57IPcXB1cYq1t3cWsedTLKaKfZnmwbZKQB251yGscgtTyaj2dWQAAAA==) center/cover;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">FIG. 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> At the bus stop</figcaption></figure>
+<figure id="fig-3" style="flex:1 1 0;min-width:0;margin:0"><video width="608" height="1080" poster="/pics/note-powermac6500-slide-in-4520e9013f-608.webp" aria-label="The logic board slides back in" src="slide-in.mp4" controls playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block"></video><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">FIG. 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">VIDEO</span></span> The logic board slides back in</figcaption></figure>
+</div>
+
+<p>I cleaned the board and wiped the connector with IPA. The capacitors on the logic board are tantalum and polymer, so there was nothing to redo there. The power supply needed two or three new ones.</p>
+<figure class="fig" id="fig-4" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/board-e0bfe5c6f3-400.webp 400w, /pics/board-e0bfe5c6f3-800.webp 800w, /pics/board-e0bfe5c6f3-1280.webp 1280w, /pics/board-e0bfe5c6f3-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABABoJZQCdAED+Y1DCaPAAOI/ytKV7Fn6gHfVtiBEnetMyL5nzqh8bksTBnGd8MLrx9g7AAAA) center/cover" src="/2026/12/22/note-PowerMac6500/board.jpg" alt="The logic board, cleaned" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">FIG. 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The logic board, cleaned</span></figcaption></figure>
+<figure class="fig" id="fig-5" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/psu-f008573c69-400.webp 400w, /pics/psu-f008573c69-800.webp 800w, /pics/psu-f008573c69-1280.webp 1280w, /pics/psu-f008573c69-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAkABABoJZQC7ADRV+n6/G4AAP7dsTElzHh+vp1MLYsBFceK0bVioJ72QQB6R7USb8v+OnRN1dieQLt5rDfgAAA=) center/cover" src="/2026/12/22/note-PowerMac6500/psu.jpg" alt="The power supply" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">FIG. 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The power supply</span></figcaption></figure>
+
+<p>Then it did this:</p>
+<p style="text-align:center;font-size:clamp(3.2rem,13vw,7rem);font-weight:900;line-height:1;letter-spacing:.04em;margin:.35em 0 .1em;color:#ff6a1a;text-shadow:0 0 28px rgba(255,106,26,.45)">BONG!</p>
+<p style="text-align:center;opacity:.75;margin-top:0">Apple's classic startup chime. Sound on.</p>
+
+<p><video width="1280" height="720" poster="/pics/note-powermac6500-first-boot-cf236610ca-1280.webp" src="first-boot.mp4" aria-label="The first boot, with the startup chime" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<h2 id="No-monitor"><a href="#No-monitor" class="headerlink" title="No monitor"></a>No monitor</h2><p>The Mac&#39;s own video port is Apple&#39;s old DB-15, which nothing I own can plug into. But someone had upgraded this one with a PCI graphics card, a Formac ProFormance III, and that card has a VGA port.</p>
+<figure class="fig" id="fig-6" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/gpu-ram-554511f6ec-400.webp 400w, /pics/gpu-ram-554511f6ec-800.webp 800w, /pics/gpu-ram-554511f6ec-1280.webp 1280w, /pics/gpu-ram-554511f6ec-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABABoJQBWACIa7whwBkAA/tIfXidjGZowVmnfYgi3yiAcwDl6PGmwfZvI3A4Ck/IcezuVsNDAw5E2b/XHzlsqYAAA) center/cover" src="/2026/12/22/note-PowerMac6500/gpu-ram.jpg" alt="The graphics card a previous owner added, and a stick of memory" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-6">FIG. 6</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The graphics card a previous owner added, and a stick of memory</span></figcaption></figure>
+
+<p>So I had a chime and a VGA port, but nothing with a VGA input. A cheap VGA-to-HDMI converter solved that, and in January I got the first picture.</p>
+<figure class="fig" id="fig-7" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/first-picture-f36b8ccb56-400.webp 400w, /pics/first-picture-f36b8ccb56-800.webp 800w, /pics/first-picture-f36b8ccb56-1280.webp 1280w, /pics/first-picture-f36b8ccb56-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkABABoJZQC7AED+z7H5oAA/t4apbAoxj6Zr7xd+XJEB7hHYfioSvV/r1KM4Wk3Jur64MAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/first-picture.jpg" alt="First picture. The gray areas cover the previous owner&#39;s desktop." loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-7">FIG. 7</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">First picture. The gray areas cover the previous owner&#39;s desktop.</span></figcaption></figure>
+
+<p>The desktop belonged to someone. Their files were still there, and that changed what the project was for. More on that at the end.</p>
+<h2 id="One-cable"><a href="#One-cable" class="headerlink" title="One cable"></a>One cable</h2><p>I wanted to use the Mac from my own desk. The normal answer is a capture card plus something that fakes the keyboard and mouse, which means two USB gadgets on my PC. I had a Zynq board (XC7Z015), so I tried to put both in it:</p>
+<ul>
+<li><strong>Video in:</strong> the FPGA fabric receives HDMI from the converter and sends the picture out over gigabit Ethernet.</li>
+<li><strong>Keyboard and mouse out:</strong> the Arm core speaks ADB, Apple&#39;s old input bus, and pretends to be an Apple keyboard and mouse. It can press the power key too.</li>
+<li><strong>On my PC:</strong> a small Python program and a browser tab at <code>localhost</code>.</li>
+</ul>
+<p>One network cable into the switch, and the Mac is a web page. The code is on GitHub: <a href="https://github.com/FrostFlops/powermac-zynq" target="_blank" rel="noopener">FrostFlops&#x2F;powermac-zynq</a> (GPL-3.0).</p>
+<figure class="fig" id="fig-8" data-kind="photo"><img decoding="async" width="1600" height="901" srcset="/pics/fpga-94a8133056-400.webp 400w, /pics/fpga-94a8133056-800.webp 800w, /pics/fpga-94a8133056-1280.webp 1280w, /pics/fpga-94a8133056-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAkABABoJZQC7AENwyv94AD+vGvgEj9Dr6RGbopm37HVEMJmGHZsxgvp5CBoDAsXv8ifG5Zs7gB3B0XJHgAA) center/cover" src="/2026/12/22/note-PowerMac6500/fpga.jpg" alt="The Zynq board. Its own screen shows the Mac live." loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-8">FIG. 8</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The Zynq board. Its own screen shows the Mac live.</span></figcaption></figure>
+
+<h2 id="The-board-that-was-built-to-talk-not-to-listen"><a href="#The-board-that-was-built-to-talk-not-to-listen" class="headerlink" title="The board that was built to talk, not to listen"></a>The board that was built to talk, not to listen</h2><p>The Mac came through, buried in colored noise.</p>
+<figure class="fig" id="fig-9" data-kind="screen"><img decoding="async" width="1098" height="900" srcset="/pics/noise-6fe6053a77-400.webp 400w, /2026/12/22/note-PowerMac6500/noise.png 1098w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAA0ABABoJYwCdAEfnN04GeJzkAD+r/9rRlmUlCCBg3mjDGQf6veosUOWEg7OfBKzfTliutSrjfr7QbC7esn/d7IexI1ae5whnCEk9VPYjw1gXBDi2Cv1nRw+lsQA) center/cover" src="/2026/12/22/note-PowerMac6500/noise.png" alt="A single frame as the FPGA received it, with no correction" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-9">FIG. 9</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">SCREEN</span></span> <span class="fig-cap">A single frame as the FPGA received it, with no correction</span></figcaption></figure>
+
+<p>The HDMI port on this board is laid out as an output. There are 50 Ω pull-ups next to the connector, but the signal then travels several more centimeters to the FPGA, and nothing terminates it there. So part of every edge bounces.</p>
+<p>Claude looked for the echo in the recorded bits, by measuring how long before each false pulse there was a real edge. One delay stands out:</p>
+<figure class="fig" id="fig-10" data-kind="measured"><img decoding="async" width="1600" height="760" srcset="/pics/net-echo-f875994c2b-400.webp 400w, /pics/net-echo-f875994c2b-800.webp 800w, /pics/net-echo-f875994c2b-1280.webp 1280w, /pics/net-echo-f875994c2b-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAgABABoJZwAA3AA/vCf9EE6AQAA) center/cover" src="/2026/12/22/note-PowerMac6500/net-echo.png" alt="False pulses cluster at one fixed delay after an earlier edge. A shorter cable moves it." loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-10">FIG. 10</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">False pulses cluster at one fixed delay after an earlier edge. A shorter cable moves it.</span></figcaption></figure>
+
+<p>With my first cable it is 15.4 ns, and another cable of the same length gives the same number. With a shorter one it moves to 11.7 ns. So the echo most likely runs back and forth along the cable: it bounces off the FPGA end, travels back to the converter, bounces again and lands on a bit sent about eight bits later. I have not probed either end directly.</p>
+<p>A resistor near the connector doesn&#39;t help, because the end that needs it is under the FPGA module. I also didn&#39;t want to buy a capture card after coming this far. So I let the FPGA guess.</p>
+<h3 id="Version-1-a-CNN-made-of-lookup-tables"><a href="#Version-1-a-CNN-made-of-lookup-tables" class="headerlink" title="Version 1: a CNN made of lookup tables"></a>Version 1: a CNN made of lookup tables</h3><p>An echo is not random. If you know which bits were just sent, you know roughly what they will do to the current one. That is a job for a convolution: slide the same small filter along the bit stream, and let it decide every bit from its neighbors.</p>
+<p>Each layer looks at 34 bits: the current one, 2 after it and 31 before it. Version 1 stacked four of these layers.</p>
+<p>A convolution normally means multiplying, but here every input is a single bit, and an FPGA is built out of something better suited: tables with 6 inputs. The 34 bits, plus 2 bits that say how certain the current one is, split into six groups of 6. Each group is the address of one table, and the table already holds the weighted sum for all 64 combinations. Add the six results, and the sign is the new bit. The size is how sure the layer is.</p>
+<p>All 10 bits of a word are done at once, on three color lanes, at 75 MHz. The weights are shared, the hardware is copied. There isn&#39;t a single multiplier in it.</p>
+<p>It worked. The picture came up on the evening of December 21, and I went to bed happy.</p>
+<h3 id="Final-version-two-layers-and-eight-neurons"><a href="#Final-version-two-layers-and-eight-neurons" class="headerlink" title="Final version: two layers and eight neurons"></a>Final version: two layers and eight neurons</h3><p>The obvious next step was more layers. It did nothing: offline, two layers were as good as four. Every layer was looking at the same thing, bits that had already been rounded to 0 or 1, and the useful detail was gone before the first layer.</p>
+<figure class="fig" id="fig-11" data-kind="diagram"><img decoding="async" width="1600" height="1060" srcset="/pics/net-architecture-d56ebc0713-400.webp 400w, /pics/net-architecture-d56ebc0713-800.webp 800w, /pics/net-architecture-d56ebc0713-1280.webp 1280w, /pics/net-architecture-d56ebc0713-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABwAQCdASoQAAsABABoJZ2ZAAGIAAD+8HKJXVfdC2IEAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-architecture.png" alt="Version 1 and the final version" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-11">FIG. 11</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">DIAGRAM</span></span> <span class="fig-cap">Version 1 and the final version</span></figcaption></figure>
+
+<p>So the final version keeps two convolution layers and adds two different ideas:</p>
+<ul>
+<li><strong>A small MLP that sees the raw samples.</strong> It has 8 hidden neurons and 1,433 parameters. It is too slow to check every bit, so it only gets the two least certain bits of each 10-bit word. On test recordings, 86% of the remaining errors were in those two. It is built from tables as well, and runs at 150 MHz.</li>
+<li><strong>A Viterbi decoder.</strong> HDMI transmitters keep the number of ones and zeros balanced, so some words are valid on their own but impossible at that point in the line. The decoder looks 12 words ahead and picks the sequence a real transmitter could have sent.</li>
+</ul>
+<figure class="fig" id="fig-12" data-kind="offline"><img decoding="async" width="1600" height="819" srcset="/pics/net-stages-a25ea7df1d-400.webp 400w, /pics/net-stages-a25ea7df1d-800.webp 800w, /pics/net-stages-a25ea7df1d-1280.webp 1280w, /pics/net-stages-a25ea7df1d-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAgABABoJZwAAuQE0BSAAP7w2HvLuml1J5GT5885ETeXcKAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-stages.png" alt="Left: what each stage leaves. Right: more layers did not help, the network did." loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-12">FIG. 12</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">COMPUTED</span></span> <span class="fig-cap">Left: what each stage leaves. Right: more layers did not help, the network did.</span></figcaption></figure>
+
+<p>The price is size. This part grew from about 7,800 lookup tables to 18,300.</p>
+<p>None of it ever looks at the image. It only sees bits, and the picture gets clean because the bits are right.</p>
+<figure class="fig" id="fig-13" data-kind="measured"><img decoding="async" width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover" src="/2026/12/22/note-PowerMac6500/before-after.png" alt="The same picture, single frames recorded on the board at different times: 832x624, first cable" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-13">FIG. 13</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">The same picture, single frames recorded on the board at different times: 832x624, first cable</span></figcaption></figure>
+
+<p>Drag the cursor to put any two of them on top of each other:</p>
+<link rel="stylesheet" href="/css/bench.css?v=c4fa69eb"><script src="/js/bench.js?v=6792f6d7" data-pjax defer></script><section class="pl bn bn--compare bn-pmac inst--notes" data-bn="compare" aria-label="A&#x2F;B compare"><div class="inst-bar bn-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">A&#x2F;B compare</span><span class="bn-hint">Drag the cursor across the picture.</span><span class="inst-status bn-chip">Recorded on the board</span></div><div class="bn-body"><div class="bn-picks" role="radiogroup" aria-label="What to compare"><label class="bn-pick"><input class="bn-r" type="radio" name="bn-pmac" value="0"><span>Received <i aria-hidden="true">&rarr;</i> Version 1</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-pmac" value="1" checked><span>Received <i aria-hidden="true">&rarr;</i> Final</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-pmac" value="2"><span>Version 1 <i aria-hidden="true">&rarr;</i> Final</span></label></div><div class="bn-lcd bn-screen" style="aspect-ratio:570/428"><div class="bn-layer" data-a="0 1" data-b=""><img width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 316vw, 2526px" class="no-lightbox bn-img" data-bench src="/2026/12/22/note-PowerMac6500/before-after.png" alt="As received" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover;width:315.7895%;height:144.3925%;left:-3.8596%;top:-17.2897%" loading="lazy" decoding="async" draggable="false"></div><div class="bn-layer" data-a="2" data-b="0"><img width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 316vw, 2526px" class="no-lightbox bn-img" data-bench src="/2026/12/22/note-PowerMac6500/before-after.png" alt="Version 1" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover;width:315.7895%;height:144.3925%;left:-107.8947%;top:-17.2897%" loading="lazy" decoding="async" draggable="false"></div><div class="bn-layer" data-a="" data-b="1 2"><img width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 316vw, 2526px" class="no-lightbox bn-img" data-bench src="/2026/12/22/note-PowerMac6500/before-after.png" alt="Final version" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover;width:315.7895%;height:144.3925%;left:-211.9298%;top:-17.2897%" loading="lazy" decoding="async" draggable="false"></div><span class="bn-osd bn-osd--a" data-m="0"><b>A</b>Received</span><span class="bn-osd bn-osd--a" data-m="1"><b>A</b>Received</span><span class="bn-osd bn-osd--a" data-m="2"><b>A</b>Version 1</span><span class="bn-osd bn-osd--b" data-m="0"><b>B</b>Version 1</span><span class="bn-osd bn-osd--b" data-m="1"><b>B</b>Final</span><span class="bn-osd bn-osd--b" data-m="2"><b>B</b>Final</span><input class="bn-range" type="range" min="0" max="100" step="1" value="50" data-names="[[&quot;As received&quot;,&quot;Version 1&quot;],[&quot;As received&quot;,&quot;Final version&quot;],[&quot;Version 1&quot;,&quot;Final version&quot;]]" aria-label="Cursor"><span class="bn-cursor" aria-hidden="true"><i></i></span></div><div class="bn-info"><div class="bn-notes"><p data-m="0">Four layers of lookup tables. Most of the wrong pixels are gone.</p><p data-m="1">Two layers, eight neurons and a Viterbi decoder.</p><p data-m="2">What the small network and the decoder add.</p></div><dl class="inst-readouts bn-ros"><div class="bn-ro"><dt>Wrong red</dt><dd><span class="bn-ab" data-m="0"><span class="bn-was">9.3</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="9.3">1.4</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="1"><span class="bn-was">9.3</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="9.3">0.36</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="2"><span class="bn-was">1.4</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="1.4">0.36</span> <span class="ro-unit">%</span></span></dd></div><div class="bn-ro"><dt>Wrong green</dt><dd><span class="bn-ab" data-m="0"><span class="bn-was">11.0</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="11.0">2.0</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="1"><span class="bn-was">11.0</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="11.0">0.50</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="2"><span class="bn-was">2.0</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="2.0">0.50</span> <span class="ro-unit">%</span></span></dd></div><div class="bn-ro"><dt>Wrong blue</dt><dd><span class="bn-ab" data-m="0"><span class="bn-was">8.8</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="8.8">0.9</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="1"><span class="bn-was">8.8</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="8.8">0.16</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="2"><span class="bn-was">0.9</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> to </span> <span class="ro-num" data-n="0.9">0.16</span> <span class="ro-unit">%</span></span></dd></div></dl></div></div><div class="bn-foot"><p>Single frames of the same picture, recorded at different times. First cable, 832x624. The share of wrong pixels as received varies from recording to recording.</p><details class="bn-table"><summary>All values as a table</summary><table><thead><tr><th scope="col"></th><th scope="col">Wrong red</th><th scope="col">Wrong green</th><th scope="col">Wrong blue</th></tr></thead><tbody><tr><th scope="row">As received</th><td>9.3 %</td><td>11.0 %</td><td>8.8 %</td></tr><tr><th scope="row">Version 1</th><td>1.4 %</td><td>2.0 %</td><td>0.9 %</td></tr><tr><th scope="row">Final version</th><td>0.36 %</td><td>0.50 %</td><td>0.16 %</td></tr></tbody></table></details></div></section>
+
+<figure class="fig" id="fig-14" data-kind="measured"><img decoding="async" width="1600" height="819" srcset="/pics/net-board-errors-8ea091b1b6-400.webp 400w, /pics/net-board-errors-8ea091b1b6-800.webp 800w, /pics/net-board-errors-8ea091b1b6-1280.webp 1280w, /pics/net-board-errors-8ea091b1b6-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAgABABoJaQAA3AA/vCb9nAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-board-errors.png" alt="Wrong pixels, measured on the board. The uncorrected values vary from recording to recording." loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-14">FIG. 14</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">Wrong pixels, measured on the board. The uncorrected values vary from recording to recording.</span></figcaption></figure>
+
+<p>A median over five frames brings the final version down to about 0.02% of pixels. For a while a few frames still had a bad line. The receiver was lining up the three color channels at the wrong spot in the signal, so red could arrive one pixel late. That left the line one pixel short, and the whole line counted as bad. With that fixed, 890 frames had one short line. Before, it was 146 in 445.</p>
+<h3 id="The-shorter-cable"><a href="#The-shorter-cable" class="headerlink" title="The shorter cable"></a>The shorter cable</h3><p>A shorter cable should have been the easy win. Its picture was much cleaner, yet the receiver could not lock at all.</p>
+<p>The errors were in the blanking interval, the gap between lines that nobody looks at. That gap carries the codes the receiver uses to align itself, and up to 63% of them arrived broken. The training script had only ever scored the visible picture, so it never noticed. It worked once the network was trained on the blanking too.</p>
+<figure class="fig" id="fig-15" data-kind="offline"><img decoding="async" width="1600" height="740" srcset="/pics/net-blanking-1a5e18a630-400.webp 400w, /pics/net-blanking-1a5e18a630-800.webp 800w, /pics/net-blanking-1a5e18a630-1280.webp 1280w, /pics/net-blanking-1a5e18a630-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAcABABoJaQAA3AA/vCe0AAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-blanking.png" alt="Short cable: the visible picture was fine, the blanking was not" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-15">FIG. 15</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">COMPUTED</span></span> <span class="fig-cap">Short cable: the visible picture was fine, the blanking was not</span></figcaption></figure>
+
+<h2 id="The-next-morning"><a href="#The-next-morning" class="headerlink" title="The next morning"></a>The next morning</h2><p>Back to December 22, the morning after version 1 worked.</p>
+<p>No picture.</p>
+<p>I plugged the converter straight into a monitor. Still nothing. Either the converter had died overnight, or the Mac had finished its last dance. But it chimed, and from the sound of it, it booted all the way into the system.</p>
+<p>So maybe the Mac was fine and was sending something the converter didn&#39;t understand. I put the oscilloscope on the VGA port: 45.67 kHz horizontal, 105 Hz vertical. That is 435 lines per frame, a 640x400 mode that hardly anything supports.</p>
+<p>Now I knew what was wrong, and the fix was one menu away, on a screen I couldn&#39;t see. Resetting the PRAM changed nothing.</p>
+<p>Then I remembered what was already on the bench. My scope can <a href="/2026/11/08/project-firsthand/">stream continuously into a hook</a>, a piece of Python that sees every sample as it arrives. VGA is just three analog voltages and two sync pulses. The scope has four analog inputs and eight digital ones.</p>
+<p>I asked Claude to write a hook that turns the oscilloscope into a VGA capture card.</p>
+<p>Red, green and blue went to three analog channels, the two syncs to digital inputs, all at 50 MSa&#x2F;s. That is about one sample per pixel, so the decoder combines several frames to fill the gaps. It works out the video mode by itself, and shows around 30 pictures per second in a browser. The same page sends my keyboard and mouse back to the Mac.</p>
+<p>So I opened the control panel through an oscilloscope, and there it was: 640x400 at 105 Hz, the first entry in the list. I still don&#39;t know why it fell back to that. I set it to a normal mode, and the converter woke up.</p>
+<p>Here is the same rescue again, filmed later:</p>
+<p><video width="1280" height="720" poster="/pics/project-firsthand-openm454-hook-demo-1e065fb121-1280.webp" src="vga-hook.mp4" aria-label="Setting the display mode through the oscilloscope" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<h2 id="Claude-gets-a-turn"><a href="#Claude-gets-a-turn" class="headerlink" title="Claude gets a turn"></a>Claude gets a turn</h2><p>Once the Mac was a web page, someone else could use it too. I gave Claude a picture and asked it to draw it in Painter, on a computer that is a lot older than it is.</p>
+<p><video width="1280" height="720" poster="/pics/note-powermac6500-claude-draws-d543c643c4-1280.webp" src="claude-draws.mp4" aria-label="Claude draws on the Mac" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<p>The first try drifted. The Mac now and then drops a mouse step, about 1% of them, and after a few long strokes the lines no longer met. No calibration fixes an error that is random.</p>
+<p>So Claude watched its own hand. After every short stroke it looked at the screen, found the ink it had just put down, worked out how far off it was, and corrected before the next one. That held the error to about a pixel. It checked the paint bucket the same way, and when the color leaked out through a gap at the bottom, it saw the leak, undid it, closed the gap and tried again.</p>
+<p>The whole picture took about 20 minutes.</p>
+<h2 id="Where-it-is-now"><a href="#Where-it-is-now" class="headerlink" title="Where it is now"></a>Where it is now</h2><figure class="fig" id="fig-16" data-kind="screen"><img decoding="async" width="3840" height="2160" srcset="/pics/browser-info-b5186f2b06-400.webp 400w, /pics/browser-info-b5186f2b06-800.webp 800w, /pics/browser-info-b5186f2b06-1280.webp 1280w, /pics/browser-info-b5186f2b06-1920.webp 1920w, /pics/browser-info-b5186f2b06-2560.webp 2560w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkABABoJZwAApNhPh3MMAD+3h4quEjAjj8JunmHJduSLCaH6QUBh2kQwtPi/z6Jm211oKAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/browser_info.png" alt="The whole browser tab, with Apple System Profiler open: a 275 MHz PowerPC 603ev, 64 MB of memory, Mac OS 8.1. The noise filter runs on the graphics chip, so the page keeps up with the 74 frames per second the Mac sends." loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-16">FIG. 16</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">SCREEN</span></span> <span class="fig-cap">The whole browser tab, with Apple System Profiler open: a 275 MHz PowerPC 603ev, 64 MB of memory, Mac OS 8.1. The noise filter runs on the graphics chip, so the page keeps up with the 74 frames per second the Mac sends.</span></figcaption></figure>
+
+<figure class="fig" id="fig-17" data-kind="screen"><img decoding="async" width="3840" height="2160" srcset="/pics/browser-3fe015e66b-400.webp 400w, /pics/browser-3fe015e66b-800.webp 800w, /pics/browser-3fe015e66b-1280.webp 1280w, /pics/browser-3fe015e66b-1920.webp 1920w, /pics/browser-3fe015e66b-2560.webp 2560w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAkABABoJYwC7AEPhvdXobDAAP7CsbHM67HH0osJzX0OvfAkMJX/M8Zz82pZTWw+62liSVPPw/U1dT6yTvyABM5SLQAA) center/cover" src="/2026/12/22/note-PowerMac6500/browser.png" alt="The Mac in a browser tab. Claude drew this in Painter through the emulated mouse." loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-17">FIG. 17</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">SCREEN</span></span> <span class="fig-cap">The Mac in a browser tab. Claude drew this in Painter through the emulated mouse.</span></figcaption></figure>
+
+<p>The correction, HDMI input and Ethernet output fill about 77% of the FPGA&#39;s logic. Without a heatsink the chip sits near 90 °C, so the Arm core also watches the temperature and stops the receiver if it gets too hot.</p>
+<p>The whole design now starts from the board&#39;s own flash: switch it on, and the Mac shows up in the browser.</p>
+<p>Next is getting it online, so I can copy its data off. It does have a modem, in a slot called Comm Slot II, but I couldn&#39;t think of any way to get online with a modem today. Network cards for that slot exist, just not at a price I could justify. In the end I found an Apple Fast Ethernet 10&#x2F;100Base-T card in China, and it will go into the PCI slot that is left.</p>
+<figure class="fig" id="fig-18" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/modem-5c7d508416-400.webp 400w, /pics/modem-5c7d508416-800.webp 800w, /pics/modem-5c7d508416-1280.webp 1280w, /pics/modem-5c7d508416-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAkABABoJZwAAqFVYhuYAAD3TtLJLPls+XXK/K+PLnjMUmng4QDGs0KtbFc8wFtI0TmdBsdP+ggh6eEWBa2LwCAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/modem.jpg" alt="The modem, in Comm Slot II" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-18">FIG. 18</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The modem, in Comm Slot II</span></figcaption></figure>
+
+<p>I believe I know who it belonged to. Once the files are safe, I&#39;ll write to them and give them back.</p>
+<p>The sign said &quot;free to a good home&quot;. The computer has one. The files should go back to theirs.</p>
+<h2 id="More-pictures"><a href="#More-pictures" class="headerlink" title="More pictures"></a>More pictures</h2><div style="display:flex;gap:14px;align-items:flex-start;margin:1.2em 0">
+<figure id="fig-19" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="1263" height="1600" srcset="/pics/structure-5c7c7e0a1a-400.webp 400w, /pics/structure-5c7c7e0a1a-800.webp 800w, /pics/structure-5c7c7e0a1a-1263.webp 1263w" sizes="(max-width: 768px) 53vw, 421px" src="structure.jpg" alt="The logic board, with the graphics card taken out" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoQABQAPxFysFAsJqSisAgBgCIJYwDE2CBond/CG0PYhewA/lSlzGXC/ZVohnKbzDhWEQANToqnnk/wxvjNzH4mxW4JwZhHTrdMXirJ2iYT/+q2dz7zlre35m3GptFpp7NlF512Hob9WVzOsEtwAAAA) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-19">FIG. 19</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> The logic board, with the graphics card taken out</figcaption></figure>
+<figure id="fig-20" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="900" height="1600" srcset="/pics/board-close-ce45c53147-400.webp 400w, /pics/board-close-ce45c53147-800.webp 800w, /pics/board-close-ce45c53147-900.webp 900w" sizes="(max-width: 768px) 50vw, 400px" src="board-close.jpg" alt="The board, the graphics card and a stick of memory" style="background:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACwAwCdASoQAB0APxF2slEsJySisAgBgCIJQBOgAPU9WP5JdZOPAADdj247UbS7eySYJ4wUIRtBnDkyEcLGyAxfw/M5hErdNQwBYdnUhd5Y8F7SCB+8xGdPiZcVVsPGh34dLQQ15MRkrLS6xmi5wpKbWZYm3ofoqf1Ski9BCPboAA==) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-20">FIG. 20</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> The board, the graphics card and a stick of memory</figcaption></figure>
+</div>
+
+<figure class="fig" id="fig-21" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/board-back-f3379cd666-400.webp 400w, /pics/board-back-f3379cd666-800.webp 800w, /pics/board-back-f3379cd666-1280.webp 1280w, /pics/board-back-f3379cd666-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkABABoJYwC7ADSJ647ygAA4n3JvT/+mM/zvtBDhYtuSTyUB06QNVJ2b1zGFP+quPa25oxNkQFkV0zNvUwAAAA=) center/cover" src="/2026/12/22/note-PowerMac6500/board-back.jpg" alt="The back of the logic board" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-21">FIG. 21</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The back of the logic board</span></figcaption></figure>
+<figure class="fig" id="fig-22" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/battery-ee54852846-400.webp 400w, /pics/battery-ee54852846-800.webp 800w, /pics/battery-ee54852846-1280.webp 1280w, /pics/battery-ee54852846-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAkABABoJYwCdADSFT6VuxiAAP6sN8rl867hLGEw/hOJub73dPdPOJI1EcPmsTZqI/tqFOaT4SnUpcjTA/h6CkHxNaCDmoWNAJAA) center/cover" src="/2026/12/22/note-PowerMac6500/battery.jpg" alt="The clock battery: 4.5 V, alkaline" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-22">FIG. 22</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">The clock battery: 4.5 V, alkaline</span></figcaption></figure>
+
+<div style="display:flex;gap:14px;align-items:flex-start;margin:1.2em 0">
+<figure id="fig-23" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="1600" height="900" srcset="/pics/on-the-way-home-a2c44fe796-400.webp 400w, /pics/on-the-way-home-a2c44fe796-800.webp 800w, /pics/on-the-way-home-a2c44fe796-1280.webp 1280w, /pics/on-the-way-home-a2c44fe796-1600.webp 1600w" sizes="(max-width: 768px) 119vw, 948px" src="on-the-way-home.jpg" alt="On the way home" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAkABABoJZQAAo8aPkAA/u0B5p9EXd00+x91W9UzypCRQ3MIJXt2tvG3+RfIV5H9bTXYQqlywmFdls2gxLfYgAA=) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-23">FIG. 23</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> On the way home</figcaption></figure>
+<figure id="fig-24" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="900" height="1600" srcset="/pics/case-cleaned-f9330a4a63-400.webp 400w, /pics/case-cleaned-f9330a4a63-800.webp 800w, /pics/case-cleaned-f9330a4a63-900.webp 900w" sizes="(max-width: 768px) 50vw, 400px" src="case-cleaned.jpg" alt="The case, after cleaning" style="background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQAB0APxFysFCsJqSisAgBgCIJYwCw7BxokfJJYDlE8EysIAAA+dq9A8KnxlBdNWiAGutOGcoyS4Y4znZZ2iNqUX0muo8oHCLjmidMnfL9zBqAtSZin1s+hsKsqZv+ItftmFF8YeFdfj+rOs9GiitjMsTEbaDD4UI/SCWnJTLRvcAA) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-24">FIG. 24</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> The case, after cleaning</figcaption></figure>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://peijie.dev/2026/12/22/note-PowerMac6500/">https://peijie.dev/2026/12/22/note-PowerMac6500/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Quick-Note/">Quick Note</a><a class="post-meta__tags" href="/tags/FPGA/">FPGA</a><a class="post-meta__tags" href="/tags/Retro-Computing/">Retro Computing</a><a class="post-meta__tags" href="/tags/Zynq/">Zynq</a><a class="post-meta__tags" href="/tags/HDMI/">HDMI</a><a class="post-meta__tags" href="/tags/Signal-Analyzer/">Signal Analyzer</a></div></div><nav class="pl nx inst--notes" aria-label="More builds"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Next channel</span><span class="inst-status">Sent out for fab</span><span class="inst-model nx-ch"><span>CH6</span><span aria-hidden="true">&rarr;</span><b>CH7</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 380px" src="&#x2F;2026&#x2F;11&#x2F;18&#x2F;note-NUCPower&#x2F;cover.png" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/2026/11/18/note-NUCPower/">NUC Power</a></p><p class="nx-tag">A 19.2 V buck for a robot&#39;s mini PC, designed to keep regulating while a 6S battery runs flat.</p><dl class="inst-readouts"><div style="--i:0"><dt>Input</dt><dd><span class="ro-num is-long">20-28 V</span></dd></div><div style="--i:1"><dt>Output</dt><dd><span class="ro-num">19.2</span> <span class="ro-unit">V</span></dd></div></dl><span class="nx-go" aria-hidden="true">Open the write-up <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--notes" d="M0.0 16.3L27.8 16.3L29.0 6.4L33.6 6.4L34.8 16.3L143.8 16.3L145.0 6.4L149.6 6.4L150.8 16.3L232.0 16.3"/><path class="nx-from inst--notes is-b" d="M0.0 30.6L1.2 29.1L2.3 27.8L3.5 26.6L4.6 25.7L5.8 25.1L7.0 24.9L8.1 25.0L9.3 25.4L10.4 26.2L11.6 27.2L12.8 28.5L13.9 29.8L15.1 31.3L16.2 32.6L17.4 33.9L18.6 34.9L19.7 35.7L20.9 36.1L22.0 36.2L23.2 36.0L24.4 35.4L25.5 34.5L26.7 33.3L27.8 32.0L29.0 30.6L30.2 29.1L31.3 27.8L32.5 26.6L33.6 25.7L34.8 25.1L36.0 24.9L37.1 25.0L38.3 25.4L39.4 26.2L40.6 27.2L41.8 28.5L42.9 29.8L44.1 31.3L45.2 32.6L46.4 33.9L47.6 34.9L48.7 35.7L49.9 36.1L51.0 36.2L52.2 36.0L53.4 35.4L54.5 34.5L55.7 33.3L56.8 32.0L58.0 30.6L59.2 29.1L60.3 27.8L61.5 26.6L62.6 25.7L63.8 25.1L65.0 24.9L66.1 25.0L67.3 25.4L68.4 26.2L69.6 27.2L70.8 28.5L71.9 29.8L73.1 31.3L74.2 32.6L75.4 33.9L76.6 34.9L77.7 35.7L78.9 36.1L80.0 36.2L81.2 36.0L82.4 35.4L83.5 34.5L84.7 33.3L85.8 32.0L87.0 30.6L88.2 29.1L89.3 27.8L90.5 26.6L91.6 25.7L92.8 25.1L94.0 24.9L95.1 25.0L96.3 25.4L97.4 26.2L98.6 27.2L99.8 28.5L100.9 29.8L102.1 31.3L103.2 32.6L104.4 33.9L105.6 34.9L106.7 35.7L107.9 36.1L109.0 36.2L110.2 36.0L111.4 35.4L112.5 34.5L113.7 33.3L114.8 32.0L116.0 30.6L117.2 29.1L118.3 27.8L119.5 26.6L120.6 25.7L121.8 25.1L123.0 24.9L124.1 25.0L125.3 25.4L126.4 26.2L127.6 27.2L128.8 28.5L129.9 29.8L131.1 31.3L132.2 32.6L133.4 33.9L134.6 34.9L135.7 35.7L136.9 36.1L138.0 36.2L139.2 36.0L140.4 35.4L141.5 34.5L142.7 33.3L143.8 32.0L145.0 30.6L146.2 29.1L147.3 27.8L148.5 26.6L149.6 25.7L150.8 25.1L152.0 24.9L153.1 25.0L154.3 25.4L155.4 26.2L156.6 27.2L157.8 28.5L158.9 29.8L160.1 31.3L161.2 32.6L162.4 33.9L163.6 34.9L164.7 35.7L165.9 36.1L167.0 36.2L168.2 36.0L169.4 35.4L170.5 34.5L171.7 33.3L172.8 32.0L174.0 30.6L175.2 29.1L176.3 27.8L177.5 26.6L178.6 25.7L179.8 25.1L181.0 24.9L182.1 25.0L183.3 25.4L184.4 26.2L185.6 27.2L186.8 28.5L187.9 29.8L189.1 31.3L190.2 32.6L191.4 33.9L192.6 34.9L193.7 35.7L194.9 36.1L196.0 36.2L197.2 36.0L198.4 35.4L199.5 34.5L200.7 33.3L201.8 32.0L203.0 30.6L204.2 29.1L205.3 27.8L206.5 26.6L207.6 25.7L208.8 25.1L210.0 24.9L211.1 25.0L212.3 25.4L213.4 26.2L214.6 27.2L215.8 28.5L216.9 29.8L218.1 31.3L219.2 32.6L220.4 33.9L221.6 34.9L222.7 35.7L223.9 36.1L225.0 36.2L226.2 36.0L227.4 35.4L228.5 34.5L229.7 33.3L230.8 32.0L232.0 30.6"/><path class="nx-to" d="M240.0 10.2L294.0 10.2L295.8 33.8L299.4 33.8L301.2 10.2L355.2 10.2L357.0 33.8L358.8 33.8L360.6 10.2L414.6 10.2L416.4 33.8L418.2 33.8L420.0 10.2L474.0 10.2L475.8 33.8L479.4 33.8L481.2 10.2L535.2 10.2L537.0 33.8L538.8 33.8L540.6 10.2L594.6 10.2L596.4 33.8L598.2 33.8L600.0 10.2"/></svg><span class="nx-demo">Demo trace</span></div></div><div class="nx-foot"><a class="nx-prev inst--projects" href="/2026/01/15/project-uChimera/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH5</span><span class="nx-prev-n"><span class="nx-sr">Previous: </span>μCHIMERA</span></a><a class="nx-ask" href="/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">Seeking Summer - Fall 2027 hardware design internships</span><span class="nx-ask-go">Open a channel <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="rel-list"><a class="rel inst--notes" href="/2026/01/26/note-TackyAstroach/" title="Building a Mother-Daughter Rover in 36 Hours - Circuit Notes from IEEE Robotech"><span class="rel-screen"><img width="1920" height="1483" srcset="/pics/certificate-2d82ca2a35-400.webp 400w, /pics/certificate-2d82ca2a35-800.webp 800w, /pics/certificate-2d82ca2a35-1280.webp 1280w, /pics/certificate-2d82ca2a35-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2026&#x2F;01&#x2F;26&#x2F;note-TackyAstroach&#x2F;certificate.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-model">Jan 2026</span></span><span class="rel-name">Mother-Daughter Rover</span></span></a><a class="rel inst--notes" href="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729 - Building a Vintage 18-bit Audio Decoder with 30-Year-Old Silicon"><span class="rel-screen"><img width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2022&#x2F;01&#x2F;12&#x2F;note-DAC729-Vintage-R2R-Decoder&#x2F;dac729.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-model">Jan 2022</span></span><span class="rel-name">DAC729 R-2R Decoder</span></span></a><a class="rel inst--notes" href="/2026/02/03/note-ServoShield/" title="Post-Hackathon Iteration: Designing a Better Servo Driver Shield"><span class="rel-screen"><img width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2026&#x2F;02&#x2F;03&#x2F;note-ServoShield&#x2F;PCB3D.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-model">Feb 2026</span></span><span class="rel-name">Servo Driver Shield</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:16.50"><span class="ai-line">EE Junior @ Georgia Tech</span><span class="ai-line">Power & Analog & Embedded</span><span class="ai-line">PADI Master Scuba Diver</span></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>Connect</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Seeking Summer - Fall 2027 Hardware Design Internships! Check out my <a href="/categories/Technical-Projects/" class="ch-link ch-link--projects">Projects</a> and <a href="/resume/" class="ch-link ch-link--gold">Resume</a>. </br> </br> This site has moved to 🎊<a href="https://peijie.dev/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉!</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Free-to-a-good-home"><span class="toc-number">1.</span> <span class="toc-text">Free to a good home</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#No-monitor"><span class="toc-number">2.</span> <span class="toc-text">No monitor</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#One-cable"><span class="toc-number">3.</span> <span class="toc-text">One cable</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-board-that-was-built-to-talk-not-to-listen"><span class="toc-number">4.</span> <span class="toc-text">The board that was built to talk, not to listen</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-1-a-CNN-made-of-lookup-tables"><span class="toc-number">4.1.</span> <span class="toc-text">Version 1: a CNN made of lookup tables</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Final-version-two-layers-and-eight-neurons"><span class="toc-number">4.2.</span> <span class="toc-text">Final version: two layers and eight neurons</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#The-shorter-cable"><span class="toc-number">4.3.</span> <span class="toc-text">The shorter cable</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-next-morning"><span class="toc-number">5.</span> <span class="toc-text">The next morning</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Claude-gets-a-turn"><span class="toc-number">6.</span> <span class="toc-text">Claude gets a turn</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Where-it-is-now"><span class="toc-number">7.</span> <span class="toc-text">Where it is now</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#More-pictures"><span class="toc-number">8.</span> <span class="toc-text">More pictures</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>Post Series</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac" loading='lazy'></a><div class="content"><a class="title" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac">Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac</a><time datetime="2026-12-22T05:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power: A High-Duty Buck, and My First Board with Claude" loading='lazy'></a><div class="content"><a class="title" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude">NUC Power: A High-Duty Buck, and My First Board with Claude</a><time datetime="2026-11-18T05:00:00.000Z" title="Created 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/01/26/note-TackyAstroach/" title="Building a Mother-Daughter Rover in 36 Hours - Circuit Notes from IEEE Robotech"><img decoding="async" width="1920" height="1483" srcset="/pics/certificate-2d82ca2a35-400.webp 400w, /pics/certificate-2d82ca2a35-800.webp 800w, /pics/certificate-2d82ca2a35-1280.webp 1280w, /pics/certificate-2d82ca2a35-1920.webp 1920w" sizes="130px" src="/2026/01/26/note-TackyAstroach/certificate.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Building a Mother-Daughter Rover in 36 Hours - Circuit Notes from IEEE Robotech" loading='lazy'></a><div class="content"><a class="title" href="/2026/01/26/note-TackyAstroach/" title="Building a Mother-Daughter Rover in 36 Hours - Circuit Notes from IEEE Robotech">Building a Mother-Daughter Rover in 36 Hours - Circuit Notes from IEEE Robotech</a><time datetime="2026-01-26T05:00:00.000Z" title="Created 2026-01-26 00:00:00">2026-01-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729 - Building a Vintage 18-bit Audio Decoder with 30-Year-Old Silicon"><img decoding="async" width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="130px" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="DAC729 - Building a Vintage 18-bit Audio Decoder with 30-Year-Old Silicon" loading='lazy'></a><div class="content"><a class="title" href="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729 - Building a Vintage 18-bit Audio Decoder with 30-Year-Old Silicon">DAC729 - Building a Vintage 18-bit Audio Decoder with 30-Year-Old Silicon</a><time datetime="2022-01-12T05:00:00.000Z" title="Created 2022-01-12 00:00:00">2022-01-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/02/03/note-ServoShield/" title="Post-Hackathon Iteration: Designing a Better Servo Driver Shield"><img decoding="async" width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="130px" src="/2026/02/03/note-ServoShield/PCB3D.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Post-Hackathon Iteration: Designing a Better Servo Driver Shield" loading='lazy'></a><div class="content"><a class="title" href="/2026/02/03/note-ServoShield/" title="Post-Hackathon Iteration: Designing a Better Servo Driver Shield">Post-Hackathon Iteration: Designing a Better Servo Driver Shield</a><time datetime="2026-02-03T05:00:00.000Z" title="Created 2026-02-03 00:00:00">2026-02-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/03/15/note-gpsdo/" title="GPS-Disciplined Oscillator (GPSDO) - Achieving 40ppb Accuracy"><img decoding="async" width="1186" height="767" srcset="/pics/gpsdolayout-bd06b327e0-400.webp 400w, /pics/gpsdolayout-bd06b327e0-800.webp 800w, /pics/gpsdolayout-bd06b327e0-1186.webp 1186w" sizes="130px" src="/2025/03/15/note-gpsdo/gpsdolayout.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="GPS-Disciplined Oscillator (GPSDO) - Achieving 40ppb Accuracy" loading='lazy'></a><div class="content"><a class="title" href="/2025/03/15/note-gpsdo/" title="GPS-Disciplined Oscillator (GPSDO) - Achieving 40ppb Accuracy">GPS-Disciplined Oscillator (GPSDO) - Achieving 40ppb Accuracy</a><time datetime="2025-03-15T04:00:00.000Z" title="Created 2025-03-15 00:00:00">2025-03-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac">Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac</a><time datetime="2026-12-22T05:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power: A High-Duty Buck, and My First Board with Claude" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude">NUC Power: A High-Duty Buck, and My First Board with Claude</a><time datetime="2026-11-18T05:00:00.000Z" title="Created 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand — A Bench Where Claude Can Sense Signals in Real Time" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time">Firsthand — A Bench Where Claude Can Sense Signals in Real Time</a><time datetime="2026-11-08T05:00:00.000Z" title="Created 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface" loading='lazy'/></a><div class="content"><a class="title" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface">Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface</a><time datetime="2026-04-05T04:00:00.000Z" title="Created 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System" loading='lazy'/></a><div class="content"><a class="title" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System">HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System</a><time datetime="2026-03-16T04:00:00.000Z" title="Created 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">Get in touch</p><a class="ft-big" href="/contact/">Let&#39;s build something <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="Footer"><div class="ft-col"><p class="ft-col-title">Work</p><a href="&#x2F;categories&#x2F;Technical-Projects&#x2F;">Projects</a><a href="&#x2F;categories&#x2F;Tech-Notes&#x2F;">Tech notes</a><a href="&#x2F;categories&#x2F;Stories-Writing&#x2F;">Stories &amp; writing</a><a href="&#x2F;archives&#x2F;">Archives</a><a href="&#x2F;tags&#x2F;">Tags</a></div><div class="ft-col"><p class="ft-col-title">Me</p><a href="&#x2F;about&#x2F;">About</a><a href="&#x2F;skills&#x2F;">Skills</a><a href="&#x2F;resume&#x2F;">Résumé</a><a href="&#x2F;contact&#x2F;">Contact</a></div><div class="ft-col"><p class="ft-col-title">Elsewhere</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">Email</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"en"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="Innovation,Precision,Analog,FPGA,Rocket,Circuits,PCB,Explore,Power,Diving,Audiophile,Metrology" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/search.json?v=a2a8201f" data-instead="/archives/" data-placeholder="Search projects, notes, essays...">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

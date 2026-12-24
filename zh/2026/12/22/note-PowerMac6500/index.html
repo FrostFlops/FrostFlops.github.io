@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>免费领养：拿示波器给 1997 年的 Power Mac 当显示器 | Peijie Liu</title><meta name="description" content="从数学楼捡了台开不了机的 Power Macintosh 6500 回家。一年以后它在浏览器里跑起来了，中间隔着一块会自己猜 HDMI 比特的 FPGA，还靠示波器救了一次场。"><meta property="og:description" content="从数学楼捡了台开不了机的 Power Macintosh 6500 回家。一年以后它在浏览器里跑起来了，中间隔着一块会自己猜 HDMI 比特的 FPGA，还靠示波器救了一次场。"><meta property="og:image" content="https://peijie.dev/images/share/zh/note-PowerMac6500.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="浏览器里的 Power Mac 6500：捡来的 1997 年 Mac，一根网线，开个网页就能用。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/note-PowerMac6500.jpg"><meta name="twitter:image:alt" content="浏览器里的 Power Mac 6500：捡来的 1997 年 Mac，一根网线，开个网页就能用。"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/zh/2026/12/22/note-PowerMac6500/#post","mainEntityOfPage":"https://peijie.dev/zh/2026/12/22/note-PowerMac6500/","url":"https://peijie.dev/zh/2026/12/22/note-PowerMac6500/","headline":"免费领养：拿示波器给 1997 年的 Power Mac 当显示器","description":"从数学楼捡了台开不了机的 Power Macintosh 6500 回家。一年以后它在浏览器里跑起来了，中间隔着一块会自己猜 HDMI 比特的 FPGA，还靠示波器救了一次场。","image":"https://peijie.dev/images/share/zh/note-PowerMac6500.jpg","datePublished":"2026-12-22T05:00:00.000Z","dateModified":"2026-12-24T05:00:00.000Z","inLanguage":"zh-CN","keywords":["随手记","FPGA","老电脑","Zynq","HDMI","信号分析仪"],"isPartOf":{"@id":"https://peijie.dev/zh/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">
+<meta property="og:url" content="https://peijie.dev/zh/2026/12/22/note-PowerMac6500/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-22T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-24T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="FPGA">
+<meta property="article:tag" content="HDMI">
+<meta property="article:tag" content="Zynq">
+<meta property="article:tag" content="信号分析仪">
+<meta property="article:tag" content="老电脑">
+<meta property="article:tag" content="随手记"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/cover-850f6fd4a4-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cover-850f6fd4a4-1600.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cover-850f6fd4a4-1600.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/2026/12/22/note-PowerMac6500/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '免费领养：拿示波器给 1997 年的 Power Mac 当显示器',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2026/12/22/note-PowerMac6500/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2026/12/22/note-PowerMac6500/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2026/12/22/note-PowerMac6500/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/2026/12/22/note-PowerMac6500/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2026/12/22/note-PowerMac6500/cover.jpg);--hd:url(/pics/cover-850f6fd4a4-1600.webp);--hd-m:url(/pics/cover-850f6fd4a4-1280.webp);--hd-l:url(/pics/cover-850f6fd4a4-1600.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a><a class="nav-page-title" href="/zh/"><span class="site-name">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/2026/12/22/note-PowerMac6500/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--notes"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-status">运行中</span><span class="inst-model">2026</span></div><h1 class="post-title">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-24T05:00:00.000Z" title="更新于 2026-12-24 00:00:00">2026-12-24</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/zh/categories/Tech-Notes/">技术笔记</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3560</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>14 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--notes"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">关键指标</span><span class="inst-status">运行中</span><span class="inst-model">2026</span></div><p class="inst-what">捡来的 1997 年 Mac，一根网线，开个网页就能用。</p><dl class="pl inst-readouts"><div style="--i:0"><dt>分辨率</dt><dd><span class="ro-num is-long">800x600</span></dd></div><div style="--i:1"><dt>浏览器里</dt><dd><span class="ro-num">74</span> <span class="ro-unit">fps</span></dd></div><div style="--i:2"><dt>神经网络</dt><dd><span class="ro-num">1,433</span> <span class="ro-unit">参数</span></dd></div><div style="--i:3"><dt>接电脑的线</dt><dd><span class="ro-num">1</span></dd></div></dl></div><p class="tr-note">中文版由 Claude 根据英文版重写，<a data-lang-sw href="/2026/12/22/note-PowerMac6500/" hreflang="en">查看原文</a>。</p><details class="ai-disclaimer">
+<summary><strong>AI 使用声明</strong>（点击展开）</summary>
+
+<p>这篇是 Claude Opus 5.6 根据我的笔记、照片和测量记录写的初稿，里面的细节、数据和结论我都核对过，没问题才发的。</p>
+<p><strong>想看我自己写的？</strong> 去<a href="/zh/categories/Stories-Writing/">随笔</a>看看。</p>
+</details>
+
+<hr>
+<h2 id="Free-to-a-good-home"><a href="#Free-to-a-good-home" class="headerlink" title="免费领养"></a>免费领养</h2><p>数学楼里有个架子，专门放旧设备，谁想要谁拿走。去年 11 月，马上就期末考试了，我看见上面放着一台 Power Macintosh 6500&#x2F;275，就坐公交把它搬回家了。</p>
+<figure class="fig" id="fig-1" data-kind="photo" style="--fw:778px"><img decoding="async" width="1600" height="1481" srcset="/pics/free-to-a-good-home-5912f6e509-400.webp 400w, /pics/free-to-a-good-home-5912f6e509-800.webp 800w, /pics/free-to-a-good-home-5912f6e509-1280.webp 1280w, /pics/free-to-a-good-home-5912f6e509-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAA8ABABoJYgCdAD1/yVqW/nwAP4I9z0NTQCuc2TNXmsWFjS9yeMq6Swl4XbS615xcXtMw2SA9JD+GcjmmZAcvlKa8nS8/88BoIJckZ0WjCeUByANHYAA) center/cover" src="/2026/12/22/note-PowerMac6500/free-to-a-good-home.jpg" alt="过了几天再去拍的架子" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">图 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">过了几天再去拍的架子</span></figcaption></figure>
+
+<p>开不了机。拆开一看，里面全是灰，还有点锈。</p>
+<p>那个星期我就是有空的时候弄两下，压根没指望它能活，所以也没怎么拍照。不过这机器拆起来是真方便：整块主板装在一个托盘上，从机箱后面一抽就出来了，和机箱之间就靠一个板边连接器。</p>
+<div style="display:flex;gap:14px;align-items:flex-start;margin:1.2em 0">
+<figure id="fig-2" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="900" height="1600" srcset="/pics/bus-stop-95e0932446-400.webp 400w, /pics/bus-stop-95e0932446-800.webp 800w, /pics/bus-stop-95e0932446-900.webp 900w" sizes="(max-width: 768px) 50vw, 400px" src="/2026/12/22/note-PowerMac6500/bus-stop.jpg" alt="公交站的 Power Mac" style="background:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoQAB0APxFysFAsJqSisAgBgCIJZQAD5dGLx9zsmuNKM952e5gVgAD2rSGgR2oyzOOyAM5UM+pA2QpTfzUcv9pwyAlmBfBQqOOcT+9wcmz987O7uEq+sWpgCH7JnzwAllG9fiI0IO9UK6v57IPcXB1cYq1t3cWsedTLKaKfZnmwbZKQB251yGscgtTyaj2dWQAAAA==) center/cover;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">图 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> 在公交站</figcaption></figure>
+<figure id="fig-3" style="flex:1 1 0;min-width:0;margin:0"><video width="608" height="1080" poster="/pics/note-powermac6500-slide-in-4520e9013f-608.webp" aria-label="把主板推回去" src="/2026/12/22/note-PowerMac6500/slide-in.mp4" controls playsinline preload="none" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block"></video><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">图 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">视频</span></span> 把主板推回去</figcaption></figure>
+</div>
+
+<p>板子清理干净，连接器拿异丙醇擦了一遍。主板上的电容是钽电容和聚合物电容，不用动。电源里倒是有两三颗得换。</p>
+<figure class="fig" id="fig-4" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/board-e0bfe5c6f3-400.webp 400w, /pics/board-e0bfe5c6f3-800.webp 800w, /pics/board-e0bfe5c6f3-1280.webp 1280w, /pics/board-e0bfe5c6f3-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAgCdASoQAAkABABoJZQCdAED+Y1DCaPAAOI/ytKV7Fn6gHfVtiBEnetMyL5nzqh8bksTBnGd8MLrx9g7AAAA) center/cover" src="/2026/12/22/note-PowerMac6500/board.jpg" alt="清理完的主板" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">图 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">清理完的主板</span></figcaption></figure>
+<figure class="fig" id="fig-5" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/psu-f008573c69-400.webp 400w, /pics/psu-f008573c69-800.webp 800w, /pics/psu-f008573c69-1280.webp 1280w, /pics/psu-f008573c69-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoQAAkABABoJZQC7ADRV+n6/G4AAP7dsTElzHh+vp1MLYsBFceK0bVioJ72QQB6R7USb8v+OnRN1dieQLt5rDfgAAA=) center/cover" src="/2026/12/22/note-PowerMac6500/psu.jpg" alt="电源" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">图 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">电源</span></figcaption></figure>
+
+<p>然后它就来了这么一下：</p>
+<p style="text-align:center;font-size:clamp(3.2rem,13vw,7rem);font-weight:900;line-height:1;letter-spacing:.04em;margin:.35em 0 .1em;color:#ff6a1a;text-shadow:0 0 28px rgba(255,106,26,.45)">Duang！</p>
+<p style="text-align:center;opacity:.75;margin-top:0">苹果经典开机声，记得开声音。</p>
+
+<p><video width="1280" height="720" poster="/pics/note-powermac6500-first-boot-cf236610ca-1280.webp" src="/2026/12/22/note-PowerMac6500/first-boot.mp4" aria-label="第一次开机，带开机声" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<h2 id="No-monitor"><a href="#No-monitor" class="headerlink" title="没有显示器"></a>没有显示器</h2><p>Mac 自带的视频口是苹果以前那种 DB-15，我手上没有任何东西能插。好在之前有人给它加过一张 PCI 显卡，Formac ProFormance III，上面有 VGA 口。</p>
+<figure class="fig" id="fig-6" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/gpu-ram-554511f6ec-400.webp 400w, /pics/gpu-ram-554511f6ec-800.webp 800w, /pics/gpu-ram-554511f6ec-1280.webp 1280w, /pics/gpu-ram-554511f6ec-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAkABABoJQBWACIa7whwBkAA/tIfXidjGZowVmnfYgi3yiAcwDl6PGmwfZvI3A4Ck/IcezuVsNDAw5E2b/XHzlsqYAAA) center/cover" src="/2026/12/22/note-PowerMac6500/gpu-ram.jpg" alt="前主人加的显卡，还有一根内存条" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-6">图 6</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">前主人加的显卡，还有一根内存条</span></figcaption></figure>
+
+<p>现在开机声有了，VGA 口也有了，但我没有任何带 VGA 输入的设备。最后买了个便宜的 VGA 转 HDMI 搞定，1 月份第一次看到画面。</p>
+<figure class="fig" id="fig-7" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/first-picture-f36b8ccb56-400.webp 400w, /pics/first-picture-f36b8ccb56-800.webp 800w, /pics/first-picture-f36b8ccb56-1280.webp 1280w, /pics/first-picture-f36b8ccb56-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADwAQCdASoQAAkABABoJZQC7AED+z7H5oAA/t4apbAoxj6Zr7xd+XJEB7hHYfioSvV/r1KM4Wk3Jur64MAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/first-picture.jpg" alt="第一次出画面。灰色的部分是把前主人的桌面挡掉了。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-7">图 7</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">第一次出画面。灰色的部分是把前主人的桌面挡掉了。</span></figcaption></figure>
+
+<p>桌面是别人的，文件都还在里面。看到这些以后，我弄这台机器的目的就变了，这个最后再说。</p>
+<h2 id="One-cable"><a href="#One-cable" class="headerlink" title="就一根网线"></a>就一根网线</h2><p>我想坐在自己桌子前面用这台 Mac。正常做法是买张采集卡，再弄个东西模拟键盘鼠标，那电脑上就得多插两个 USB 设备。我手上正好有块 Zynq 的板子（XC7Z015），就想着干脆让它把两件事都干了：</p>
+<ul>
+<li><strong>视频进来</strong>：FPGA 收转换器出来的 HDMI，再从千兆网口把画面发出去。</li>
+<li><strong>键盘鼠标出去</strong>：Arm 核跑 ADB，就是苹果以前接键鼠的那个总线，假装自己是一套苹果键鼠，开机键也能按。</li>
+<li><strong>我电脑上</strong>：一个 Python 小程序，浏览器打开 <code>localhost</code> 就行。</li>
+</ul>
+<p>网线往交换机上一插，这台 Mac 就变成一个网页了。代码在 GitHub：<a href="https://github.com/FrostFlops/powermac-zynq" target="_blank" rel="noopener">FrostFlops&#x2F;powermac-zynq</a>（GPL-3.0）。</p>
+<figure class="fig" id="fig-8" data-kind="photo"><img decoding="async" width="1600" height="901" srcset="/pics/fpga-94a8133056-400.webp 400w, /pics/fpga-94a8133056-800.webp 800w, /pics/fpga-94a8133056-1280.webp 1280w, /pics/fpga-94a8133056-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAkABABoJZQC7AENwyv94AD+vGvgEj9Dr6RGbopm37HVEMJmGHZsxgvp5CBoDAsXv8ifG5Zs7gB3B0XJHgAA) center/cover" src="/2026/12/22/note-PowerMac6500/fpga.jpg" alt="Zynq 板子，自带的屏幕上就是 Mac 的实时画面。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-8">图 8</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">Zynq 板子，自带的屏幕上就是 Mac 的实时画面。</span></figcaption></figure>
+
+<h2 id="The-board-that-was-built-to-talk-not-to-listen"><a href="#The-board-that-was-built-to-talk-not-to-listen" class="headerlink" title="这板子的 HDMI 是拿来发的，不是拿来收的"></a>这板子的 HDMI 是拿来发的，不是拿来收的</h2><p>画面是进来了，但是全是彩色噪点。</p>
+<figure class="fig" id="fig-9" data-kind="screen"><img decoding="async" width="1098" height="900" srcset="/pics/noise-6fe6053a77-400.webp 400w, /2026/12/22/note-PowerMac6500/noise.png 1098w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAA0ABABoJYwCdAEfnN04GeJzkAD+r/9rRlmUlCCBg3mjDGQf6veosUOWEg7OfBKzfTliutSrjfr7QbC7esn/d7IexI1ae5whnCEk9VPYjw1gXBDi2Cv1nRw+lsQA) center/cover" src="/2026/12/22/note-PowerMac6500/noise.png" alt="FPGA 收到的一帧，没做任何纠错" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-9">图 9</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">截图</span></span> <span class="fig-cap">FPGA 收到的一帧，没做任何纠错</span></figcaption></figure>
+
+<p>这块板子的 HDMI 口是按输出画的。连接器边上有 50 Ω 上拉，但是信号过了上拉还得再走几厘米才到 FPGA，FPGA 那头又没有端接，所以每个边沿都会弹一部分回去。</p>
+<p>Claude 直接在录下来的比特里找回波：每看到一个假脉冲，就往前找真的边沿，看中间隔了多久。有一个延迟特别明显：</p>
+<figure class="fig" id="fig-10" data-kind="measured"><img decoding="async" width="1600" height="760" srcset="/pics/net-echo-f875994c2b-400.webp 400w, /pics/net-echo-f875994c2b-800.webp 800w, /pics/net-echo-f875994c2b-1280.webp 1280w, /pics/net-echo-f875994c2b-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQAAgABABoJZwAA3AA/vCf9EE6AQAA) center/cover" src="/2026/12/22/note-PowerMac6500/net-echo.png" alt="假脉冲都集中在某个边沿之后的固定延迟上，换根短线这个延迟就变了。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-10">图 10</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">假脉冲都集中在某个边沿之后的固定延迟上，换根短线这个延迟就变了。</span></figcaption></figure>
+
+<p>第一根线是 15.4 ns，换一根一样长的还是这个数，换根短的就变成 11.7 ns。所以回波很可能就是在线上来回跑：在 FPGA 这头弹回去，跑到转换器那头再弹一次，最后叠到差不多八个比特以后发的那一位上。不过线的两头我都没拿探头直接量过。</p>
+<p>在连接器边上加电阻没用，真正要端接的那一头在 FPGA 核心板底下。都弄到这一步了，我也不想再去买采集卡，那就让 FPGA 猜吧。</p>
+<h3 id="Version-1-a-CNN-made-of-lookup-tables"><a href="#Version-1-a-CNN-made-of-lookup-tables" class="headerlink" title="第一版：用查找表搭的 CNN"></a>第一版：用查找表搭的 CNN</h3><p>回波不是随机的。前面刚发过哪些比特，它们会把现在这一位搞成什么样，基本就有数了。这正好就是卷积干的事：同一个小滤波器顺着比特流滑过去，每一位是 0 是 1，看它前后的邻居来定。</p>
+<p>每层看 34 个比特：现在这一位，后面 2 位，前面 31 位。第一版叠了四层。</p>
+<p>卷积一般要做乘法，但这里每个输入就一个比特，而 FPGA 本来就是拿更合适的东西搭的：6 输入的查找表。34 个比特，再拿 2 个比特表示现在这一位有多大把握，正好分成六组，每组 6 个。每组就是一张表的地址，64 种组合的加权和都提前算好存在表里。六个结果加起来，正负号就是新的比特，绝对值越大说明这一层越有把握。</p>
+<p>一个 word 有 10 个比特，一起算，三个颜色通道同时跑，75 MHz。权重是同一套，硬件是复制出来的。整个东西一个乘法器都没用。</p>
+<p>然后就成了。12 月 21 号晚上出的画面，我高高兴兴睡觉去了。</p>
+<h3 id="Final-version-two-layers-and-eight-neurons"><a href="#Final-version-two-layers-and-eight-neurons" class="headerlink" title="最终版：两层卷积，加八个神经元"></a>最终版：两层卷积，加八个神经元</h3><p>接下来很自然就想加层数，结果完全没用：离线跑出来，两层和四层一样好。因为每一层看的都是同一个东西，就是已经判成 0 或者 1 的比特，有用的细节在进第一层之前就丢了。</p>
+<figure class="fig" id="fig-11" data-kind="diagram"><img decoding="async" width="1600" height="1060" srcset="/pics/net-architecture-d56ebc0713-400.webp 400w, /pics/net-architecture-d56ebc0713-800.webp 800w, /pics/net-architecture-d56ebc0713-1280.webp 1280w, /pics/net-architecture-d56ebc0713-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABwAQCdASoQAAsABABoJZ2ZAAGIAAD+8HKJXVfdC2IEAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-architecture.png" alt="第一版和最终版" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-11">图 11</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">框图</span></span> <span class="fig-cap">第一版和最终版</span></figcaption></figure>
+
+<p>所以最终版只留两层卷积，另外加了两个思路不一样的东西：</p>
+<ul>
+<li><strong>一个能看到原始采样的小 MLP。</strong> 8 个隐藏神经元，1,433 个参数。它太慢，不可能每一位都查，所以每个 10 比特的 word 里，只把最没把握的两个给它看。拿录下来的数据测，剩下的错误有 86% 就在这两个里面。它也是用查找表搭的，跑 150 MHz。</li>
+<li><strong>一个 Viterbi 解码器。</strong> HDMI 发送端会让 0 和 1 的数量保持平衡，所以有些 word 单独看没毛病，但是不可能出现在这一行的这个位置。解码器往后看 12 个 word，挑一个真的发送端发得出来的序列。</li>
+</ul>
+<figure class="fig" id="fig-12" data-kind="offline"><img decoding="async" width="1600" height="819" srcset="/pics/net-stages-a25ea7df1d-400.webp 400w, /pics/net-stages-a25ea7df1d-800.webp 800w, /pics/net-stages-a25ea7df1d-1280.webp 1280w, /pics/net-stages-a25ea7df1d-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAgABABoJZwAAuQE0BSAAP7w2HvLuml1J5GT5885ETeXcKAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-stages.png" alt="左：每一级之后还剩多少错。右：加层数没用，加小网络有用。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-12">图 12</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">离线计算</span></span> <span class="fig-cap">左：每一级之后还剩多少错。右：加层数没用，加小网络有用。</span></figcaption></figure>
+
+<p>代价就是占资源，这部分从大概 7,800 个查找表涨到了 18,300 个。</p>
+<p>这些东西从头到尾都没看过图像，只看比特。比特对了，画面自然就干净了。</p>
+<figure class="fig" id="fig-13" data-kind="measured"><img decoding="async" width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover" src="/2026/12/22/note-PowerMac6500/before-after.png" alt="同一个画面，不同时间在板子上录的单帧：832x624，第一根线" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-13">图 13</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">同一个画面，不同时间在板子上录的单帧：832x624，第一根线</span></figcaption></figure>
+
+<p>拖一下光标，可以两两叠在一起看：</p>
+<link rel="stylesheet" href="/css/bench.css?v=c4fa69eb"><script src="/js/bench.js?v=6792f6d7" data-pjax defer></script><section class="pl bn bn--compare bn-pmac inst--notes" data-bn="compare" aria-label="A&#x2F;B 对比"><div class="inst-bar bn-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">A&#x2F;B 对比</span><span class="bn-hint">拖动光标看看。</span><span class="inst-status bn-chip">板子上录的</span></div><div class="bn-body"><div class="bn-picks" role="radiogroup" aria-label="对比哪两个"><label class="bn-pick"><input class="bn-r" type="radio" name="bn-pmac" value="0"><span>原始 <i aria-hidden="true">&rarr;</i> 第一版</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-pmac" value="1" checked><span>原始 <i aria-hidden="true">&rarr;</i> 最终版</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-pmac" value="2"><span>第一版 <i aria-hidden="true">&rarr;</i> 最终版</span></label></div><div class="bn-lcd bn-screen" style="aspect-ratio:570/428"><div class="bn-layer" data-a="0 1" data-b=""><img width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 316vw, 2526px" class="no-lightbox bn-img" data-bench src="/2026/12/22/note-PowerMac6500/before-after.png" alt="原始信号" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover;width:315.7895%;height:144.3925%;left:-3.8596%;top:-17.2897%" loading="lazy" decoding="async" draggable="false"></div><div class="bn-layer" data-a="2" data-b="0"><img width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 316vw, 2526px" class="no-lightbox bn-img" data-bench src="/2026/12/22/note-PowerMac6500/before-after.png" alt="第一版" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover;width:315.7895%;height:144.3925%;left:-107.8947%;top:-17.2897%" loading="lazy" decoding="async" draggable="false"></div><div class="bn-layer" data-a="" data-b="1 2"><img width="1800" height="618" srcset="/pics/before-after-12f750248c-400.webp 400w, /pics/before-after-12f750248c-800.webp 800w, /pics/before-after-12f750248c-1280.webp 1280w, /pics/before-after-12f750248c-1800.webp 1800w" sizes="(max-width: 768px) 316vw, 2526px" class="no-lightbox bn-img" data-bench src="/2026/12/22/note-PowerMac6500/before-after.png" alt="最终版" style="background:url(data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACQAQCdASoQAAUABABoJZwAAV/YRwAA/PlNW7xD3YnsjG08zNSEvr0Q3PF4lr1/7nZzWB83rEHgAA==) center/cover;width:315.7895%;height:144.3925%;left:-211.9298%;top:-17.2897%" loading="lazy" decoding="async" draggable="false"></div><span class="bn-osd bn-osd--a" data-m="0"><b>A</b>原始</span><span class="bn-osd bn-osd--a" data-m="1"><b>A</b>原始</span><span class="bn-osd bn-osd--a" data-m="2"><b>A</b>第一版</span><span class="bn-osd bn-osd--b" data-m="0"><b>B</b>第一版</span><span class="bn-osd bn-osd--b" data-m="1"><b>B</b>最终版</span><span class="bn-osd bn-osd--b" data-m="2"><b>B</b>最终版</span><input class="bn-range" type="range" min="0" max="100" step="1" value="50" data-names="[[&quot;原始信号&quot;,&quot;第一版&quot;],[&quot;原始信号&quot;,&quot;最终版&quot;],[&quot;第一版&quot;,&quot;最终版&quot;]]" aria-label="光标"><span class="bn-cursor" aria-hidden="true"><i></i></span></div><div class="bn-info"><div class="bn-notes"><p data-m="0">四层查找表，错误像素已经少了一大半。</p><p data-m="1">两层查找表，加 8 个神经元，再加一个 Viterbi 解码器。</p><p data-m="2">小网络和解码器又救回来这么多。</p></div><dl class="inst-readouts bn-ros"><div class="bn-ro"><dt>红色错误像素</dt><dd><span class="bn-ab" data-m="0"><span class="bn-was">9.3</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="9.3">1.4</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="1"><span class="bn-was">9.3</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="9.3">0.36</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="2"><span class="bn-was">1.4</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="1.4">0.36</span> <span class="ro-unit">%</span></span></dd></div><div class="bn-ro"><dt>绿色错误像素</dt><dd><span class="bn-ab" data-m="0"><span class="bn-was">11.0</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="11.0">2.0</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="1"><span class="bn-was">11.0</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="11.0">0.50</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="2"><span class="bn-was">2.0</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="2.0">0.50</span> <span class="ro-unit">%</span></span></dd></div><div class="bn-ro"><dt>蓝色错误像素</dt><dd><span class="bn-ab" data-m="0"><span class="bn-was">8.8</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="8.8">0.9</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="1"><span class="bn-was">8.8</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="8.8">0.16</span> <span class="ro-unit">%</span></span><span class="bn-ab" data-m="2"><span class="bn-was">0.9</span> <span class="bn-arrow" aria-hidden="true">&rarr;</span><span class="bn-sr"> 变成 </span> <span class="ro-num" data-n="0.9">0.16</span> <span class="ro-unit">%</span></span></dd></div></dl></div></div><div class="bn-foot"><p>同一个画面的单帧，不是同一时间录的。第一根线，832x624。原始信号的错误像素比例，每次录出来都不一样。</p><details class="bn-table"><summary>用表格看全部数值</summary><table><thead><tr><th scope="col"></th><th scope="col">红色错误像素</th><th scope="col">绿色错误像素</th><th scope="col">蓝色错误像素</th></tr></thead><tbody><tr><th scope="row">原始信号</th><td>9.3 %</td><td>11.0 %</td><td>8.8 %</td></tr><tr><th scope="row">第一版</th><td>1.4 %</td><td>2.0 %</td><td>0.9 %</td></tr><tr><th scope="row">最终版</th><td>0.36 %</td><td>0.50 %</td><td>0.16 %</td></tr></tbody></table></details></div></section>
+
+<figure class="fig" id="fig-14" data-kind="measured"><img decoding="async" width="1600" height="819" srcset="/pics/net-board-errors-8ea091b1b6-400.webp 400w, /pics/net-board-errors-8ea091b1b6-800.webp 800w, /pics/net-board-errors-8ea091b1b6-1280.webp 1280w, /pics/net-board-errors-8ea091b1b6-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAgABABoJaQAA3AA/vCb9nAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-board-errors.png" alt="板子上实测的错误像素。不纠错的话，每次录出来的数都不一样。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-14">图 14</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">板子上实测的错误像素。不纠错的话，每次录出来的数都不一样。</span></figcaption></figure>
+
+<p>五帧取个中值，最终版的错误像素能降到 0.02% 左右。之前偶尔还有几帧会坏一行，后来才找到原因：接收端对齐三个颜色通道的时候，量的位置不对，红色就可能晚到一个像素。这一行少了一个像素，整行就都算坏的。改好以后 890 帧里只有 1 行这样的，之前是 445 帧里 146 行。</p>
+<h3 id="The-shorter-cable"><a href="#The-shorter-cable" class="headerlink" title="换了根短线"></a>换了根短线</h3><p>本来以为换根短线是白捡的好处。画面确实干净很多，但是接收端根本锁不上。</p>
+<p>问题出在消隐区，就是行和行之间没人看的那一段。接收端对齐用的控制码就在那里面，收到的时候最多有 63% 是坏的。训练脚本从来只给看得见的画面打分，所以根本没发现。把消隐区也放进去训练就好了。</p>
+<figure class="fig" id="fig-15" data-kind="offline"><img decoding="async" width="1600" height="740" srcset="/pics/net-blanking-1a5e18a630-400.webp 400w, /pics/net-blanking-1a5e18a630-800.webp 800w, /pics/net-blanking-1a5e18a630-1280.webp 1280w, /pics/net-blanking-1a5e18a630-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQAAcABABoJaQAA3AA/vCe0AAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/net-blanking.png" alt="短线：看得见的画面没问题，消隐区有问题" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-15">图 15</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">离线计算</span></span> <span class="fig-cap">短线：看得见的画面没问题，消隐区有问题</span></figcaption></figure>
+
+<h2 id="The-next-morning"><a href="#The-next-morning" class="headerlink" title="第二天早上"></a>第二天早上</h2><p>说回 12 月 22 号，第一版跑通的第二天早上。</p>
+<p>没画面了。</p>
+<p>把转换器直接插到显示器上，还是没有。要么是转换器半夜挂了，要么是这台 Mac 前一天晚上是回光返照。但是开机声还在，听声音它也一路进了系统。</p>
+<p>那可能 Mac 本身没事，只是它发出来的东西转换器不认。拿示波器怼到 VGA 口上一看：行频 45.67 kHz，场频 105 Hz。算下来一帧 435 行，是个基本没什么设备支持的 640x400。</p>
+<p>这下知道毛病在哪了，去菜单里改一下就行。但是菜单在屏幕上，屏幕我看不见。清了一遍 PRAM，没用。</p>
+<p>然后我想起来桌上就有现成的东西。我的示波器可以<a href="/zh/2026/11/08/project-firsthand/">把数据一直往一个 hook 里送</a>，hook 就是一段 Python，每个采样点一来它就能看到。VGA 说白了就是三路模拟电压加两个同步脉冲，示波器有四个模拟输入、八个数字输入，够了。</p>
+<p>我就让 Claude 写了个 hook，把示波器变成一张 VGA 采集卡。</p>
+<p>红绿蓝接三个模拟通道，两个同步接数字输入，全部 50 MSa&#x2F;s。这样一个像素差不多只有一个采样点，所以解码器会把好几帧拼起来补空的地方。视频模式它自己会认，浏览器里每秒大概能出 30 张图。同一个网页也会把我的键盘鼠标传回给 Mac。</p>
+<p>于是我就隔着一台示波器打开了控制面板，还真是：640x400，105 Hz，列表里第一个。它为什么会跳回这个模式，我到现在也不知道。换成正常的模式，转换器马上就活了。</p>
+<p>后来把这次救场又重演了一遍，拍了个视频：</p>
+<p><video width="1280" height="720" poster="/pics/project-firsthand-openm454-hook-demo-1e065fb121-1280.webp" src="/2026/12/22/note-PowerMac6500/vga-hook.mp4" aria-label="通过示波器改回显示模式" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<h2 id="Claude-gets-a-turn"><a href="#Claude-gets-a-turn" class="headerlink" title="让 Claude 也玩一下"></a>让 Claude 也玩一下</h2><p>Mac 变成网页以后，别人也能用了。我给了 Claude 一张图，让它在 Painter 里画出来，这台电脑可比它老多了。</p>
+<p><video width="1280" height="720" poster="/pics/note-powermac6500-claude-draws-d543c643c4-1280.webp" src="/2026/12/22/note-PowerMac6500/claude-draws.mp4" aria-label="Claude 在 Mac 上画画" controls playsinline preload="none" style="width:100%;border-radius:12px"></video></p>
+<p>第一次画着画着就偏了。这台 Mac 偶尔会丢一步鼠标，大概 1%，几条长线画下来就对不上了。这种随机的误差，怎么校准都没用。</p>
+<p>所以 Claude 就盯着自己的手画。每画一小笔就看一眼屏幕，找到刚画上去的那一笔，算算偏了多少，修正完再画下一笔，误差就能压在一个像素左右。油漆桶也是这么查的：颜色从底下的缺口漏出去了，它自己看见了，撤销，把缺口补上，重新倒一遍。</p>
+<p>整张图画了大概 20 分钟。</p>
+<h2 id="Where-it-is-now"><a href="#Where-it-is-now" class="headerlink" title="现在什么情况"></a>现在什么情况</h2><figure class="fig" id="fig-16" data-kind="screen"><img decoding="async" width="3840" height="2160" srcset="/pics/browser-info-b5186f2b06-400.webp 400w, /pics/browser-info-b5186f2b06-800.webp 800w, /pics/browser-info-b5186f2b06-1280.webp 1280w, /pics/browser-info-b5186f2b06-1920.webp 1920w, /pics/browser-info-b5186f2b06-2560.webp 2560w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkABABoJZwAApNhPh3MMAD+3h4quEjAjj8JunmHJduSLCaH6QUBh2kQwtPi/z6Jm211oKAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/browser_info.png" alt="整个浏览器页面，开着 Apple System Profiler：275 MHz 的 PowerPC 603ev，64 MB 内存，Mac OS 8.1。降噪放在核显上算，所以 Mac 每秒发 74 帧，网页也跟得上。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-16">图 16</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">截图</span></span> <span class="fig-cap">整个浏览器页面，开着 Apple System Profiler：275 MHz 的 PowerPC 603ev，64 MB 内存，Mac OS 8.1。降噪放在核显上算，所以 Mac 每秒发 74 帧，网页也跟得上。</span></figcaption></figure>
+
+<figure class="fig" id="fig-17" data-kind="screen"><img decoding="async" width="3840" height="2160" srcset="/pics/browser-3fe015e66b-400.webp 400w, /pics/browser-3fe015e66b-800.webp 800w, /pics/browser-3fe015e66b-1280.webp 1280w, /pics/browser-3fe015e66b-1920.webp 1920w, /pics/browser-3fe015e66b-2560.webp 2560w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAkABABoJYwC7AEPhvdXobDAAP7CsbHM67HH0osJzX0OvfAkMJX/M8Zz82pZTWw+62liSVPPw/U1dT6yTvyABM5SLQAA) center/cover" src="/2026/12/22/note-PowerMac6500/browser.png" alt="浏览器里的 Mac。这张图是 Claude 用模拟出来的鼠标在 Painter 里画的。" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-17">图 17</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">截图</span></span> <span class="fig-cap">浏览器里的 Mac。这张图是 Claude 用模拟出来的鼠标在 Painter 里画的。</span></figcaption></figure>
+
+<p>纠错、HDMI 输入和以太网输出加起来，占了 FPGA 大概 77% 的逻辑。不装散热片的话芯片快到 90 °C 了，所以 Arm 核还得顺便看着温度，太热就把接收停掉。</p>
+<p>现在整套东西都从板子自己的 flash 启动，一上电，浏览器里就能看到 Mac。</p>
+<p>下一步是让它联网，好把里面的数据拷出来。它其实带了个调制解调器，插在一个叫 Comm Slot II 的槽里，但是这年头我真想不出来怎么拿调制解调器上网。这个槽的网卡也不是没有，就是那个价格我下不去手。最后在国内找到一张 Apple Fast Ethernet 10&#x2F;100Base-T，到时候插剩下的那个 PCI 槽。</p>
+<figure class="fig" id="fig-18" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/modem-5c7d508416-400.webp 400w, /pics/modem-5c7d508416-800.webp 800w, /pics/modem-5c7d508416-1280.webp 1280w, /pics/modem-5c7d508416-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAkABABoJZwAAqFVYhuYAAD3TtLJLPls+XXK/K+PLnjMUmng4QDGs0KtbFc8wFtI0TmdBsdP+ggh6eEWBa2LwCAAAA==) center/cover" src="/2026/12/22/note-PowerMac6500/modem.jpg" alt="Comm Slot II 里的调制解调器" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-18">图 18</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">Comm Slot II 里的调制解调器</span></figcaption></figure>
+
+<p>这台电脑以前是谁的，我心里大概有数。等文件都安全拷出来，我就写信给人家，把文件还回去。</p>
+<p>当时架子上贴的那张纸写的是“Free to a good home”，免费领养。电脑算是有家了，里面的文件也该回自己家了。</p>
+<h2 id="More-pictures"><a href="#More-pictures" class="headerlink" title="剩下的照片"></a>剩下的照片</h2><div style="display:flex;gap:14px;align-items:flex-start;margin:1.2em 0">
+<figure id="fig-19" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="1263" height="1600" srcset="/pics/structure-5c7c7e0a1a-400.webp 400w, /pics/structure-5c7c7e0a1a-800.webp 800w, /pics/structure-5c7c7e0a1a-1263.webp 1263w" sizes="(max-width: 768px) 53vw, 421px" src="/2026/12/22/note-PowerMac6500/structure.jpg" alt="主板，显卡拆下来了" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoQABQAPxFysFAsJqSisAgBgCIJYwDE2CBond/CG0PYhewA/lSlzGXC/ZVohnKbzDhWEQANToqnnk/wxvjNzH4mxW4JwZhHTrdMXirJ2iYT/+q2dz7zlre35m3GptFpp7NlF512Hob9WVzOsEtwAAAA) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-19">图 19</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> 主板，显卡拆下来了</figcaption></figure>
+<figure id="fig-20" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="900" height="1600" srcset="/pics/board-close-ce45c53147-400.webp 400w, /pics/board-close-ce45c53147-800.webp 800w, /pics/board-close-ce45c53147-900.webp 900w" sizes="(max-width: 768px) 50vw, 400px" src="/2026/12/22/note-PowerMac6500/board-close.jpg" alt="主板、显卡，还有一根内存条" style="background:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAACwAwCdASoQAB0APxF2slEsJySisAgBgCIJQBOgAPU9WP5JdZOPAADdj247UbS7eySYJ4wUIRtBnDkyEcLGyAxfw/M5hErdNQwBYdnUhd5Y8F7SCB+8xGdPiZcVVsPGh34dLQQ15MRkrLS6xmi5wpKbWZYm3ofoqf1Ski9BCPboAA==) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-20">图 20</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> 主板、显卡，还有一根内存条</figcaption></figure>
+</div>
+
+<figure class="fig" id="fig-21" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/board-back-f3379cd666-400.webp 400w, /pics/board-back-f3379cd666-800.webp 800w, /pics/board-back-f3379cd666-1280.webp 1280w, /pics/board-back-f3379cd666-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAQCdASoQAAkABABoJYwC7ADSJ647ygAA4n3JvT/+mM/zvtBDhYtuSTyUB06QNVJ2b1zGFP+quPa25oxNkQFkV0zNvUwAAAA=) center/cover" src="/2026/12/22/note-PowerMac6500/board-back.jpg" alt="主板背面" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-21">图 21</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">主板背面</span></figcaption></figure>
+<figure class="fig" id="fig-22" data-kind="photo"><img decoding="async" width="1600" height="900" srcset="/pics/battery-ee54852846-400.webp 400w, /pics/battery-ee54852846-800.webp 800w, /pics/battery-ee54852846-1280.webp 1280w, /pics/battery-ee54852846-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAkABABoJYwCdADSFT6VuxiAAP6sN8rl867hLGEw/hOJub73dPdPOJI1EcPmsTZqI/tqFOaT4SnUpcjTA/h6CkHxNaCDmoWNAJAA) center/cover" src="/2026/12/22/note-PowerMac6500/battery.jpg" alt="时钟电池：4.5 V，碱性" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-22">图 22</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">时钟电池：4.5 V，碱性</span></figcaption></figure>
+
+<div style="display:flex;gap:14px;align-items:flex-start;margin:1.2em 0">
+<figure id="fig-23" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="1600" height="900" srcset="/pics/on-the-way-home-a2c44fe796-400.webp 400w, /pics/on-the-way-home-a2c44fe796-800.webp 800w, /pics/on-the-way-home-a2c44fe796-1280.webp 1280w, /pics/on-the-way-home-a2c44fe796-1600.webp 1600w" sizes="(max-width: 768px) 119vw, 948px" src="/2026/12/22/note-PowerMac6500/on-the-way-home.jpg" alt="回家路上" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACQAQCdASoQAAkABABoJZQAAo8aPkAA/u0B5p9EXd00+x91W9UzypCRQ3MIJXt2tvG3+RfIV5H9bTXYQqlywmFdls2gxLfYgAA=) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-23">图 23</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> 回家路上</figcaption></figure>
+<figure id="fig-24" style="flex:1 1 0;min-width:0;margin:0"><img decoding="async" width="900" height="1600" srcset="/pics/case-cleaned-f9330a4a63-400.webp 400w, /pics/case-cleaned-f9330a4a63-800.webp 800w, /pics/case-cleaned-f9330a4a63-900.webp 900w" sizes="(max-width: 768px) 50vw, 400px" src="/2026/12/22/note-PowerMac6500/case-cleaned.jpg" alt="清理完的机箱" style="background:url(data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQAB0APxFysFCsJqSisAgBgCIJYwCw7BxokfJJYDlE8EysIAAA+dq9A8KnxlBdNWiAGutOGcoyS4Y4znZZ2iNqUX0muo8oHCLjmidMnfL9zBqAtSZin1s+hsKsqZv+ItftmFF8YeFdfj+rOs9GiitjMsTEbaDD4UI/SCWnJTLRvcAA) center/cover;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin:0" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-24">图 24</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> 清理完的机箱</figcaption></figure>
+</div>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://peijie.dev/zh/2026/12/22/note-PowerMac6500/">https://peijie.dev/zh/2026/12/22/note-PowerMac6500/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://peijie.dev/zh" target="_blank">Peijie Liu - 电气工程作品集</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/zh/tags/Quick-Note/">随手记</a><a class="post-meta__tags" href="/zh/tags/FPGA/">FPGA</a><a class="post-meta__tags" href="/zh/tags/Retro-Computing/">老电脑</a><a class="post-meta__tags" href="/zh/tags/Zynq/">Zynq</a><a class="post-meta__tags" href="/zh/tags/HDMI/">HDMI</a><a class="post-meta__tags" href="/zh/tags/Signal-Analyzer/">信号分析仪</a></div></div><nav class="pl nx inst--notes" aria-label="更多作品"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">下一个通道</span><span class="inst-status">已送去打样</span><span class="inst-model nx-ch"><span>CH6</span><span aria-hidden="true">&rarr;</span><b>CH7</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 380px" src="/2026/11/18/note-NUCPower/cover.png" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/zh/2026/11/18/note-NUCPower/">NUC Power</a></p><p class="nx-tag">给机器人上的小主机供电的 19.2 V buck，按 6S 电池快放空也能稳住来设计的。</p><dl class="inst-readouts"><div style="--i:0"><dt>输入</dt><dd><span class="ro-num is-long">20-28 V</span></dd></div><div style="--i:1"><dt>输出</dt><dd><span class="ro-num">19.2</span> <span class="ro-unit">V</span></dd></div></dl><span class="nx-go" aria-hidden="true">阅读全文 <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--notes" d="M0.0 16.3L27.8 16.3L29.0 6.4L33.6 6.4L34.8 16.3L143.8 16.3L145.0 6.4L149.6 6.4L150.8 16.3L232.0 16.3"/><path class="nx-from inst--notes is-b" d="M0.0 30.6L1.2 29.1L2.3 27.8L3.5 26.6L4.6 25.7L5.8 25.1L7.0 24.9L8.1 25.0L9.3 25.4L10.4 26.2L11.6 27.2L12.8 28.5L13.9 29.8L15.1 31.3L16.2 32.6L17.4 33.9L18.6 34.9L19.7 35.7L20.9 36.1L22.0 36.2L23.2 36.0L24.4 35.4L25.5 34.5L26.7 33.3L27.8 32.0L29.0 30.6L30.2 29.1L31.3 27.8L32.5 26.6L33.6 25.7L34.8 25.1L36.0 24.9L37.1 25.0L38.3 25.4L39.4 26.2L40.6 27.2L41.8 28.5L42.9 29.8L44.1 31.3L45.2 32.6L46.4 33.9L47.6 34.9L48.7 35.7L49.9 36.1L51.0 36.2L52.2 36.0L53.4 35.4L54.5 34.5L55.7 33.3L56.8 32.0L58.0 30.6L59.2 29.1L60.3 27.8L61.5 26.6L62.6 25.7L63.8 25.1L65.0 24.9L66.1 25.0L67.3 25.4L68.4 26.2L69.6 27.2L70.8 28.5L71.9 29.8L73.1 31.3L74.2 32.6L75.4 33.9L76.6 34.9L77.7 35.7L78.9 36.1L80.0 36.2L81.2 36.0L82.4 35.4L83.5 34.5L84.7 33.3L85.8 32.0L87.0 30.6L88.2 29.1L89.3 27.8L90.5 26.6L91.6 25.7L92.8 25.1L94.0 24.9L95.1 25.0L96.3 25.4L97.4 26.2L98.6 27.2L99.8 28.5L100.9 29.8L102.1 31.3L103.2 32.6L104.4 33.9L105.6 34.9L106.7 35.7L107.9 36.1L109.0 36.2L110.2 36.0L111.4 35.4L112.5 34.5L113.7 33.3L114.8 32.0L116.0 30.6L117.2 29.1L118.3 27.8L119.5 26.6L120.6 25.7L121.8 25.1L123.0 24.9L124.1 25.0L125.3 25.4L126.4 26.2L127.6 27.2L128.8 28.5L129.9 29.8L131.1 31.3L132.2 32.6L133.4 33.9L134.6 34.9L135.7 35.7L136.9 36.1L138.0 36.2L139.2 36.0L140.4 35.4L141.5 34.5L142.7 33.3L143.8 32.0L145.0 30.6L146.2 29.1L147.3 27.8L148.5 26.6L149.6 25.7L150.8 25.1L152.0 24.9L153.1 25.0L154.3 25.4L155.4 26.2L156.6 27.2L157.8 28.5L158.9 29.8L160.1 31.3L161.2 32.6L162.4 33.9L163.6 34.9L164.7 35.7L165.9 36.1L167.0 36.2L168.2 36.0L169.4 35.4L170.5 34.5L171.7 33.3L172.8 32.0L174.0 30.6L175.2 29.1L176.3 27.8L177.5 26.6L178.6 25.7L179.8 25.1L181.0 24.9L182.1 25.0L183.3 25.4L184.4 26.2L185.6 27.2L186.8 28.5L187.9 29.8L189.1 31.3L190.2 32.6L191.4 33.9L192.6 34.9L193.7 35.7L194.9 36.1L196.0 36.2L197.2 36.0L198.4 35.4L199.5 34.5L200.7 33.3L201.8 32.0L203.0 30.6L204.2 29.1L205.3 27.8L206.5 26.6L207.6 25.7L208.8 25.1L210.0 24.9L211.1 25.0L212.3 25.4L213.4 26.2L214.6 27.2L215.8 28.5L216.9 29.8L218.1 31.3L219.2 32.6L220.4 33.9L221.6 34.9L222.7 35.7L223.9 36.1L225.0 36.2L226.2 36.0L227.4 35.4L228.5 34.5L229.7 33.3L230.8 32.0L232.0 30.6"/><path class="nx-to" d="M240.0 10.2L294.0 10.2L295.8 33.8L299.4 33.8L301.2 10.2L355.2 10.2L357.0 33.8L358.8 33.8L360.6 10.2L414.6 10.2L416.4 33.8L418.2 33.8L420.0 10.2L474.0 10.2L475.8 33.8L479.4 33.8L481.2 10.2L535.2 10.2L537.0 33.8L538.8 33.8L540.6 10.2L594.6 10.2L596.4 33.8L598.2 33.8L600.0 10.2"/></svg><span class="nx-demo">示意波形</span></div></div><div class="nx-foot"><a class="nx-prev inst--projects" href="/zh/2026/01/15/project-uChimera/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH5</span><span class="nx-prev-n"><span class="nx-sr">上一个：</span>μCHIMERA</span></a><a class="nx-ask" href="/zh/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">在找 2027 年夏天到秋天的硬件设计实习</span><span class="nx-ask-go">找我聊聊 <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="rel-list"><a class="rel inst--notes" href="/zh/2026/01/26/note-TackyAstroach/" title="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记"><span class="rel-screen"><img width="1920" height="1483" srcset="/pics/certificate-2d82ca2a35-400.webp 400w, /pics/certificate-2d82ca2a35-800.webp 800w, /pics/certificate-2d82ca2a35-1280.webp 1280w, /pics/certificate-2d82ca2a35-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/01/26/note-TackyAstroach/certificate.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 1 月</span></span><span class="rel-name">子母机器人</span></span></a><a class="rel inst--notes" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器"><span class="rel-screen"><img width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="(max-width: 768px) 140px, 250px" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2022 年 1 月</span></span><span class="rel-name">DAC729 R-2R 解码器</span></span></a><a class="rel inst--notes" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板"><span class="rel-screen"><img width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="/2026/02/03/note-ServoShield/PCB3D.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 2 月</span></span><span class="rel-name">舵机驱动扩展板</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Free-to-a-good-home"><span class="toc-number">1.</span> <span class="toc-text">免费领养</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#No-monitor"><span class="toc-number">2.</span> <span class="toc-text">没有显示器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#One-cable"><span class="toc-number">3.</span> <span class="toc-text">就一根网线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-board-that-was-built-to-talk-not-to-listen"><span class="toc-number">4.</span> <span class="toc-text">这板子的 HDMI 是拿来发的，不是拿来收的</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-1-a-CNN-made-of-lookup-tables"><span class="toc-number">4.1.</span> <span class="toc-text">第一版：用查找表搭的 CNN</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Final-version-two-layers-and-eight-neurons"><span class="toc-number">4.2.</span> <span class="toc-text">最终版：两层卷积，加八个神经元</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#The-shorter-cable"><span class="toc-number">4.3.</span> <span class="toc-text">换了根短线</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#The-next-morning"><span class="toc-number">5.</span> <span class="toc-text">第二天早上</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Claude-gets-a-turn"><span class="toc-number">6.</span> <span class="toc-text">让 Claude 也玩一下</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Where-it-is-now"><span class="toc-number">7.</span> <span class="toc-text">现在什么情况</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#More-pictures"><span class="toc-number">8.</span> <span class="toc-text">剩下的照片</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>系列文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/01/26/note-TackyAstroach/" title="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记"><img decoding="async" width="1920" height="1483" srcset="/pics/certificate-2d82ca2a35-400.webp 400w, /pics/certificate-2d82ca2a35-800.webp 800w, /pics/certificate-2d82ca2a35-1280.webp 1280w, /pics/certificate-2d82ca2a35-1920.webp 1920w" sizes="130px" src="/2026/01/26/note-TackyAstroach/certificate.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/01/26/note-TackyAstroach/" title="36 小时手搓一台子母机器人：IEEE Robotech 电路笔记">36 小时手搓一台子母机器人：IEEE Robotech 电路笔记</a><time datetime="2026-01-26T05:00:00.000Z" title="发表于 2026-01-26 00:00:00">2026-01-26</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器"><img decoding="async" width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="130px" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="DAC729：拿 30 年前的老芯片搓一台 18 位解码器" loading='lazy'></a><div class="content"><a class="title" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器">DAC729：拿 30 年前的老芯片搓一台 18 位解码器</a><time datetime="2022-01-12T05:00:00.000Z" title="发表于 2022-01-12 00:00:00">2022-01-12</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板"><img decoding="async" width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="130px" src="/2026/02/03/note-ServoShield/PCB3D.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="黑客松打完，重新画一块像样的舵机驱动板" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/02/03/note-ServoShield/" title="黑客松打完，重新画一块像样的舵机驱动板">黑客松打完，重新画一块像样的舵机驱动板</a><time datetime="2026-02-03T05:00:00.000Z" title="发表于 2026-02-03 00:00:00">2026-02-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2025/03/15/note-gpsdo/" title="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度"><img decoding="async" width="1186" height="767" srcset="/pics/gpsdolayout-bd06b327e0-400.webp 400w, /pics/gpsdolayout-bd06b327e0-800.webp 800w, /pics/gpsdolayout-bd06b327e0-1186.webp 1186w" sizes="130px" src="/2025/03/15/note-gpsdo/gpsdolayout.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度" loading='lazy'></a><div class="content"><a class="title" href="/zh/2025/03/15/note-gpsdo/" title="GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度">GPS 驯服时钟（GPSDO）：测出来 40ppb 的精度</a><time datetime="2025-03-15T04:00:00.000Z" title="发表于 2025-03-15 00:00:00">2025-03-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': 'specific', 'data-term': location.pathname.replace(/^\/zh\//, '').replace(/\.\w+$/, '') || 'index' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

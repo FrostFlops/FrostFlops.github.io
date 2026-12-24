@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices | Peijie Liu</title><meta name="description" content="A stackable energy harvester for battery-free wearables with solar, thermoelectric and piezoelectric modules, designed for 5 μW–510 mW solar MPPT and 40 mV TEG cold start."><meta property="og:description" content="A stackable energy harvester for battery-free wearables with solar, thermoelectric and piezoelectric modules, designed for 5 μW–510 mW solar MPPT and 40 mV TEG cold start."><meta property="og:image" content="https://peijie.dev/images/share/en/project-uChimera.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="μCHIMERA: Stackable solar, thermoelectric and piezoelectric energy harvester designed for battery-free wearables."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/en/project-uChimera.jpg"><meta name="twitter:image:alt" content="μCHIMERA: Stackable solar, thermoelectric and piezoelectric energy harvester designed for battery-free wearables."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/2026/01/15/project-uChimera/#post","mainEntityOfPage":"https://peijie.dev/2026/01/15/project-uChimera/","url":"https://peijie.dev/2026/01/15/project-uChimera/","headline":"μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices","description":"A stackable energy harvester for battery-free wearables with solar, thermoelectric and piezoelectric modules, designed for 5 μW–510 mW solar MPPT and 40 mV TEG cold start.","image":"https://peijie.dev/images/share/en/project-uChimera.jpg","datePublished":"2026-01-15T05:00:00.000Z","dateModified":"2026-12-21T05:00:00.000Z","inLanguage":"en","keywords":["Power Electronics","PCB Design","Embedded Systems","Energy Harvesting","Medical Devices"],"isPartOf":{"@id":"https://peijie.dev/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices">
+<meta property="og:url" content="https://peijie.dev/2026/01/15/project-uChimera/">
+<meta property="og:site_name" content="Peijie Liu - Electrical Engineering Portfolio">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-01-15T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="Embedded Systems">
+<meta property="article:tag" content="Energy Harvesting">
+<meta property="article:tag" content="Medical Devices">
+<meta property="article:tag" content="PCB Design">
+<meta property="article:tag" content="Power Electronics"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/chimera-flyer-049dcd30d7-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/chimera-flyer-049dcd30d7-1707.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/chimera-flyer-049dcd30d7-1707.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/2026/01/15/project-uChimera/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"Author: Peijie Liu","link":"Link: ","source":"Source: Peijie Liu - Electrical Engineering Portfolio","info":"Copyright belongs to the author. For commercial use, please contact the author for authorization. For non-commercial use, please indicate the source."}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Peijie Liu - Electrical Engineering Portfolio" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2026/01/15/project-uChimera/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2026/01/15/project-uChimera/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2026/01/15/project-uChimera/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">Skip to content</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/zh/2026/01/15/project-uChimera/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2026/01/15/project-uChimera/chimera_flyer.jpg);--hd:url(/pics/chimera-flyer-049dcd30d7-1707.webp);--hd-m:url(/pics/chimera-flyer-049dcd30d7-1280.webp);--hd-l:url(/pics/chimera-flyer-049dcd30d7-1707.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">Electrical Engineering Portfolio</span></span></a><a class="nav-page-title" href="/"><span class="site-name">μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="Search ( / )"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/zh/2026/01/15/project-uChimera/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="Menu" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--projects"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Project</span><span class="inst-status">Design targets</span><span class="inst-model">2026</span></div><h1 class="post-title">μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-01-15T05:00:00.000Z" title="Created 2026-01-15 00:00:00">2026-01-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-21T05:00:00.000Z" title="Updated 2026-12-21 00:00:00">2026-12-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Technical-Projects/">Technical Projects</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">1457</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>10 mins</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--projects"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Key specs</span><span class="inst-status">Design targets</span><span class="inst-model">2026</span></div><p class="inst-what">Stackable solar, thermoelectric and piezoelectric energy harvester designed for battery-free wearables.</p><p class="inst-role"><span>Role</span> Founder &amp; Chief Engineer: circuit design, system architecture, pogo-pin design, firmware</p><dl class="pl inst-readouts"><div style="--i:0"><dt>Standby current</dt><dd><span class="ro-num">&lt;1</span> <span class="ro-unit">μA</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Ultra-Low-Quiescent-Current-Design" title="A design target, not measured yet: see where it is stated"><i aria-hidden="true"></i>Target<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:1"><dt>TEG cold start</dt><dd><span class="ro-num">40</span> <span class="ro-unit">mV</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Thermoelectric-Generator-Module-LTC3108" title="A design target, not measured yet: see where it is stated"><i aria-hidden="true"></i>Target<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:2"><dt>Solar range</dt><dd><span class="ro-num is-xlong">5 μW - 510 mW</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Solar-Energy-Module-LTC3105-BQ25570" title="A design target, not measured yet: see where it is stated"><i aria-hidden="true"></i>Target<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:3"><dt>Piezo output</dt><dd><span class="ro-num is-long">88 mW RMS</span></dd><dd class="ro-proof"><a class="proof proof--target" href="#Piezoelectric-Module-LTC3588" title="A design target, not measured yet: see where it is stated"><i aria-hidden="true"></i>Target<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div></dl></div><details class="ai-disclaimer">
+<summary><strong>AI Assistance Disclosure</strong> (click to expand)</summary>
+
+<p>This technical documentation has been proofread by Claude-Sonnet-4 for readability, grammar, and formatting consistency. All technical content, project details, circuit designs, measurements, and conclusions have been verified and approved by the author.</p>
+<p><strong>Interested in my personal writing style?</strong> Check out my <a href="/categories/Stories-Writing/">Stories &amp; Writing</a> for 100% human-authored content.</p>
+</details>
+
+<hr>
+<h2 id="Project-Overview"><a href="#Project-Overview" class="headerlink" title="Project Overview"></a>Project Overview</h2><p><strong>μCHIMERA (Micro Composite Harvesting &amp; Integrated Modular Energy Regeneration Array)</strong><br><em>date: 2026-01-15</em><br><em>updated: 2026-12-21</em></p>
+<p>This project develops a stackable multi-source energy harvesting system designed for battery-free wearable and implantable medical devices. The platform integrates <strong>solar</strong>, <strong>thermoelectric (TEG)</strong>, and <strong>piezoelectric (PZT)</strong> harvesting modules with an intelligent <strong>50F hybrid storage</strong> architecture.</p>
+<p><strong>Highlights</strong> (performance figures are design targets):</p>
+<ul>
+<li>Competed in Georgia Tech&#39;s 2026 InVenture Prize, securing <strong>$1,000</strong> in seed prototype funding</li>
+<li>Engineered power conversion circuitry designed for <strong>&lt;1μA self-consumption in sleep, &lt;18μA in operation</strong>, with 4-channel stackable energy routing, priority management and load matching</li>
+<li>Designed each harvesting module around a low-power PMIC (BQ25570 &#x2F; LTC3105 solar, LTC3108 TEG, LTC3588 piezo)</li>
+<li>Designed the thermoelectric generator module for cold start from a <strong>40mV input</strong></li>
+<li>Designed the solar module for harvesting from <strong>5μW to 510mW</strong> with MPPT for indoor low-light environments (0.12V minimum input)</li>
+<li>Designed the piezoelectric module for up to <strong>88mW RMS</strong> from random vibration sources</li>
+</ul>
+<figure class="fig" id="fig-1" data-kind="poster"><img decoding="async" width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAQCdASoQAAwABABoJQAAQrN4VZpwAP7RtvVnseFwJeOvKc7HxzDbYB8+xN26GRe9f1Yl9nCI/KKKwXrsck2esA26uPCzvjdxibYnWOlAUvGj0cntyLffFWAAAA==) center/cover" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" alt="μCHIMERA - Multi-Source Energy Harvesting System" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">FIG. 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">FLYER</span></span> <span class="fig-cap">μCHIMERA - Multi-Source Energy Harvesting System</span></figcaption></figure>
+
+<hr>
+<h2 id="Team"><a href="#Team" class="headerlink" title="Team"></a>Team</h2><p>This project was developed as part of Georgia Tech&#39;s InVenture Prize competition with a talented interdisciplinary team. Huge shoutout to all of my awesome teammates who made this possible!</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Role</th>
+<th scope="col">Team Member</th>
+<th scope="col">Responsibilities</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Founder &amp; Chief Engineer</strong></td>
+<td>Peijie Liu</td>
+<td>Circuit design (all modules + main board), system architecture, pogo-pin design, firmware development</td>
+</tr>
+<tr>
+<td><strong>Solar Module Responsible Engineer</strong></td>
+<td><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/zerun-wang/">Zerun Wang</a></td>
+<td>Structure design, stacking topology, 3D printing &amp; fabrication</td>
+</tr>
+<tr>
+<td><strong>PZT Module Engineer</strong></td>
+<td><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/lyu_hongyi/">Hongyi Lyu</a></td>
+<td>Structure 3D modeling, production render</td>
+</tr>
+<tr>
+<td><strong>TEG Module Responsible Engineer</strong></td>
+<td><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/aimeeyutingzheng/">Yuting Zheng Aimee</a></td>
+<td>Structure &amp; integration, market research, business plan, professional documentation</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="Motivation-Towards-Energy-Autonomous-Medical-Devices"><a href="#Motivation-Towards-Energy-Autonomous-Medical-Devices" class="headerlink" title="Motivation: Towards Energy-Autonomous Medical Devices"></a>Motivation: Towards Energy-Autonomous Medical Devices</h2><p>Wearable devices and implantable medical instruments—such as cardiac pacemakers—face a critical challenge: battery lifespan and replacement. For implantable devices, battery replacement means invasive surgery, increased infection risk, and significant patient burden. Even for wearables, frequent charging disrupts continuous health monitoring.</p>
+<p><em>What if medical devices could harvest energy from their environment and operate indefinitely without battery replacement?</em></p>
+<p>This question drove the μCHIMERA project. The human body and its environment offer multiple ambient energy sources: body heat creates temperature gradients suitable for thermoelectric harvesting, motion generates mechanical energy for piezoelectric conversion, and ambient light—even indoors—provides photovoltaic potential. The challenge lies in efficiently capturing these micro-power sources and intelligently managing their combined output.</p>
+<h3 id="Target-Applications"><a href="#Target-Applications" class="headerlink" title="Target Applications"></a>Target Applications</h3><ul>
+<li><strong>Implantable Medical Devices</strong>: Cardiac pacemakers, neurostimulators, drug delivery pumps</li>
+<li><strong>Wearable Health Monitors</strong>: Continuous glucose monitors, ECG patches, fitness trackers</li>
+<li><strong>Smart Wearables</strong>: Smart watches, smart rings, hearing aids</li>
+<li><strong>Industrial IoT</strong>: Remote sensor nodes, structural health monitors</li>
+</ul>
+<h3 id="Module-Stacking-System"><a href="#Module-Stacking-System" class="headerlink" title="Module Stacking System"></a>Module Stacking System</h3><p>The modular design allows users to configure μCHIMERA for their specific application by selecting only the relevant harvesting modules.</p>
+<figure class="fig" id="fig-2" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/pre-stack-ee4f3cbb54-400.webp 400w, /pics/pre-stack-ee4f3cbb54-800.webp 800w, /pics/pre-stack-ee4f3cbb54-1280.webp 1280w, /pics/pre-stack-ee4f3cbb54-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJbACw7D1etKN03gAAP7prSqSW/dIEWfPt7yS0VDo8uFd5k4UVNm6WeNUYIyWZz1aJMK2AnoX7q5+CO2ZCfrHEkf2yARskEAAAA==) center/cover" src="/2026/01/15/project-uChimera/Pre_Stack.jpg" alt="μCHIMERA Modules Ready for Stacking" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">FIG. 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">μCHIMERA Modules Ready for Stacking</span></figcaption></figure>
+
+<figure class="fig" id="fig-3" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/stacked-d2c69b60a4-400.webp 400w, /pics/stacked-d2c69b60a4-800.webp 800w, /pics/stacked-d2c69b60a4-1280.webp 1280w, /pics/stacked-d2c69b60a4-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJbACxB1/AqdqyL/gAP7s9Tre1/G2ku4/vIEdsMjze4YirCClnUAGe8cMOlC+e3GuxmSxVNuvAM4XMihzIbG51iNMycilbkAAAA==) center/cover" src="/2026/01/15/project-uChimera/Stacked.jpg" alt="μCHIMERA System - Fully Assembled Stack" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">FIG. 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">μCHIMERA System - Fully Assembled Stack</span></figcaption></figure>
+
+<hr>
+<h2 id="System-Architecture"><a href="#System-Architecture" class="headerlink" title="System Architecture"></a>System Architecture</h2><h3 id="Core-Design-Philosophy"><a href="#Core-Design-Philosophy" class="headerlink" title="Core Design Philosophy"></a>Core Design Philosophy</h3><p>The μCHIMERA system employs a <strong>modular stackable architecture</strong> where each energy harvesting module operates independently while contributing to a shared energy reservoir. This approach offers several advantages:</p>
+<ol>
+<li><strong>Scalability</strong>: Users can stack only the modules relevant to their application</li>
+<li><strong>Redundancy</strong>: System continues operating even if one energy source is unavailable</li>
+<li><strong>Optimization</strong>: Each module&#39;s PMIC is tuned for its specific energy source characteristics</li>
+</ol>
+<h3 id="Energy-Flow-Architecture"><a href="#Energy-Flow-Architecture" class="headerlink" title="Energy Flow Architecture"></a>Energy Flow Architecture</h3><p>The system implements a sophisticated multi-tier energy storage and management scheme:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Stage</th>
+<th scope="col">Component</th>
+<th scope="col">Function</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Harvest</strong></td>
+<td>Source-specific PMIC</td>
+<td>Maximum power point tracking and boost conversion</td>
+</tr>
+<tr>
+<td><strong>Buffer</strong></td>
+<td>0.47F supercapacitor (per module)</td>
+<td>Individual module energy storage at 5.5V</td>
+</tr>
+<tr>
+<td><strong>Transfer</strong></td>
+<td>Ideal diode array</td>
+<td>Controlled energy transfer to main reservoir</td>
+</tr>
+<tr>
+<td><strong>Reserve</strong></td>
+<td>50F supercapacitor (main board)</td>
+<td>Central energy storage and load supply</td>
+</tr>
+<tr>
+<td><strong>Regulate</strong></td>
+<td>Ultra-low-Iq buck converter</td>
+<td>3.3V regulated output to load</td>
+</tr>
+</tbody></table>
+<h3 id="Module-Operation-Cycle"><a href="#Module-Operation-Cycle" class="headerlink" title="Module Operation Cycle"></a>Module Operation Cycle</h3><p>Each harvesting module follows an autonomous charge-transfer cycle:</p>
+<ol>
+<li><strong>Harvesting Phase</strong>: The PMIC boosts energy from the source to charge the module&#39;s 0.47F supercapacitor to 5.5V</li>
+<li><strong>Ready Signal</strong>: When module voltage exceeds 5V, the module asserts its <strong>Power Good (PG)</strong> signal</li>
+<li><strong>Transfer Phase</strong>: The main board detects PG, evaluates system state, and asserts <strong>Enable (EN)</strong> to activate the ideal diode</li>
+<li><strong>Energy Transfer</strong>: Energy flows from module supercapacitor to the 50F main reservoir</li>
+<li><strong>Cutoff</strong>: When module voltage drops below 3.3V (buck converter dropout), PG deasserts and the module returns to harvesting</li>
+</ol>
+<h3 id="Intelligent-Power-Management"><a href="#Intelligent-Power-Management" class="headerlink" title="Intelligent Power Management"></a>Intelligent Power Management</h3><p>The main board&#39;s <strong>nRF52840</strong> microcontroller orchestrates the entire system:</p>
+<ul>
+<li><strong>Coulomb Counting</strong>: Tracks total stored energy in the 50F reservoir</li>
+<li><strong>Load Profiling</strong>: Monitors discharge patterns during previous cycles</li>
+<li><strong>Dynamic Current Limiting</strong>: Adjusts charging current limits based on module PG states and load requirements</li>
+<li><strong>Graceful Shutdown</strong>: Issues <strong>SHDN</strong> signal before energy depletion to ensure proper load device shutdown</li>
+</ul>
+<figure class="fig" id="fig-4" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/intergrated-cf1d096eea-400.webp 400w, /pics/intergrated-cf1d096eea-800.webp 800w, /pics/intergrated-cf1d096eea-1280.webp 1280w, /pics/intergrated-cf1d096eea-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoQAAkABABoJagCdEf/gUkbXgV4AP4DHytgYCt0fFfilZ7NYne/QqVr7KLvY8npqc7HKDMaSP3lS6FPW34DFeDbzhqsWvmF7ENys1Esgts7HNHK5AAAAA==) center/cover" src="/2026/01/15/project-uChimera/Intergrated.jpg" alt="Assembled μCHIMERA Module" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">FIG. 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Assembled μCHIMERA Module</span></figcaption></figure>
+
+<hr>
+<h2 id="Harvesting-Modules"><a href="#Harvesting-Modules" class="headerlink" title="Harvesting Modules"></a>Harvesting Modules</h2><h3 id="Solar-Energy-Module-LTC3105-BQ25570"><a href="#Solar-Energy-Module-LTC3105-BQ25570" class="headerlink" title="Solar Energy Module (LTC3105&#x2F;BQ25570)"></a>Solar Energy Module (LTC3105&#x2F;BQ25570)</h3><p>The solar module targets indoor photovoltaic harvesting where light levels are typically 200-500 lux—orders of magnitude lower than outdoor conditions.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>BQ25570 for high-efficiency MPPT &#x2F; LTC3105 for lower cold-startup voltage (Diode Voltage Drop Topology)</li>
+<li>Designed for a minimum input voltage of <strong>0.12V</strong> (for dim indoor lighting)</li>
+<li>Designed for a power range of <strong>5μW to 510mW</strong></li>
+<li>MPPT efficiency: &gt;97% across operating range (design target)</li>
+</ul>
+<figure class="fig" id="fig-5" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/solar-pcb-dcd71b41c6-400.webp 400w, /pics/solar-pcb-dcd71b41c6-800.webp 800w, /pics/solar-pcb-dcd71b41c6-1280.webp 1280w, /pics/solar-pcb-dcd71b41c6-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAkABABoJQBOgMVfrFNooAAA/VJzQF2L2nIFTT6MlRy+IIrLNvW3HXjiOYZhcMu2Dx51pl74+z2vv0M8SQiBRS0ZSedx/pDo+e0qAAA=) center/cover" src="/2026/01/15/project-uChimera/SOLAR_PCB.jpg" alt="Solar Harvesting Module - Assembled PCB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">FIG. 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Solar Harvesting Module - Assembled PCB</span></figcaption></figure>
+
+<h3 id="Thermoelectric-Generator-Module-LTC3108"><a href="#Thermoelectric-Generator-Module-LTC3108" class="headerlink" title="Thermoelectric Generator Module (LTC3108)"></a>Thermoelectric Generator Module (LTC3108)</h3><p>The TEG module harvests energy from temperature differentials between body heat and ambient air—typically only 1-5°C on the skin surface.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Designed for cold start from a <strong>40mV</strong> input</li>
+<li>Integrated transformer driver eliminates external oscillator</li>
+<li>Output power scales with temperature differential</li>
+</ul>
+<figure class="fig" id="fig-6" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/teg-pcb-3b13c790f8-400.webp 400w, /pics/teg-pcb-3b13c790f8-800.webp 800w, /pics/teg-pcb-3b13c790f8-1280.webp 1280w, /pics/teg-pcb-3b13c790f8-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAkABABoJaACdAD0t177APwAAP7BpBavMpZSVVIfbG62TbTvfCUKFvvoMfSY1Vxaa06NH3rng7KcSW3+2FbiZ5ksOAgCMXuZj1nUOQIAAA==) center/cover" src="/2026/01/15/project-uChimera/TEG_PCB.jpg" alt="TEG Harvesting Module - Assembled PCB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-6">FIG. 6</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">TEG Harvesting Module - Assembled PCB</span></figcaption></figure>
+
+<h3 id="Piezoelectric-Module-LTC3588"><a href="#Piezoelectric-Module-LTC3588" class="headerlink" title="Piezoelectric Module (LTC3588)"></a>Piezoelectric Module (LTC3588)</h3><p>The PZT module converts mechanical vibration and motion into electrical energy, ideal for harvesting from human movement or environmental vibration.</p>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>Full-bridge rectifier with integrated low-loss diodes</li>
+<li>Handles AC input from piezoelectric elements directly</li>
+<li>Designed for up to <strong>88mW RMS</strong> from random vibration sources</li>
+<li>Buck converter output configurable: 1.8V, 2.5V, 3.3V, or 3.6V</li>
+</ul>
+<figure class="fig" id="fig-7" data-kind="render"><img decoding="async" width="1920" height="1080" srcset="/pics/exploded-view-045a4cce1b-400.webp 400w, /pics/exploded-view-045a4cce1b-800.webp 800w, /pics/exploded-view-045a4cce1b-1280.webp 1280w, /pics/exploded-view-045a4cce1b-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkABABoJaQAAlw2hj5AAP7x4KofYUSNysmQDHMwXkNDKNbSFuKl3C6pYYoOAAA=) center/cover" src="/2026/01/15/project-uChimera/exploded_view.png" alt="μCHIMERA System Exploded View - Modular Architecture" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-7">FIG. 7</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">RENDER</span></span> <span class="fig-cap">μCHIMERA System Exploded View - Modular Architecture</span></figcaption></figure>
+
+<hr>
+<h2 id="Circuit-Design-Details"><a href="#Circuit-Design-Details" class="headerlink" title="Circuit Design Details"></a>Circuit Design Details</h2><h3 id="Power-Path-Management"><a href="#Power-Path-Management" class="headerlink" title="Power Path Management"></a>Power Path Management</h3><p>Each module employs the <strong>MAX40200</strong> ideal diode controller to manage energy transfer to the main board. Unlike traditional Schottky diodes with ~400mV forward drop, the MAX40200 achieves <strong>&lt;10mV drop</strong> at low currents—critical when harvesting micro-watts.</p>
+<h3 id="Ultra-Low-Quiescent-Current-Design"><a href="#Ultra-Low-Quiescent-Current-Design" class="headerlink" title="Ultra-Low Quiescent Current Design"></a>Ultra-Low Quiescent Current Design</h3><p>Every component was selected for minimum quiescent current:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Function</th>
+<th scope="col">Quiescent Current</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LTC3108</td>
+<td>TEG boost converter</td>
+<td>6μA</td>
+</tr>
+<tr>
+<td>LTC3105</td>
+<td>Solar boost converter</td>
+<td>12μA</td>
+</tr>
+<tr>
+<td>BQ25570</td>
+<td>Solar boost converter + buck</td>
+<td>0.48μA</td>
+</tr>
+<tr>
+<td>LTC3588-1</td>
+<td>PZT rectifier + buck</td>
+<td>1.7μA</td>
+</tr>
+<tr>
+<td>MAX40200</td>
+<td>Ideal diode</td>
+<td>1μA</td>
+</tr>
+<tr>
+<td>TPS62840</td>
+<td>Main buck converter</td>
+<td>60nA</td>
+</tr>
+</tbody></table>
+<p>Sleep self-consumption, design target: <strong>&lt;1μA</strong> (excluding supercap leakage). This is what the system draws from its own storage when it is not working and cannot harvest, counting the leakage of the ideal diodes and the other parts. It is not the sum of the operating currents in the table above.</p>
+<h3 id="Main-Board-Intelligence"><a href="#Main-Board-Intelligence" class="headerlink" title="Main Board Intelligence"></a>Main Board Intelligence</h3><p>The nRF52840 was chosen for its ultra-low-power capabilities:</p>
+<ul>
+<li><strong>Sleep current</strong>: 0.3μA with RTC running</li>
+<li><strong>BLE capability</strong>: Enables wireless status reporting (future feature)</li>
+<li><strong>Analog inputs</strong>: Direct monitoring of all module voltages</li>
+<li><strong>PWM outputs</strong>: Dynamic current limit control</li>
+</ul>
+<hr>
+<h2 id="PCB-Design"><a href="#PCB-Design" class="headerlink" title="PCB Design"></a>PCB Design</h2><h3 id="Main-Board-Mother-Board"><a href="#Main-Board-Mother-Board" class="headerlink" title="Main Board (Mother Board)"></a>Main Board (Mother Board)</h3><p>The main board integrates the 50F supercapacitor, MCU, coulomb counter, and 4-channel module interface.</p>
+<figure class="fig" id="fig-8" data-kind="layout"><img decoding="async" width="1920" height="1727" srcset="/pics/mpcb2d-410673e850-400.webp 400w, /pics/mpcb2d-410673e850-800.webp 800w, /pics/mpcb2d-410673e850-1280.webp 1280w, /pics/mpcb2d-410673e850-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAA4ABABoJZwAApJv9/aAAP73gnIrs0jptcvInPzSh11gxIYAAA==) center/cover" src="/2026/01/15/project-uChimera/MPCB2D.png" alt="μCHIMERA Main Board - 2D PCB Layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-8">FIG. 8</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">LAYOUT</span></span> <span class="fig-cap">μCHIMERA Main Board - 2D PCB Layout</span></figcaption></figure>
+
+<p><strong>Design Considerations:</strong></p>
+<ul>
+<li>2-layer stackup to save on prototype fees</li>
+<li>Kelvin connections for coulomb counter sense resistor</li>
+<li>Modular connector footprint accommodating future expansion</li>
+</ul>
+<h3 id="Child-Board-Harvesting-Modules"><a href="#Child-Board-Harvesting-Modules" class="headerlink" title="Child Board (Harvesting Modules)"></a>Child Board (Harvesting Modules)</h3><p>Each harvesting module shares a common form factor enabling vertical stacking.</p>
+<figure class="fig" id="fig-9" data-kind="layout" style="--fw:719px"><img decoding="async" width="1920" height="1922" srcset="/pics/cpcb2d-966f21e05e-400.webp 400w, /pics/cpcb2d-966f21e05e-800.webp 800w, /pics/cpcb2d-966f21e05e-1280.webp 1280w, /pics/cpcb2d-966f21e05e-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABQAgCdASoQABAABABoJbACdAD1fJAXKoEmnigA/vMOP81MtXmoDF1D0n0Bdq4pe8xBJnuRZWIPclGbfEWcsUIK7eOlvhK4AAA=) center/cover" src="/2026/01/15/project-uChimera/CPCB2D.png" alt="μCHIMERA Child Module - 2D PCB Layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-9">FIG. 9</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">LAYOUT</span></span> <span class="fig-cap">μCHIMERA Child Module - 2D PCB Layout</span></figcaption></figure>
+
+<p><strong>Design Considerations:</strong></p>
+<ul>
+<li>Compact 2-layer design to minimize cost</li>
+<li>Standardized edge connector for inter-module communication</li>
+<li>Reserved footprints for optional filtering components</li>
+</ul>
+<hr>
+<h2 id="Specifications-Summary"><a href="#Specifications-Summary" class="headerlink" title="Specifications Summary"></a>Specifications Summary</h2><p>Performance figures in this table are design targets.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Solar Module</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Input Voltage Range</td>
+<td>0.12V - 5V</td>
+</tr>
+<tr>
+<td>Power Range</td>
+<td>5μW - 510mW</td>
+</tr>
+<tr>
+<td>MPPT Efficiency</td>
+<td>&gt;97%</td>
+</tr>
+<tr>
+<td><strong>TEG Module</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Cold-Start Voltage</td>
+<td>40mV</td>
+</tr>
+<tr>
+<td><strong>PZT Module</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Maximum Output Power</td>
+<td>88mW RMS</td>
+</tr>
+<tr>
+<td>Output Voltage Options</td>
+<td>1.8V &#x2F; 2.5V &#x2F; 3.3V &#x2F; 3.6V</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Main Storage Capacity</td>
+<td>50F @ 5.5V</td>
+</tr>
+<tr>
+<td>Module Storage Capacity</td>
+<td>0.47F @ 5.5V (each)</td>
+</tr>
+<tr>
+<td>Regulated Output</td>
+<td>3.3V</td>
+</tr>
+<tr>
+<td>Sleep Self-Consumption</td>
+<td>&lt;1μA</td>
+</tr>
+<tr>
+<td>Number of Stackable Modules</td>
+<td>4 (expandable)</td>
+</tr>
+<tr>
+<td>MCU</td>
+<td>nRF52840</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="Future-Plans"><a href="#Future-Plans" class="headerlink" title="Future Plans"></a>Future Plans</h2><h3 id="Near-Term-Development"><a href="#Near-Term-Development" class="headerlink" title="Near-Term Development"></a>Near-Term Development</h3><ol>
+<li><strong>Wireless Monitoring</strong>: Implement BLE status reporting via nRF52840</li>
+<li><strong>Adaptive MPPT</strong>: Machine learning-based tracking for variable conditions</li>
+<li><strong>Enclosure Design</strong>: Custom injection-molded housing for wearable applications</li>
+</ol>
+<h3 id="Future-Module-Expansion"><a href="#Future-Module-Expansion" class="headerlink" title="Future Module Expansion"></a>Future Module Expansion</h3><p>The stackable architecture supports additional harvesting technologies:</p>
+<ul>
+<li><strong>mmWave&#x2F;RF Harvester</strong>: Capture ambient radio frequency energy</li>
+<li><strong>Biofuel Cell</strong>: Generate power from biological fluids (glucose, lactate)</li>
+<li><strong>TENG (Triboelectric Nanogenerator)</strong>: Harvest energy from contact&#x2F;friction</li>
+<li><strong>Hygro-electric Generator</strong>: Extract energy from humidity gradients</li>
+</ul>
+<h3 id="Commercialization-Path"><a href="#Commercialization-Path" class="headerlink" title="Commercialization Path"></a>Commercialization Path</h3><ul>
+<li>Partner with medical device manufacturers for pilot integration</li>
+<li>Develop evaluation kits for research institutions</li>
+<li>Pursue FDA pre-submission for implantable device applications</li>
+</ul>
+<hr>
+<h2 id="Resources"><a href="#Resources" class="headerlink" title="Resources"></a>Resources</h2><ul>
+<li><strong>Schematic</strong>: Available on request</li>
+<li><strong>PCB Files</strong>: Contact for licensing information</li>
+<li><strong>InVenture Prize</strong>: <a target="_blank" rel="noopener" href="https://inventureprize.gatech.edu/">Georgia Tech InVenture Prize 2026</a></li>
+</ul>
+<hr>
+<p><em>Have questions about this project? Feel free to reach out via the <a href="/contact/">Contact</a> page or my <a target="_blank" rel="noopener" href="https://space.bilibili.com/490557212/">Bilibili channel</a>.</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://peijie.dev/2026/01/15/project-uChimera/">https://peijie.dev/2026/01/15/project-uChimera/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Power-Electronics/">Power Electronics</a><a class="post-meta__tags" href="/tags/PCB-Design/">PCB Design</a><a class="post-meta__tags" href="/tags/Embedded-Systems/">Embedded Systems</a><a class="post-meta__tags" href="/tags/Energy-Harvesting/">Energy Harvesting</a><a class="post-meta__tags" href="/tags/Medical-Devices/">Medical Devices</a></div></div><nav class="pl nx inst--notes" aria-label="More builds"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Next channel</span><span class="inst-status">Running</span><span class="inst-model nx-ch"><span>CH5</span><span aria-hidden="true">&rarr;</span><b>CH6</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 380px" src="&#x2F;2026&#x2F;12&#x2F;22&#x2F;note-PowerMac6500&#x2F;cover.jpg" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/2026/12/22/note-PowerMac6500/">Power Mac 6500 in a Browser</a></p><p class="nx-tag">A rescued 1997 Mac, driven from a browser tab over one Ethernet cable.</p><dl class="inst-readouts"><div style="--i:0"><dt>Video</dt><dd><span class="ro-num is-long">800x600</span></dd></div><div style="--i:1"><dt>In the browser</dt><dd><span class="ro-num">74</span> <span class="ro-unit">fps</span></dd></div></dl><span class="nx-go" aria-hidden="true">Open the write-up <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--projects" d="M0.0 35.7L1.2 34.7L2.3 33.7L3.5 32.8L4.6 31.9L5.8 31.1L7.0 30.2L8.1 29.5L9.3 28.7L10.4 27.9L11.6 27.2L12.8 26.5L13.9 25.9L15.1 25.2L16.2 24.6L17.4 24.0L18.6 23.4L19.7 22.8L20.9 22.3L22.0 21.8L23.2 21.3L24.4 20.8L25.5 20.3L26.7 19.9L27.8 19.4L29.0 19.0L30.2 18.6L31.3 18.2L32.5 17.8L33.6 17.4L34.8 17.1L36.0 16.7L37.1 16.4L38.3 16.1L39.4 15.8L40.6 15.5L41.8 15.2L42.9 14.9L44.1 14.6L45.2 14.4L46.4 14.1L47.6 13.9L48.7 13.7L49.9 13.4L51.0 13.2L52.2 13.0L53.4 12.8L54.5 12.6L55.7 12.4L56.8 12.2L58.0 12.1L59.2 11.9L60.3 11.7L61.5 11.6L62.6 11.4L63.8 11.3L65.0 11.1L66.1 11.0L67.3 10.9L68.4 10.7L69.6 10.6L70.8 10.5L71.9 10.4L73.1 10.3L74.2 10.2L75.4 10.1L76.6 10.0L77.7 9.9L78.9 9.8L80.0 9.7L81.2 9.6L82.4 9.5L83.5 9.4L84.7 9.3L85.8 9.3L87.0 9.2L88.2 9.1L89.3 9.1L90.5 9.0L91.6 8.9L92.8 8.9L94.0 8.8L95.1 8.7L96.3 8.7L97.4 8.6L98.6 8.6L99.8 8.5L100.9 8.5L102.1 8.4L104.4 8.4L105.6 35.6L106.7 34.6L107.9 33.7L109.0 32.7L110.2 31.9L111.4 31.0L112.5 30.2L113.7 29.4L114.8 28.6L116.0 27.9L117.2 27.2L118.3 26.5L119.5 25.8L120.6 25.1L121.8 24.5L123.0 23.9L124.1 23.3L125.3 22.8L126.4 22.2L127.6 21.7L128.8 21.2L129.9 20.7L131.1 20.3L132.2 19.8L133.4 19.4L134.6 19.0L135.7 18.5L136.9 18.1L138.0 17.8L139.2 17.4L140.4 17.0L141.5 16.7L142.7 16.4L143.8 16.1L145.0 15.7L146.2 15.5L147.3 15.2L148.5 14.9L149.6 14.6L150.8 14.4L152.0 14.1L153.1 13.9L154.3 13.6L155.4 13.4L156.6 13.2L157.8 13.0L158.9 12.8L160.1 12.6L161.2 12.4L162.4 12.2L163.6 12.0L164.7 11.9L165.9 11.7L167.0 11.6L168.2 11.4L169.4 11.3L170.5 11.1L171.7 11.0L172.8 10.8L174.0 10.7L175.2 10.6L176.3 10.5L177.5 10.4L178.6 10.3L179.8 10.1L181.0 10.0L182.1 9.9L183.3 9.8L184.4 9.8L185.6 9.7L186.8 9.6L187.9 9.5L189.1 9.4L190.2 9.3L191.4 9.3L192.6 9.2L193.7 9.1L194.9 9.0L196.0 9.0L197.2 8.9L198.4 8.9L199.5 8.8L200.7 8.7L201.8 8.7L203.0 8.6L204.2 8.6L205.3 8.5L206.5 8.5L207.6 8.4L210.0 8.4L211.1 35.5L212.3 34.5L213.4 33.6L214.6 32.7L215.8 31.8L216.9 30.9L218.1 30.1L219.2 29.3L220.4 28.5L221.6 27.8L222.7 27.1L223.9 26.4L225.0 25.7L226.2 25.1L227.4 24.5L228.5 23.9L229.7 23.3L230.8 22.7L232.0 22.2"/><path class="nx-to" d="M240.0 16.3L283.2 16.3L285.0 6.4L292.2 6.4L294.0 16.3L463.2 16.3L465.0 6.4L472.2 6.4L474.0 16.3L600.0 16.3"/><path class="nx-to is-b" d="M240.0 30.6L241.8 29.1L243.6 27.8L245.4 26.6L247.2 25.7L249.0 25.1L250.8 24.9L252.6 25.0L254.4 25.4L256.2 26.2L258.0 27.2L259.8 28.5L261.6 29.8L263.4 31.3L265.2 32.6L267.0 33.9L268.8 34.9L270.6 35.7L272.4 36.1L274.2 36.2L276.0 36.0L277.8 35.4L279.6 34.5L281.4 33.3L283.2 32.0L285.0 30.6L286.8 29.1L288.6 27.8L290.4 26.6L292.2 25.7L294.0 25.1L295.8 24.9L297.6 25.0L299.4 25.4L301.2 26.2L303.0 27.2L304.8 28.5L306.6 29.8L308.4 31.3L310.2 32.6L312.0 33.9L313.8 34.9L315.6 35.7L317.4 36.1L319.2 36.2L321.0 36.0L322.8 35.4L324.6 34.5L326.4 33.3L328.2 32.0L330.0 30.6L331.8 29.1L333.6 27.8L335.4 26.6L337.2 25.7L339.0 25.1L340.8 24.9L342.6 25.0L344.4 25.4L346.2 26.2L348.0 27.2L349.8 28.5L351.6 29.8L353.4 31.3L355.2 32.6L357.0 33.9L358.8 34.9L360.6 35.7L362.4 36.1L364.2 36.2L366.0 36.0L367.8 35.4L369.6 34.5L371.4 33.3L373.2 32.0L375.0 30.6L376.8 29.1L378.6 27.8L380.4 26.6L382.2 25.7L384.0 25.1L385.8 24.9L387.6 25.0L389.4 25.4L391.2 26.2L393.0 27.2L394.8 28.5L396.6 29.8L398.4 31.3L400.2 32.6L402.0 33.9L403.8 34.9L405.6 35.7L407.4 36.1L409.2 36.2L411.0 36.0L412.8 35.4L414.6 34.5L416.4 33.3L418.2 32.0L420.0 30.6L421.8 29.1L423.6 27.8L425.4 26.6L427.2 25.7L429.0 25.1L430.8 24.9L432.6 25.0L434.4 25.4L436.2 26.2L438.0 27.2L439.8 28.5L441.6 29.8L443.4 31.3L445.2 32.6L447.0 33.9L448.8 34.9L450.6 35.7L452.4 36.1L454.2 36.2L456.0 36.0L457.8 35.4L459.6 34.5L461.4 33.3L463.2 32.0L465.0 30.6L466.8 29.1L468.6 27.8L470.4 26.6L472.2 25.7L474.0 25.1L475.8 24.9L477.6 25.0L479.4 25.4L481.2 26.2L483.0 27.2L484.8 28.5L486.6 29.8L488.4 31.3L490.2 32.6L492.0 33.9L493.8 34.9L495.6 35.7L497.4 36.1L499.2 36.2L501.0 36.0L502.8 35.4L504.6 34.5L506.4 33.3L508.2 32.0L510.0 30.6L511.8 29.1L513.6 27.8L515.4 26.6L517.2 25.7L519.0 25.1L520.8 24.9L522.6 25.0L524.4 25.4L526.2 26.2L528.0 27.2L529.8 28.5L531.6 29.8L533.4 31.3L535.2 32.6L537.0 33.9L538.8 34.9L540.6 35.7L542.4 36.1L544.2 36.2L546.0 36.0L547.8 35.4L549.6 34.5L551.4 33.3L553.2 32.0L555.0 30.6L556.8 29.1L558.6 27.8L560.4 26.6L562.2 25.7L564.0 25.1L565.8 24.9L567.6 25.0L569.4 25.4L571.2 26.2L573.0 27.2L574.8 28.5L576.6 29.8L578.4 31.3L580.2 32.6L582.0 33.9L583.8 34.9L585.6 35.7L587.4 36.1L589.2 36.2L591.0 36.0L592.8 35.4L594.6 34.5L596.4 33.3L598.2 32.0L600.0 30.6"/></svg><span class="nx-demo">Demo trace</span></div></div><div class="nx-foot"><a class="nx-prev inst--projects" href="/2026/04/05/project-usb-can-uart/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH4</span><span class="nx-prev-n"><span class="nx-sr">Previous: </span>USB to CAN &#x2F; UART Hub</span></a><a class="nx-ask" href="/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">Seeking Summer - Fall 2027 hardware design internships</span><span class="nx-ask-go">Open a channel <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="rel-list"><a class="rel inst--projects" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System"><span class="rel-screen"><img width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2026&#x2F;03&#x2F;16&#x2F;project-hitl&#x2F;HITL_R1.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Project</span><span class="inst-model">Mar 2026</span></span><span class="rel-name">HITL SAM Board Tester</span></span></a><a class="rel inst--notes" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude"><span class="rel-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2026&#x2F;11&#x2F;18&#x2F;note-NUCPower&#x2F;cover.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-model">Nov 2026</span></span><span class="rel-name">NUC Power</span></span></a><a class="rel inst--notes" href="/2026/02/03/note-ServoShield/" title="Post-Hackathon Iteration: Designing a Better Servo Driver Shield"><span class="rel-screen"><img width="1920" height="1560" srcset="/pics/pcb3d-f0d6cbe401-400.webp 400w, /pics/pcb3d-f0d6cbe401-800.webp 800w, /pics/pcb3d-f0d6cbe401-1280.webp 1280w, /pics/pcb3d-f0d6cbe401-1920.webp 1920w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2026&#x2F;02&#x2F;03&#x2F;note-ServoShield&#x2F;PCB3D.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-model">Feb 2026</span></span><span class="rel-name">Servo Driver Shield</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:16.50"><span class="ai-line">EE Junior @ Georgia Tech</span><span class="ai-line">Power & Analog & Embedded</span><span class="ai-line">PADI Master Scuba Diver</span></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>Connect</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Seeking Summer - Fall 2027 Hardware Design Internships! Check out my <a href="/categories/Technical-Projects/" class="ch-link ch-link--projects">Projects</a> and <a href="/resume/" class="ch-link ch-link--gold">Resume</a>. </br> </br> This site has moved to 🎊<a href="https://peijie.dev/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉!</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Project-Overview"><span class="toc-number">1.</span> <span class="toc-text">Project Overview</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Team"><span class="toc-number">2.</span> <span class="toc-text">Team</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Motivation-Towards-Energy-Autonomous-Medical-Devices"><span class="toc-number">3.</span> <span class="toc-text">Motivation: Towards Energy-Autonomous Medical Devices</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Target-Applications"><span class="toc-number">3.1.</span> <span class="toc-text">Target Applications</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Module-Stacking-System"><span class="toc-number">3.2.</span> <span class="toc-text">Module Stacking System</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#System-Architecture"><span class="toc-number">4.</span> <span class="toc-text">System Architecture</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Core-Design-Philosophy"><span class="toc-number">4.1.</span> <span class="toc-text">Core Design Philosophy</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Energy-Flow-Architecture"><span class="toc-number">4.2.</span> <span class="toc-text">Energy Flow Architecture</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Module-Operation-Cycle"><span class="toc-number">4.3.</span> <span class="toc-text">Module Operation Cycle</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Intelligent-Power-Management"><span class="toc-number">4.4.</span> <span class="toc-text">Intelligent Power Management</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Harvesting-Modules"><span class="toc-number">5.</span> <span class="toc-text">Harvesting Modules</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Solar-Energy-Module-LTC3105-BQ25570"><span class="toc-number">5.1.</span> <span class="toc-text">Solar Energy Module (LTC3105&#x2F;BQ25570)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Thermoelectric-Generator-Module-LTC3108"><span class="toc-number">5.2.</span> <span class="toc-text">Thermoelectric Generator Module (LTC3108)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Piezoelectric-Module-LTC3588"><span class="toc-number">5.3.</span> <span class="toc-text">Piezoelectric Module (LTC3588)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Circuit-Design-Details"><span class="toc-number">6.</span> <span class="toc-text">Circuit Design Details</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Power-Path-Management"><span class="toc-number">6.1.</span> <span class="toc-text">Power Path Management</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ultra-Low-Quiescent-Current-Design"><span class="toc-number">6.2.</span> <span class="toc-text">Ultra-Low Quiescent Current Design</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Main-Board-Intelligence"><span class="toc-number">6.3.</span> <span class="toc-text">Main Board Intelligence</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PCB-Design"><span class="toc-number">7.</span> <span class="toc-text">PCB Design</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Main-Board-Mother-Board"><span class="toc-number">7.1.</span> <span class="toc-text">Main Board (Mother Board)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Child-Board-Harvesting-Modules"><span class="toc-number">7.2.</span> <span class="toc-text">Child Board (Harvesting Modules)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Specifications-Summary"><span class="toc-number">8.</span> <span class="toc-text">Specifications Summary</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Future-Plans"><span class="toc-number">9.</span> <span class="toc-text">Future Plans</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Near-Term-Development"><span class="toc-number">9.1.</span> <span class="toc-text">Near-Term Development</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Future-Module-Expansion"><span class="toc-number">9.2.</span> <span class="toc-text">Future Module Expansion</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Commercialization-Path"><span class="toc-number">9.3.</span> <span class="toc-text">Commercialization Path</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-number">10.</span> <span class="toc-text">Resources</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>Post Series</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand — A Bench Where Claude Can Sense Signals in Real Time" loading='lazy'></a><div class="content"><a class="title" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time">Firsthand — A Bench Where Claude Can Sense Signals in Real Time</a><time datetime="2026-11-08T05:00:00.000Z" title="Created 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System" loading='lazy'></a><div class="content"><a class="title" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System">HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System</a><time datetime="2026-03-16T04:00:00.000Z" title="Created 2026-03-16 00:00:00">2026-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/04/20/project-superFDA/" title="Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD"><img decoding="async" width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="130px" src="/2025/04/20/project-superFDA/Flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD" loading='lazy'></a><div class="content"><a class="title" href="/2025/04/20/project-superFDA/" title="Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD">Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD</a><time datetime="2025-04-20T04:00:00.000Z" title="Created 2025-04-20 00:00:00">2025-04-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface" loading='lazy'></a><div class="content"><a class="title" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface">Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface</a><time datetime="2026-04-05T04:00:00.000Z" title="Created 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/01/15/project-uChimera/" title="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices"><img decoding="async" width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="130px" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices" loading='lazy'></a><div class="content"><a class="title" href="/2026/01/15/project-uChimera/" title="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices">μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices</a><time datetime="2026-01-15T05:00:00.000Z" title="Created 2026-01-15 00:00:00">2026-01-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac">Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac</a><time datetime="2026-12-22T05:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power: A High-Duty Buck, and My First Board with Claude" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude">NUC Power: A High-Duty Buck, and My First Board with Claude</a><time datetime="2026-11-18T05:00:00.000Z" title="Created 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand — A Bench Where Claude Can Sense Signals in Real Time" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time">Firsthand — A Bench Where Claude Can Sense Signals in Real Time</a><time datetime="2026-11-08T05:00:00.000Z" title="Created 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface" loading='lazy'/></a><div class="content"><a class="title" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface">Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface</a><time datetime="2026-04-05T04:00:00.000Z" title="Created 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System" loading='lazy'/></a><div class="content"><a class="title" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System">HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System</a><time datetime="2026-03-16T04:00:00.000Z" title="Created 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">Get in touch</p><a class="ft-big" href="/contact/">Let&#39;s build something <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="Footer"><div class="ft-col"><p class="ft-col-title">Work</p><a href="&#x2F;categories&#x2F;Technical-Projects&#x2F;">Projects</a><a href="&#x2F;categories&#x2F;Tech-Notes&#x2F;">Tech notes</a><a href="&#x2F;categories&#x2F;Stories-Writing&#x2F;">Stories &amp; writing</a><a href="&#x2F;archives&#x2F;">Archives</a><a href="&#x2F;tags&#x2F;">Tags</a></div><div class="ft-col"><p class="ft-col-title">Me</p><a href="&#x2F;about&#x2F;">About</a><a href="&#x2F;skills&#x2F;">Skills</a><a href="&#x2F;resume&#x2F;">Résumé</a><a href="&#x2F;contact&#x2F;">Contact</a></div><div class="ft-col"><p class="ft-col-title">Elsewhere</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">Email</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"en"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="Innovation,Precision,Analog,FPGA,Rocket,Circuits,PCB,Explore,Power,Diving,Audiophile,Metrology" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/search.json?v=a2a8201f" data-instead="/archives/" data-placeholder="Search projects, notes, essays...">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

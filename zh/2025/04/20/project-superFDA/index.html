@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB | Peijie Liu</title><meta name="description" content="200W 全差分 Class AB 功放，反馈结构可以切换。1W 纯阻负载、1kHz 下实测 THD -129dB，THD+N -110dB。"><meta property="og:description" content="200W 全差分 Class AB 功放，反馈结构可以切换。1W 纯阻负载、1kHz 下实测 THD -129dB，THD+N -110dB。"><meta property="og:image" content="https://peijie.dev/images/share/zh/project-superFDA.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Super FDA：200 W 全差分 Class AB 功放，四种反馈模式、两种输入级，继电器一切就换。"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/zh/project-superFDA.jpg"><meta name="twitter:image:alt" content="Super FDA：200 W 全差分 Class AB 功放，四种反馈模式、两种输入级，继电器一切就换。"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/zh/2025/04/20/project-superFDA/#post","mainEntityOfPage":"https://peijie.dev/zh/2025/04/20/project-superFDA/","url":"https://peijie.dev/zh/2025/04/20/project-superFDA/","headline":"Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB","description":"200W 全差分 Class AB 功放，反馈结构可以切换。1W 纯阻负载、1kHz 下实测 THD -129dB，THD+N -110dB。","image":"https://peijie.dev/images/share/zh/project-superFDA.jpg","datePublished":"2025-04-20T04:00:00.000Z","dateModified":"2026-12-23T05:00:00.000Z","inLanguage":"zh-CN","keywords":["音频电子","PCB 设计","模拟电路","Hi-Fi"],"isPartOf":{"@id":"https://peijie.dev/zh/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB">
+<meta property="og:url" content="https://peijie.dev/zh/2025/04/20/project-superFDA/">
+<meta property="og:site_name" content="Peijie Liu - 电气工程作品集">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2025-04-20T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="Hi-Fi">
+<meta property="article:tag" content="PCB 设计">
+<meta property="article:tag" content="模拟电路">
+<meta property="article:tag" content="音频电子"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/flyer-8837a859ba-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/flyer-8837a859ba-1920.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/flyer-8837a859ba-1920.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/zh/2025/04/20/project-superFDA/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/zh/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"作者: Peijie Liu","link":"链接: ","source":"来源: Peijie Liu - 电气工程作品集","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/zh/atom.xml" title="Peijie Liu - 电气工程作品集" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2025/04/20/project-superFDA/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2025/04/20/project-superFDA/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2025/04/20/project-superFDA/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">跳到正文</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/2025/04/20/project-superFDA/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2025/04/20/project-superFDA/Flyer.jpg);--hd:url(/pics/flyer-8837a859ba-1920.webp);--hd-m:url(/pics/flyer-8837a859ba-1280.webp);--hd-l:url(/pics/flyer-8837a859ba-1920.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/zh/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">电气工程作品集</span></span></a><a class="nav-page-title" href="/zh/"><span class="site-name">Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="搜索" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="搜索（按 / 键）"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/zh/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/zh/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> 关于我</span></a></div><div class="menus_item"><a class="site-page" href="/zh/resume/"><i class="fa-fw fas fa-file-alt"></i><span> 简历</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> 作品</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/zh/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> 技术项目</span></a></li><li><a class="site-page child" href="/zh/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> 技术笔记</span></a></li><li><a class="site-page child" href="/zh/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> 随笔</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/zh/skills/"><i class="fa-fw fas fa-cogs"></i><span> 技能</span></a></div><div class="menus_item"><a class="site-page" href="/zh/contact/"><i class="fa-fw fas fa-envelope"></i><span> 联系</span></a></div><div class="menus_item"><a class="site-page" href="/zh/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/2025/04/20/project-superFDA/" hreflang="en" lang="en" aria-label="EN / 中: Switch to English" title="Switch to English"><span class="lang-sw-o" aria-hidden="true">EN</span><span class="lang-sw-o is-on" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="菜单" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--projects"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-status">已发布</span><span class="inst-model">2025</span></div><h1 class="post-title">Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2025-04-20T04:00:00.000Z" title="发表于 2025-04-20 00:00:00">2025-04-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-23T05:00:00.000Z" title="更新于 2026-12-23 00:00:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/zh/categories/Technical-Projects/">技术项目</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">3710</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>15 分钟</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--projects"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">关键指标</span><span class="inst-status">已发布</span><span class="inst-model">2025</span></div><p class="inst-what">200 W 全差分 Class AB 功放，四种反馈模式、两种输入级，继电器一切就换。</p><dl class="pl inst-readouts"><div style="--i:0"><dt>输出功率</dt><dd><span class="ro-num">200</span> <span class="ro-unit">W</span></dd></div><div style="--i:1"><dt>THD（1 W，<span class="u">1 kHz</span>）</dt><dd><span class="ro-num">-129</span> <span class="ro-unit">dB</span></dd><dd class="ro-proof"><a class="proof proof--measured" href="#Results" title="实测值，点开看依据"><i aria-hidden="true"></i>实测<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:2"><dt>输出摆幅</dt><dd><span class="ro-num">80</span> <span class="ro-unit">Vpp</span></dd></div><div style="--i:3"><dt>尺寸</dt><dd><span class="ro-num is-long">10×10×5</span> <span class="ro-unit">cm</span></dd></div></dl></div><p class="tr-note">中文版由 Claude 根据英文版重写，<a data-lang-sw href="/2025/04/20/project-superFDA/" hreflang="en">查看原文</a>。</p><details class="ai-disclaimer">
+<summary><strong>AI 使用声明</strong>（点击展开）</summary>
+
+<p>这篇技术文档用 Claude-Sonnet-4 校对过，改的是可读性、语法和格式。所有技术内容、项目细节、电路设计、测量数据和结论我都核对过。</p>
+<p><strong>想看我自己写的？</strong> 去<a href="/zh/categories/Stories-Writing/">随笔</a>看看。</p>
+</details>
+
+<hr>
+<h2 id="Project-Overview"><a href="#Project-Overview" class="headerlink" title="项目简介"></a>项目简介</h2><p><strong>Super FDA（Fully Differential Amplifier，全差分放大器）</strong><br><em>发布：2025-04-20</em><br><em>更新：2026-12-23</em></p>
+<p><em>这个项目能做出来，多亏了我的朋友 <strong>BH4GEX</strong>，</em><br><em>LDO 的架构和 rev2 的 layout 都是 BH4GEX 出的主意</em></p>
+<p>这个项目想做的是一台 200W 的全差分 Class AB 功放，失真要极低，效率还要高。电路有 <strong>4 种反馈结构</strong>和 <strong>2 种输入级</strong>，可以随时切换。最好的模式下，1 W、1 kHz、纯阻负载，实测 <strong>THD -129dB</strong>，<strong>THD+N -110dB</strong>。不过这两个读数已经碰到我这套测试系统的本底了，也就是测试设备自己的失真和噪声。功放自己的 THD+N，我估计在 -110 到 -115dB 之间：这是估计，不是实测。</p>
+<p><strong>主要成果：</strong></p>
+<ul>
+<li>前后画了 5 版 PCB，都打样做了出来，最后还真拿去卖了：<strong>卖出 2 台</strong>，另外它的小兄弟 Dumbbell Lite 卖了 10 台</li>
+<li>设计了一个 MOSFET 偏置补偿电路来压交越失真：<strong>开环 THD 就有 -92.8dB</strong></li>
+<li>用了全差分架构，±24V 供电就能输出 <strong>80Vpp</strong>，还支持远端共模反馈，用来消除干扰。</li>
+<li>做了一套大功率线性 LDO：<strong>输出 20A</strong>，压差只要 <strong>2.5V</strong>（都是仿真值）。</li>
+</ul>
+<figure class="fig" id="fig-1" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAAkABABoJYwCdACSaSAAAP3+oB9YFguj7j28tjkh81+c3CG+VGBupOTf82K1lIFI8HaBjS3fn/gXC2wxeIRROKoAAA==) center/cover" src="/2025/04/20/project-superFDA/Flyer.jpg" alt="Super FDA 全差分 Class AB 功放" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">图 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">Super FDA 全差分 Class AB 功放</span></figcaption></figure>
+
+<hr>
+<h2 id="Motivation-Bridging-Efficiency-and-Fidelity"><a href="#Motivation-Bridging-Efficiency-and-Fidelity" class="headerlink" title="为什么要做：效率和音质能不能都要"></a>为什么要做：效率和音质能不能都要</h2><p>Class D 功放的效率确实高，但是失真躲不掉。就算从滤波器后面取反馈，音质还是比不上传统的 Class AB。所以我就在想：<em>能不能做一台体积小、效率又高的 Class AB 功放？</em></p>
+<p>后来我看到 TI 新出了一颗全差分运放 <strong>opa1633</strong>，答案就有了。我当时就纳闷：<em>怎么一直没人做超大功率的全差分 Class AB 功放？</em></p>
+<h3 id="The-Fully-Differential-Architecture"><a href="#The-Fully-Differential-Architecture" class="headerlink" title="全差分架构"></a>全差分架构</h3><p>全差分放大器的结构，简化一下就是这样：</p>
+<figure class="fig" id="fig-2" data-kind="schematic"><img decoding="async" width="1526" height="1080" srcset="/pics/fda-a96c446d84-400.webp 400w, /pics/fda-a96c446d84-800.webp 800w, /pics/fda-a96c446d84-1280.webp 1280w, /pics/fda-a96c446d84-1526.webp 1526w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoQAAsABABoJaV2AAGIAAD+8TTR62irDdwY02GAAAA=) center/cover" src="/2025/04/20/project-superFDA/fda.jpg" alt="全差分放大器的简化结构" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">图 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">原理图</span></span> <span class="fig-cap">全差分放大器的简化结构</span></figcaption></figure>
+
+<p>照着这个结构做功放，其实很简单：</p>
+<ol>
+<li>前面加一级差分输入，负责提供增益</li>
+<li>把里面两个负责放大的运放，换成普通的单端功放电路</li>
+<li>把伺服运放的输出，接到输入级那颗全差分运放的 VOCM 脚</li>
+</ol>
+<p>没了，就这三步！</p>
+<p>这个架构最厉害的是输出摆幅：±24V 供电，理论上能输出 <strong>96Vpp</strong>！乍一听有点反直觉，其实可以这么想：一边的模块相对负电源轨输出 +48V 的时候，另一边的模块相对正电源轨输出 -48V。差分输出就是把两边加起来，峰峰值正好 96V。是不是很离谱？</p>
+<p>还有一个好处：两边的元件总会有点不匹配，由此带来的失真，这种共模反馈架构天生就能抵消掉。</p>
+<hr>
+<h2 id="Circuit-Architecture"><a href="#Circuit-Architecture" class="headerlink" title="电路结构"></a>电路结构</h2><h3 id="Single-Ended-Power-Module-Design"><a href="#Single-Ended-Power-Module-Design" class="headerlink" title="单端功放模块"></a>单端功放模块</h3><p>按这个思路，我先设计了单端功放模块。说白了就是运放推一级 MOSFET 推挽，只多了一样东西：两颗 MOSFET 的源极都接了电流镜，从那里取一路小比例的反馈，用来补偿交越失真。</p>
+<p>这个办法的详细原理在这篇 IEEE 论文里：<br><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/9381527">https://ieeexplore.ieee.org/document/9381527</a></p>
+<figure class="fig" id="fig-3" data-kind="schematic"><img decoding="async" width="2362" height="1672" srcset="/pics/cfaschematic-3814b003d4-400.webp 400w, /pics/cfaschematic-3814b003d4-800.webp 800w, /pics/cfaschematic-3814b003d4-1280.webp 1280w, /pics/cfaschematic-3814b003d4-2362.webp 2362w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/cfaschematic.png" alt="单个功率级的原理图" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">图 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">原理图</span></span> <span class="fig-cap">单个功率级的原理图</span></figcaption></figure>
+
+<h3 id="Complete-System-Integration"><a href="#Complete-System-Integration" class="headerlink" title="拼成整机"></a>拼成整机</h3><p>整机就是一级 opa1633 做的全差分输入，后面接两个这样的单端功放模块。两路输出交叉反馈到对方的输入端，也就是共模反馈；伺服运放的输出接到输入级的 VOCM 脚。环路这么复杂还能稳住，靠的是电流反馈模式。</p>
+<p>共模和差模的补偿都做好以后，增益裕度非常充足，仿真里一直到 <strong>1MHz</strong> 都是稳的！</p>
+<figure class="fig" id="fig-4" data-kind="simulation"><img decoding="async" width="3800" height="1952" srcset="/pics/fdasim-4007d8d0bc-400.webp 400w, /pics/fdasim-4007d8d0bc-800.webp 800w, /pics/fdasim-4007d8d0bc-1280.webp 1280w, /pics/fdasim-4007d8d0bc-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAgABABoJaQAAudgRYbJgAD+9NFo94wk6qWw9dgQAAAA) center/cover" src="/2025/04/20/project-superFDA/FDAsim.png" alt="仿真结果：稳定裕度非常充足" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">图 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">仿真</span></span> <span class="fig-cap">仿真结果：稳定裕度非常充足</span></figcaption></figure>
+
+<h3 id="Four-Selectable-Feedback-Architectures"><a href="#Four-Selectable-Feedback-Architectures" class="headerlink" title="四种反馈结构随便切"></a>四种反馈结构随便切</h3><p>为了方便调试，也方便折腾，我在板子上放了两个继电器，反馈方式可以自己选：</p>
+<table>
+<thead>
+<tr>
+<th scope="col">模式</th>
+<th scope="col">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>开环</strong></td>
+<td>只有 MOSFET 偏置补偿在工作</td>
+</tr>
+<tr>
+<td><strong>只开小环路</strong></td>
+<td>两个单端功放模块各自做本地反馈</td>
+</tr>
+<tr>
+<td><strong>只开大环路</strong></td>
+<td>功率输出交叉反馈到差分输入级</td>
+</tr>
+<tr>
+<td><strong>混合反馈</strong></td>
+<td>小环路的本地反馈和大环路的共模反馈一起工作</td>
+</tr>
+</tbody></table>
+<h3 id="Optional-Ultra-Low-Noise-JFET-Input-Stage"><a href="#Optional-Ultra-Low-Noise-JFET-Input-Stage" class="headerlink" title="可选的超低噪声 JFET 输入级"></a>可选的超低噪声 JFET 输入级</h3><p>光这样还不过瘾，我又加了一个可选的输入级，用的是超低噪声的 JFET <strong>JFE2140</strong>，也是继电器切换。</p>
+<p>这样一块板子上就有<strong>八种声音</strong>可以选，全是硬件切换！</p>
+<hr>
+<h2 id="Design-Features"><a href="#Design-Features" class="headerlink" title="设计细节"></a>设计细节</h2><p>板子上还有几个小心思：</p>
+<ul>
+<li><strong>XT90 2+2 端子</strong>：相位裕度和增益裕度都很足，所以远端反馈线可以直接从音箱端子上接回来，失真还能再低一点</li>
+<li><strong>TPS7A39 超高 PSRR 双路 LDO</strong>：给运放供电，对电源噪声的抑制非常强</li>
+<li><strong>BCM846&#x2F;856 配对三极管</strong>：关键的差分级要靠它们保证匹配</li>
+<li><strong>IRFP240&#x2F;9240 功率 MOSFET</strong>：便宜又皮实</li>
+<li><strong>输出保护继电器和共模扼流圈</strong>：把最后那点噪声也滤掉</li>
+<li><strong>电容位留得很大</strong>：发烧电容随便上，我个人偏爱 ELNA 的 Cerafine 和 Silmic II！</li>
+</ul>
+<hr>
+<h2 id="PCB-Evolution"><a href="#PCB-Evolution" class="headerlink" title="PCB 改版"></a>PCB 改版</h2><h3 id="Version-1-0-The-First-Attempt"><a href="#Version-1-0-The-First-Attempt" class="headerlink" title="1.0 版：第一次尝试"></a>1.0 版：第一次尝试</h3><p>第一版 layout 足足有 <strong>20×10cm</strong>，能用，但是对我来说还不够小。</p>
+<figure class="fig" id="fig-5" data-kind="layout"><img decoding="async" width="1920" height="1059" srcset="/pics/superfda-v1-0-2d-15bf2b0421-400.webp 400w, /pics/superfda-v1-0-2d-15bf2b0421-800.webp 800w, /pics/superfda-v1-0-2d-15bf2b0421-1280.webp 1280w, /pics/superfda-v1-0-2d-15bf2b0421-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoQAAkABABoJZgCdAEQFJB3UzU7AAD+9JUG9kVdg91ejPBCVfVJJACNLesCdkrCl1HAk4Qbv43XQgKlD5rB/GgAAAA=) center/cover" src="/2025/04/20/project-superFDA/SuperFDA_V1.0_2D.png" alt="Super FDA V1.0 的 2D layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">图 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">Super FDA V1.0 的 2D layout</span></figcaption></figure>
+<figure class="fig" id="fig-6" data-kind="render"><img decoding="async" width="1920" height="1280" srcset="/pics/superfda-v1-0-3d-fb181fbe27-400.webp 400w, /pics/superfda-v1-0-3d-fb181fbe27-800.webp 800w, /pics/superfda-v1-0-3d-fb181fbe27-1280.webp 1280w, /pics/superfda-v1-0-3d-fb181fbe27-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/SuperFDA_V1.0_3D.png" alt="Super FDA V1.0 的 3D 渲染图" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-6">图 6</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">渲染</span></span> <span class="fig-cap">Super FDA V1.0 的 3D 渲染图</span></figcaption></figure>
+
+<h3 id="Version-2-0-50-Size-Reduction"><a href="#Version-2-0-50-Size-Reduction" class="headerlink" title="2.0 版：面积砍掉 50%"></a>2.0 版：面积砍掉 50%</h3><p>又埋头画了一个星期，板子面积硬是压掉了 <strong>50%</strong>！</p>
+<figure class="fig" id="fig-7" data-kind="layout" style="--fw:646px"><img decoding="async" width="1920" height="2141" srcset="/pics/superfda-v2-0-2d-f68a0ca6ce-400.webp 400w, /pics/superfda-v2-0-2d-f68a0ca6ce-800.webp 800w, /pics/superfda-v2-0-2d-f68a0ca6ce-1280.webp 1280w, /pics/superfda-v2-0-2d-f68a0ca6ce-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoQABIAPxFysFAsJqSisAgBgCIJaF2ATKAVFDAA/u5KPoM7JYnVYyTeC4zAMqayE2eRtgI1MQ5HLXOlcNmPY2yQmEi2nMgbQAA=) center/cover" src="/2025/04/20/project-superFDA/SuperFDA_V2.0_2D.png" alt="Super FDA V2.0：面积小了一大截" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-7">图 7</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">Super FDA V2.0：面积小了一大截</span></figcaption></figure>
+
+<h3 id="Version-2-2-The-Final-Design"><a href="#Version-2-2-The-Final-Design" class="headerlink" title="2.2 版：最终版"></a>2.2 版：最终版</h3><p>板子一小，大功率走线就难画了。虽然是 4 层板，但是要塞下两条大电流的主供电轨，外加五条辅助供电轨，还是费了不少劲。</p>
+<figure class="fig" id="fig-8" data-kind="layout" style="--fw:704px"><img decoding="async" width="1920" height="1963" srcset="/pics/superfda-v2-2-2d-7dbbb4ba68-400.webp 400w, /pics/superfda-v2-2-2d-7dbbb4ba68-800.webp 800w, /pics/superfda-v2-2-2d-7dbbb4ba68-1280.webp 1280w, /pics/superfda-v2-2-2d-7dbbb4ba68-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoQABAABABoJbACdAYxZvM5A0NlsAD+8aPCpRPJKRrsvPWnK7kjElkI4x490AlmF0Di5owq5zd0EPQK7CnzADvQKrFJfnLUtUuR2XNMPgOzX8JzCze6TW7d0XAAAA==) center/cover" src="/2025/04/20/project-superFDA/SuperFDA_V2.2_2D.png" alt="Super FDA V2.2：最终版 2D layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-8">图 8</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">Super FDA V2.2：最终版 2D layout</span></figcaption></figure>
+<figure class="fig" id="fig-9" data-kind="render" style="--fw:715px"><img decoding="async" width="1920" height="1934" srcset="/pics/superfda-v2-2-3d1-354439ddb2-400.webp 400w, /pics/superfda-v2-2-3d1-354439ddb2-800.webp 800w, /pics/superfda-v2-2-3d1-354439ddb2-1280.webp 1280w, /pics/superfda-v2-2-3d1-354439ddb2-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/SuperFDA_V2.2_3D1.png" alt="Super FDA V2.2 的 3D 渲染图：顶面" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-9">图 9</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">渲染</span></span> <span class="fig-cap">Super FDA V2.2 的 3D 渲染图：顶面</span></figcaption></figure>
+
+<hr>
+<h2 id="Assembly"><a href="#Assembly" class="headerlink" title="焊接和组装"></a>焊接和组装</h2><p>板子打样回来焊好，效果非常漂亮！</p>
+<figure class="fig" id="fig-10" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/soldered-6672e88792-400.webp 400w, /pics/soldered-6672e88792-800.webp 800w, /pics/soldered-6672e88792-1280.webp 1280w, /pics/soldered-6672e88792-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAkABABoJQBOkCYird/OpH+AAP4AKBf4geCfboS9OtF1J3e7WdLK7pYuq50kIKS14inYH0jSRjzNYnrBL3gA) center/cover" src="/2025/04/20/project-superFDA/Soldered.jpg" alt="焊好的 Super FDA：元件面" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-10">图 10</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">焊好的 Super FDA：元件面</span></figcaption></figure>
+
+<h3 id="Innovative-MOSFET-Mounting-Solution"><a href="#Innovative-MOSFET-Mounting-Solution" class="headerlink" title="MOSFET 藏到板子背面"></a>MOSFET 藏到板子背面</h3><p>为了省地方，我把 MOSFET 折到了 PCB 背面，等于夹在 PCB 和散热器中间。装上散热器，整个也就 <strong>10×10×5cm</strong>，输出功率却有 <strong>200W</strong>！</p>
+<figure class="fig" id="fig-11" data-kind="photo"><img decoding="async" width="1920" height="1081" srcset="/pics/final-35131b1f4d-400.webp 400w, /pics/final-35131b1f4d-800.webp 800w, /pics/final-35131b1f4d-1280.webp 1280w, /pics/final-35131b1f4d-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAkABABoJbACdH8AgoCuTFjfKAAA9rdN362BcAMvljhDuc9D3GcCINNqUJmlyGcS8CgZEBvuULRRsyOB8UEAPdCFfFwaJgZdtQhOUDbEAAAA) center/cover" src="/2025/04/20/project-superFDA/Final.jpg" alt="装好散热器的成品：真的很小" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-11">图 11</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">装好散热器的成品：真的很小</span></figcaption></figure>
+<figure class="fig" id="fig-12" data-kind="render"><img decoding="async" width="1920" height="1440" srcset="/pics/superfda-v2-2-3d2-45715024d0-400.webp 400w, /pics/superfda-v2-2-3d2-45715024d0-800.webp 800w, /pics/superfda-v2-2-3d2-45715024d0-1280.webp 1280w, /pics/superfda-v2-2-3d2-45715024d0-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/SuperFDA_V2.2_3D2.png" alt="3D 渲染图：MOSFET 是这么装的" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-12">图 12</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">渲染</span></span> <span class="fig-cap">3D 渲染图：MOSFET 是这么装的</span></figcaption></figure>
+
+<hr>
+<h2 id="Power-Supply-Development"><a href="#Power-Supply-Development" class="headerlink" title="电源"></a>电源</h2><p>功放做得又小又好，电源也得跟上。开关电源多少都会带进来噪声，所以我还得做一套同样小巧的线性 LDO。</p>
+<h3 id="First-Approach-Paralleled-TPS7A47-33"><a href="#First-Approach-Paralleled-TPS7A47-33" class="headerlink" title="第一版：TPS7A47&#x2F;33 并联"></a>第一版：TPS7A47&#x2F;33 并联</h3><p>一开始的方案是拿五片 TPS7A47&#x2F;33 并联，凑出 5A。</p>
+<figure class="fig" id="fig-13" data-kind="photo"><img decoding="async" width="1366" height="913" srcset="/pics/tps7a-68e281c438-400.webp 400w, /pics/tps7a-68e281c438-800.webp 800w, /pics/tps7a-68e281c438-1366.webp 1366w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAsABABoJbACdAEPdyeyfFxR5AAA/KwM1adC0x42aJ32HvY9d+fOZ4v3HftRen4h+OULxqGn8tMh+NEEmVsqu2QqEcgBFCw9vTMp8kDYJ+iWDS4AAA==) center/cover" src="/2025/04/20/project-superFDA/tps7a.jpg" alt="并联的 TPS7A 稳压芯片" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-13">图 13</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">并联的 TPS7A 稳压芯片</span></figcaption></figure>
+
+<p>均流电阻也加了，但是每片的输出电压总差那么一点，还是有几片在“摸鱼”。没办法，只能给每一片单独加一个微调电位器，一片一片地把输出调准。</p>
+<h3 id="The-Disaster"><a href="#The-Disaster" class="headerlink" title="翻车"></a>翻车</h3><p>好不容易把板子焊完，上电没多久就挂了！原因是一颗补偿电容虚焊，反馈环路不稳，起了高频振荡。当时还接着负载，电流猛地一冲，娇气的 TPS7A47 瞬间全部报销。</p>
+<h3 id="The-Custom-High-Current-LDO"><a href="#The-Custom-High-Current-LDO" class="headerlink" title="自己做一个大电流 LDO"></a>自己做一个大电流 LDO</h3><p>只能从头再来。这次我干脆自己设计了一个大电流 LDO。</p>
+<figure class="fig" id="fig-14" data-kind="layout" style="--fw:606px"><img decoding="async" width="1920" height="2281" srcset="/pics/ldo-v4-0-2d-722c9ea37c-400.webp 400w, /pics/ldo-v4-0-2d-722c9ea37c-800.webp 800w, /pics/ldo-v4-0-2d-722c9ea37c-1280.webp 1280w, /pics/ldo-v4-0-2d-722c9ea37c-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoQABMAPxFysFAsJqSisAgBgCIJbACdIE1wAATvKK7X+zkAAP7c1pcjr8XtlmCu3ySSKFxlwpzdGxgUjRI3daHp+QA79tXdIPfpMr3HTLeQ+U3Ts4NlDDDBBpa70T4L8HfTzZi1eqQwxA20AAA=) center/cover" src="/2025/04/20/project-superFDA/LDO_V4.0_2D.png" alt="自制 LDO V4.0 的 2D layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-14">图 14</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">版图</span></span> <span class="fig-cap">自制 LDO V4.0 的 2D layout</span></figcaption></figure>
+<figure class="fig" id="fig-15" data-kind="render" style="--fw:710px"><img decoding="async" width="1920" height="1946" srcset="/pics/ldo-v4-0-3d-cce884979d-400.webp 400w, /pics/ldo-v4-0-3d-cce884979d-800.webp 800w, /pics/ldo-v4-0-3d-cce884979d-1280.webp 1280w, /pics/ldo-v4-0-3d-cce884979d-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/LDO_V4.0_3D.png" alt="自制 LDO V4.0 的 3D 渲染图" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-15">图 15</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">渲染</span></span> <span class="fig-cap">自制 LDO V4.0 的 3D 渲染图</span></figcaption></figure>
+
+<p>最难的是把压差降下来。</p>
+<p>最后的办法还挺巧妙：给 TPS7A47 外接一颗低 Vth 的 MOSFET，接成类似达林顿的结构：</p>
+<figure class="fig" id="fig-16" data-kind="simulation" style="--fw:784px"><img decoding="async" width="1844" height="1694" srcset="/pics/ldosim-0130c96c1f-400.webp 400w, /pics/ldosim-0130c96c1f-1844.webp 1844w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAA8ABABoJQAO0ABk7pW2kAAA/vTUMsPXGv4lyZ2yfCVFVm89ayvH2+O71/Rv9QaZWZhDAAA=) center/cover" src="/2025/04/20/project-superFDA/LDOsim.png" alt="LDO 仿真结果" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-16">图 16</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">仿真</span></span> <span class="fig-cap">LDO 仿真结果</span></figcaption></figure>
+
+<p>仿真里，这个架构输出 20A 的时候 <strong>PSRR &gt;60dB</strong>，压差只有 <strong>2.5V</strong>。</p>
+<figure class="fig" id="fig-17" data-kind="photo" style="--fw:540px"><img decoding="async" width="1920" height="2560" srcset="/pics/ldo-e2cd220042-400.webp 400w, /pics/ldo-e2cd220042-800.webp 800w, /pics/ldo-e2cd220042-1280.webp 1280w, /pics/ldo-e2cd220042-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQABUAPxFwsFAsJiSisAgBgCIJYwCw8agBHb/VsG0sSytagADv/L+OOp0X/sexj2taWQe4z/k6XW0Fqxf6FVOpYRrUTCYqlNyntCSl6u6Gfv1ZTgOANfkjGB9XO+CZ1M9QMSGm3gn0p6ebJdCf08p0SAA=) center/cover" src="/2025/04/20/project-superFDA/LDO.jpg" alt="做好的自制 LDO" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-17">图 17</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">做好的自制 LDO</span></figcaption></figure>
+
+<hr>
+<h2 id="Final-Assembly-Testing"><a href="#Final-Assembly-Testing" class="headerlink" title="整机测试"></a>整机测试</h2><p>电源搞定，终于可以测整机了！</p>
+<figure class="fig" id="fig-18" data-kind="photo"><img decoding="async" width="1920" height="1440" srcset="/pics/testing-ff54cf383e-400.webp 400w, /pics/testing-ff54cf383e-800.webp 800w, /pics/testing-ff54cf383e-1280.webp 1280w, /pics/testing-ff54cf383e-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAwABABoJbAC7AYvXgIaPAAA/uYJbpUU2rmA+mYFrGxs3ibZF1h//LTxKOlkfiTPUzXQyHu9Ij3Fmvyhap9KzDoQ7NB2rg7il7XBQAAAAA==) center/cover" src="/2025/04/20/project-superFDA/Testing.jpg" alt="整机测试中" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-18">图 18</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">照片</span></span> <span class="fig-cap">整机测试中</span></figcaption></figure>
+
+<p>先说听感：很好听！每种反馈模式配上不同的输入级，声音都各有特点。</p>
+<h3 id="Test-Conditions"><a href="#Test-Conditions" class="headerlink" title="测试条件"></a>测试条件</h3><p>开头那两个指标是这么测的：<strong>1 kHz</strong> 单音，输出 <strong>21.5 Vrms</strong>，负载是两只 <strong>220 Ω</strong> 电阻串联（再并上 ADC 的 13.6 kΩ 输入阻抗，大约 426 Ω），算下来功率大约 <strong>1 W</strong>。失真的统计带宽是 10 Hz 到 22.4 kHz。</p>
+<p>设备是一台 E1DA Cosmos ADC，信号源用的是 Fosi Audio ZD3 解码。下面所有功放的测量，信号源都开在 <strong>-10dBFS</strong>。为什么不开大一点？因为功放的输出摆幅先到头了，不是 ADC 不够用：21.5 Vrms 离 80Vpp 的上限只有 2.4 dB，再推功放就要削波了。ADC 用的是 43 Vrms 量程，这时候大约在 -6dBFS。</p>
+<p>信号源降 10 dB 是有代价的：测试系统自己的成绩也会跟着差大约 10 dB。不接功放，把 DAC 直接环回到 ADC，读数是这样的：</p>
+<table>
+<thead>
+<tr>
+<th scope="col">环回，不接功放</th>
+<th scope="col">THD</th>
+<th scope="col">THD+N</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>信号源 -3dBFS</td>
+<td>-132.5dB</td>
+<td>-121.2dB</td>
+</tr>
+<tr>
+<td>信号源 -10dBFS</td>
+<td>-127.4dB</td>
+<td>-111.7dB</td>
+</tr>
+</tbody></table>
+<figure class="fig" id="fig-19" data-kind="measured"><img decoding="async" width="2551" height="1400" srcset="/pics/source-3db-ba51594a88-400.webp 400w, /pics/source-3db-ba51594a88-800.webp 800w, /pics/source-3db-ba51594a88-2551.webp 2551w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABABoJZwAAudXmvcQAP7xVRX3jfIrSoWssNLD4Y8eYFrwgAAA) center/cover" src="/2025/04/20/project-superFDA/Source_-3dB.png" alt="测试系统环回，信号源 -3dBFS" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-19">图 19</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">测试系统环回，信号源 -3dBFS</span></figcaption></figure>
+<figure class="fig" id="fig-20" data-kind="measured"><img decoding="async" width="2553" height="1392" srcset="/pics/source-10db-c2d9dcf4bc-400.webp 400w, /pics/source-10db-c2d9dcf4bc-800.webp 800w, /pics/source-10db-c2d9dcf4bc-2553.webp 2553w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAkABABoJZwAAudoIWfAAP7xVRX3jfIrIifX9eMhMW8P4Z7c6ZsIAAA=) center/cover" src="/2025/04/20/project-superFDA/Source_-10dB.png" alt="测试系统环回，信号源 -10dBFS" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-20">图 20</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">测试系统环回，信号源 -10dBFS</span></figcaption></figure>
+
+<p>也就是说，信号源开在 -10dBFS 的时候，THD 读到 -127dB、THD+N 读到 -112dB 左右，看到的基本就是测试系统自己了。</p>
+<h3 id="Results"><a href="#Results" class="headerlink" title="实测结果"></a>实测结果</h3><p>四种模式都测了，1 kHz，信号源 -10dBFS：</p>
+<table>
+<thead>
+<tr>
+<th scope="col">模式</th>
+<th scope="col">THD</th>
+<th scope="col">THD+N</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开环</td>
+<td>-92.8dB</td>
+<td>-91.3dB</td>
+</tr>
+<tr>
+<td>小环路（VAS 环路）</td>
+<td>-123.1dB</td>
+<td>-109.6dB</td>
+</tr>
+<tr>
+<td>大环路（CMFB 环路）</td>
+<td>-129.3dB</td>
+<td>-110.1dB</td>
+</tr>
+<tr>
+<td>混合</td>
+<td>-127.0dB</td>
+<td>-110.1dB</td>
+</tr>
+</tbody></table>
+<p>四种模式的谐波和截图都放在这了，点一下就能换：</p>
+<link rel="stylesheet" href="/css/bench.css?v=c4fa69eb"><script src="/js/bench.js?v=6792f6d7" data-pjax defer></script><section class="pl bn bn--modes bn-fda inst--projects" data-bn="modes" aria-label="反馈模式对比"><div class="inst-bar bn-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">反馈模式对比</span><span class="bn-hint">换个环路，看看失真还剩多少。</span><span class="inst-status bn-chip">实测，1 W，1 kHz</span></div><div class="bn-body"><div class="bn-side"><div class="bn-picks" role="radiogroup" aria-label="反馈模式"><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="0" checked><span>开环</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="1"><span>小环路</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="2"><span>大环路</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="3"><span>混合</span></label></div><label class="bn-over"><input class="bn-c" type="checkbox" role="switch"><i class="bn-sw" aria-hidden="true"></i><span>测试系统自己<small>DAC 直接环回到 ADC</small></span></label></div><div class="bn-lcd bn-meter" role="group" aria-label="谐波电平, dB，以 1 kHz 主音为 0"><div class="bn-ytitle">dB，以 1 kHz 主音为 0</div><div class="bn-scale" aria-hidden="true"><span style="--y:1">-80</span><span style="--y:0.75">-100</span><span style="--y:0.5">-120</span><span style="--y:0.25">-140</span><span style="--y:0">-160</span></div><div class="bn-cols"><div class="bn-col" style="--v0:0.61625;--v1:0.20625;--v2:0.2375;--v3:0.12625;--ref:0.61625;--lb:0.16" data-near="1 2 3"><span class="bn-h"><b>H2</b> <small>2 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-110.7</b><b data-m="1" data-n>-143.5</b><b data-m="2" data-n>-141.0</b><b data-m="3" data-n>-149.9</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">测试系统自己 </span>-147.2</span></div><div class="bn-col" style="--v0:0.84;--v1:0.44625;--v2:0.2125;--v3:0.3975;--ref:0.84;--lb:0.28125" data-near="2"><span class="bn-h"><b>H3</b> <small>3 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-92.8</b><b data-m="1" data-n>-124.3</b><b data-m="2" data-n>-143.0</b><b data-m="3" data-n>-128.2</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">测试系统自己 </span>-137.5</span></div><div class="bn-col" style="--v0:0.34875;--v1:0.18;--v2:0.2225;--v3:0.16;--ref:0.34875;--lb:0.17125" data-near="1 2 3"><span class="bn-h"><b>H4</b> <small>4 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-132.1</b><b data-m="1" data-n>-145.6</b><b data-m="2" data-n>-142.2</b><b data-m="3" data-n>-147.2</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">测试系统自己 </span>-146.3</span></div><div class="bn-col" style="--v0:0.48125;--v1:0.27625;--v2:0.18125;--v3:0.19875;--ref:0.48125;--lb:0.3525" data-near="1 2 3"><span class="bn-h"><b>H5</b> <small>5 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-121.5</b><b data-m="1" data-n>-137.9</b><b data-m="2" data-n>-145.5</b><b data-m="3" data-n>-144.1</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">测试系统自己 </span>-131.8</span></div></div></div><div class="bn-info"><dl class="inst-readouts bn-ros"><div class="bn-ro"><dt>THD</dt><dd><span class="ro-num" data-m="0" data-n>-92.8</span><span class="ro-num" data-m="1" data-n>-123.1</span><span class="ro-num" data-m="2" data-n>-129.3</span><span class="ro-num" data-m="3" data-n>-127.0</span> <span class="ro-unit">dB</span></dd><dd class="bn-sub"><span data-m="0">以它为准</span><span data-m="1">比开环低 30.3 dB</span><span data-m="2">比开环低 36.5 dB</span><span data-m="3">比开环低 34.2 dB</span></dd><dd class="bn-sub bn-lb"><i aria-hidden="true"></i>测试系统自己 -127.4</dd></div><div class="bn-ro"><dt>THD+N</dt><dd><span class="ro-num" data-m="0" data-n>-91.3</span><span class="ro-num" data-m="1" data-n>-109.6</span><span class="ro-num" data-m="2" data-n>-110.1</span><span class="ro-num" data-m="3" data-n>-110.1</span> <span class="ro-unit">dB</span></dd><dd class="bn-sub"><span data-m="0">以它为准</span><span data-m="1">比开环低 18.3 dB</span><span data-m="2">比开环低 18.8 dB</span><span data-m="3">比开环低 18.8 dB</span></dd><dd class="bn-sub bn-lb"><i aria-hidden="true"></i>测试系统自己 -111.7</dd></div></dl><div class="bn-notes"><p data-m="0">只有 MOSFET 偏置补偿在工作。H3 是功率级自己的失真，实打实的。</p><p data-m="1">两个功率模块各自做本地反馈。H3 降了 31.5 dB，但还是明显高出底噪。</p><p data-m="2">输出反馈到输入级。底噪上面已经看不到谐波，读数碰到测试系统的本底了。</p><p data-m="3">两个环路一起开。高出底噪的只有 H3。</p></div></div></div><p class="bn-key" aria-hidden="true"><span><i class="k-solid"></i>高出底噪</span><span><i class="k-near"></i>比旁边的底噪高不到 3 dB</span><span><i class="k-ref"></i>开环</span><span class="bn-lb"><i class="k-lb"></i>测试系统自己</span></p><div class="bn-shots"><figure class="bn-shot" data-m="0"><figcaption><span>FFT 截图 · 开环</span><a href="/2025/04/20/project-superFDA/open-loop-10dbFS.jpg" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="开环：THD -92.8 dB, THD+N -91.3 dB">看大图 <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2312/1219"><img width="2334" height="1280" srcset="/pics/open-loop-10dbfs-1e7dab78fd-400.webp 400w, /pics/open-loop-10dbfs-1e7dab78fd-800.webp 800w, /pics/open-loop-10dbfs-1e7dab78fd-1280.webp 1280w, /pics/open-loop-10dbfs-1e7dab78fd-1920.webp 1920w, /pics/open-loop-10dbfs-1e7dab78fd-2334.webp 2334w" sizes="(max-width: 768px) 101vw, 808px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/open-loop-10dbFS.jpg" alt="FFT 截图，开环：THD -92.8 dB, THD+N -91.3 dB" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABABoJZwAAudvCfHSZAAA/vFVFeDZBPks+TF0Gkl4c8w4AA==) center/cover;width:100.9516%;height:105.0041%;left:-0.5623%;top:-4.1838%" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="bn-shot" data-m="1"><figcaption><span>FFT 截图 · 小环路</span><a href="/2025/04/20/project-superFDA/vas-loop-10dbFS.jpg" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="小环路：THD -123.1 dB, THD+N -109.6 dB">看大图 <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2311/1219"><img width="2331" height="1280" srcset="/pics/vas-loop-10dbfs-28005bef10-400.webp 400w, /pics/vas-loop-10dbfs-28005bef10-800.webp 800w, /pics/vas-loop-10dbfs-28005bef10-1280.webp 1280w, /pics/vas-loop-10dbfs-28005bef10-1920.webp 1920w, /pics/vas-loop-10dbfs-28005bef10-2331.webp 2331w" sizes="(max-width: 768px) 101vw, 807px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/vas-loop-10dbFS.jpg" alt="FFT 截图，小环路：THD -123.1 dB, THD+N -109.6 dB" style="background:url(data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAkABABoJZwAAudZ+svgAP7xVRX3jfVlG04t5O6BH9wgAAA=) center/cover;width:100.8654%;height:105.0041%;left:-0.6058%;top:-4.2658%" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="bn-shot" data-m="2"><figcaption><span>FFT 截图 · 大环路</span><a href="/2025/04/20/project-superFDA/cmfb-loop-10dbFS.jpg" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="大环路：THD -129.3 dB, THD+N -110.1 dB">看大图 <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2312/1219"><img width="2336" height="1280" srcset="/pics/cmfb-loop-10dbfs-d016513f73-400.webp 400w, /pics/cmfb-loop-10dbfs-d016513f73-800.webp 800w, /pics/cmfb-loop-10dbfs-d016513f73-1280.webp 1280w, /pics/cmfb-loop-10dbfs-d016513f73-1920.webp 1920w, /pics/cmfb-loop-10dbfs-d016513f73-2336.webp 2336w" sizes="(max-width: 768px) 101vw, 808px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/cmfb-loop-10dbFS.jpg" alt="FFT 截图，大环路：THD -129.3 dB, THD+N -110.1 dB" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABABoJZwAAudLMR0AAP7xVRX3jfVlHHS8Ymrg55E5wsHhwAAA) center/cover;width:101.0381%;height:105.0041%;left:-0.6488%;top:-4.1017%" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="bn-shot" data-m="3"><figcaption><span>FFT 截图 · 混合</span><a href="/2025/04/20/project-superFDA/hybrid-loop-10dbFS.png" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="混合：THD -127.0 dB, THD+N -110.1 dB">看大图 <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2522/1330"><img width="2554" height="1389" srcset="/pics/hybrid-loop-10dbfs-2b6563c808-400.webp 400w, /pics/hybrid-loop-10dbfs-2b6563c808-800.webp 800w, /pics/hybrid-loop-10dbfs-2b6563c808-2554.webp 2554w" sizes="(max-width: 768px) 101vw, 810px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/hybrid-loop-10dbFS.png" alt="FFT 截图，混合：THD -127.0 dB, THD+N -110.1 dB" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAkABABoJZwAAudWnWOAAP7xVRX3jbk79MOiwIQF5Axdmo8gqOBAAAA=) center/cover;width:101.2688%;height:104.4361%;left:-0.6344%;top:-4.0602%" loading="lazy" decoding="async" draggable="false"></div></figure></div><div class="bn-foot"><p>数值都是截图里 Multitone 直接显示的。信号源 -10 dBFS，10 Hz 到 22.4 kHz。THD 统计的谐波不止图上这四个。测试系统自己的读数只是拿来对比，不是下限：它的 H5 比功放在大环路模式下的还高。</p><details class="bn-table"><summary>用表格看全部数值</summary><table><thead><tr><th scope="col">模式 (dB)</th><th scope="col">THD</th><th scope="col">THD+N</th><th scope="col">H2</th><th scope="col">H3</th><th scope="col">H4</th><th scope="col">H5</th></tr></thead><tbody><tr><th scope="row">开环</th><td>-92.8</td><td>-91.3</td><td>-110.7</td><td>-92.8</td><td>-132.1</td><td>-121.5</td></tr><tr><th scope="row">小环路</th><td>-123.1</td><td>-109.6</td><td>-143.5</td><td>-124.3</td><td>-145.6</td><td>-137.9</td></tr><tr><th scope="row">大环路</th><td>-129.3</td><td>-110.1</td><td>-141.0</td><td>-143.0</td><td>-142.2</td><td>-145.5</td></tr><tr><th scope="row">混合</th><td>-127.0</td><td>-110.1</td><td>-149.9</td><td>-128.2</td><td>-147.2</td><td>-144.1</td></tr><tr><th scope="row">测试系统自己</th><td>-127.4</td><td>-111.7</td><td>-147.2</td><td>-137.5</td><td>-146.3</td><td>-131.8</td></tr></tbody></table></details></div><p class="bn-sr" data-live role="status"></p></section>
+
+<h3 id="Open-Loop-Mode"><a href="#Open-Loop-Mode" class="headerlink" title="开环模式"></a>开环模式</h3><p>哪怕是开环，实测也有 <strong>THD -92.8dB</strong>，THD+N -91.3dB。FFT 上能看到很丰富的三次谐波，这是 MOSFET 功率级天然就有的，所以这个模式的声音最自然、最有味道。<em>我个人最喜欢这个模式！</em></p>
+<figure class="fig" id="fig-21" data-kind="measured"><img decoding="async" width="2334" height="1280" srcset="/pics/open-loop-10dbfs-1e7dab78fd-400.webp 400w, /pics/open-loop-10dbfs-1e7dab78fd-800.webp 800w, /pics/open-loop-10dbfs-1e7dab78fd-1280.webp 1280w, /pics/open-loop-10dbfs-1e7dab78fd-1920.webp 1920w, /pics/open-loop-10dbfs-1e7dab78fd-2334.webp 2334w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABABoJZwAAudvCfHSZAAA/vFVFeDZBPks+TF0Gkl4c8w4AA==) center/cover" src="/2025/04/20/project-superFDA/open-loop-10dbFS.jpg" alt="开环模式：三次谐波 -92.8dB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-21">图 21</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">开环模式：三次谐波 -92.8dB</span></figcaption></figure>
+
+<h3 id="Small-Loop-Feedback-Mode"><a href="#Small-Loop-Feedback-Mode" class="headerlink" title="小环路反馈模式"></a>小环路反馈模式</h3><p>只开本地的小环路，THD 就降到了 <strong>-123.1dB</strong>，THD+N 是 -109.6dB。三次谐波在 -124.3dB，还是明显高出底噪。</p>
+<figure class="fig" id="fig-22" data-kind="measured"><img decoding="async" width="2331" height="1280" srcset="/pics/vas-loop-10dbfs-28005bef10-400.webp 400w, /pics/vas-loop-10dbfs-28005bef10-800.webp 800w, /pics/vas-loop-10dbfs-28005bef10-1280.webp 1280w, /pics/vas-loop-10dbfs-28005bef10-1920.webp 1920w, /pics/vas-loop-10dbfs-28005bef10-2331.webp 2331w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAkABABoJZwAAudZ+svgAP7xVRX3jfVlG04t5O6BH9wgAAA=) center/cover" src="/2025/04/20/project-superFDA/vas-loop-10dbFS.jpg" alt="小环路（VAS 环路）模式：THD -123.1dB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-22">图 22</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">小环路（VAS 环路）模式：THD -123.1dB</span></figcaption></figure>
+
+<h3 id="Large-Loop-Differential-Feedback-Mode"><a href="#Large-Loop-Differential-Feedback-Mode" class="headerlink" title="大环路差分反馈模式"></a>大环路差分反馈模式</h3><p>四种模式里 THD 最低的就是它：<strong>-129.3dB</strong>，THD+N 是 -110.1dB。底噪上面已经看不到任何谐波，读数碰到测试系统的本底了。IMD 也比小环路模式好了足足 <strong>10dB</strong>，不过这个对比是更早的一次测量，那次的截图没有放在这里。</p>
+<figure class="fig" id="fig-23" data-kind="measured"><img decoding="async" width="2336" height="1280" srcset="/pics/cmfb-loop-10dbfs-d016513f73-400.webp 400w, /pics/cmfb-loop-10dbfs-d016513f73-800.webp 800w, /pics/cmfb-loop-10dbfs-d016513f73-1280.webp 1280w, /pics/cmfb-loop-10dbfs-d016513f73-1920.webp 1920w, /pics/cmfb-loop-10dbfs-d016513f73-2336.webp 2336w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABABoJZwAAudLMR0AAP7xVRX3jfVlHHS8Ymrg55E5wsHhwAAA) center/cover" src="/2025/04/20/project-superFDA/cmfb-loop-10dbFS.jpg" alt="大环路（CMFB 环路）模式：THD -129.3dB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-23">图 23</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">大环路（CMFB 环路）模式：THD -129.3dB</span></figcaption></figure>
+
+<h3 id="Hybrid-Feedback-Mode"><a href="#Hybrid-Feedback-Mode" class="headerlink" title="混合反馈模式"></a>混合反馈模式</h3><p>两个环路一起开，实测 <strong>THD -127.0dB</strong>，THD+N -110.1dB。高出底噪的只有三次谐波，在 -128.2dB。因为大环路也开着，所以 IMD 的改善这里同样有。</p>
+<figure class="fig" id="fig-24" data-kind="measured"><img decoding="async" width="2554" height="1389" srcset="/pics/hybrid-loop-10dbfs-2b6563c808-400.webp 400w, /pics/hybrid-loop-10dbfs-2b6563c808-800.webp 800w, /pics/hybrid-loop-10dbfs-2b6563c808-2554.webp 2554w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAkABABoJZwAAudWnWOAAP7xVRX3jbk79MOiwIQF5Axdmo8gqOBAAAA=) center/cover" src="/2025/04/20/project-superFDA/hybrid-loop-10dbFS.png" alt="混合模式：THD -127.0dB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-24">图 24</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">混合模式：THD -127.0dB</span></figcaption></figure>
+
+<h3 id="Estimates"><a href="#Estimates" class="headerlink" title="估计值"></a>估计值</h3><p>闭环的读数被测试系统卡住了，再往下只能靠估。下面这些全是我的估计，都没有实测过。</p>
+<ul>
+<li><strong>功放自己的 THD+N：大概在 -110 到 -115dB 之间。</strong> 大环路和混合模式的读数是 -110.1dB，同样电平的环回是 -111.7dB，差了不到 2 dB，说明读数里有很大一部分来自信号源。把环回的功率从读数里减掉，还剩 -115dB 左右，但这是往乐观了算。两个读数只要各有 ±0.3 dB 的误差，结果就会在 -113.8 到 -117.3dB 之间变。另外，测功放的时候，测试系统的贡献如果比环回时小，那真实值就在 -110 到 -115dB 之间。</li>
+<li><strong>换个更干净的信号源，读数也变不了多少。</strong> 就算信号源能像 -3dBFS 环回那么干净（-121.2dB），一台 -115dB 的功放，读出来还是 -114dB 左右。想把功放推大一点来换余量也不行：离最大摆幅已经只有 2.4 dB 了。</li>
+<li><strong>大环路模式的 THD：已经到了测试系统的分辨极限，或者更低。</strong> 底噪上面看不到任何谐波，-129.3dB 的读数比同样电平环回的 -127.4dB 还要低。换个更干净的信号源，我预计能读到 -130dB 附近；测试系统自己最多也就到 -132.5dB。</li>
+</ul>
+<p>开环那个数字就不一样了：它的三次谐波远高于底噪，是实打实的失真，所以那就是功放自己的成绩。</p>
+<h3 id="Additional-Measurements"><a href="#Additional-Measurements" class="headerlink" title="其他测量"></a>其他测量</h3><p>信号源都是 -10dBFS。这三张当时没记是哪种反馈模式，应该是混合：</p>
+<p><strong>60Hz 单音：</strong></p>
+<figure class="fig" id="fig-25" data-kind="measured"><img decoding="async" width="2534" height="1291" srcset="/pics/100-a46428e520-400.webp 400w, /pics/100-a46428e520-800.webp 800w, /pics/100-a46428e520-2534.webp 2534w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAgABABoJZwAAueGV0wgAP70fs/D5/vHf3GB1mtptsr/70HmOAAA) center/cover" src="/2025/04/20/project-superFDA/100.png" alt="60Hz 单音测试" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-25">图 25</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">60Hz 单音测试</span></figcaption></figure>
+
+<p><strong>10kHz 单音：</strong></p>
+<figure class="fig" id="fig-26" data-kind="measured"><img decoding="async" width="2535" height="1347" srcset="/pics/10k-0472c18428-400.webp 400w, /pics/10k-0472c18428-800.webp 800w, /pics/10k-0472c18428-2535.webp 2535w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAkABABoJZwAAudujM+VAAD+7y9EVXU3Cacv18Nrw3FwyfDngmEAAAA=) center/cover" src="/2025/04/20/project-superFDA/10k.png" alt="10kHz 单音测试" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-26">图 26</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">10kHz 单音测试</span></figcaption></figure>
+
+<p><strong>SMPTE IMD（双音）：</strong></p>
+<figure class="fig" id="fig-27" data-kind="measured"><img decoding="async" width="2544" height="1383" srcset="/pics/imd-bb95c1caeb-400.webp 400w, /pics/imd-bb95c1caeb-800.webp 800w, /pics/imd-bb95c1caeb-2544.webp 2544w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAkABABoJZwAAudoPmcRAAD+7y79gmCI4rdezMar0zjVEBgKheAAAAA=) center/cover" src="/2025/04/20/project-superFDA/imd.png" alt="SMPTE IMD 测试" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-27">图 27</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">实测</span></span> <span class="fig-cap">SMPTE IMD 测试</span></figcaption></figure>
+
+<hr>
+<h2 id="Specifications-Summary"><a href="#Specifications-Summary" class="headerlink" title="参数汇总"></a>参数汇总</h2><table>
+<thead>
+<tr>
+<th scope="col">参数</th>
+<th scope="col">数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输出功率</td>
+<td>200W</td>
+</tr>
+<tr>
+<td>供电电压</td>
+<td>±24V</td>
+</tr>
+<tr>
+<td>最大输出摆幅</td>
+<td>80Vpp（差分）</td>
+</tr>
+<tr>
+<td>THD</td>
+<td>-129dB（大环路；1 W 纯阻，1 kHz；信号源 -10dBFS）</td>
+</tr>
+<tr>
+<td>THD+N</td>
+<td>-110dB（大环路和混合；1 W 纯阻，1 kHz；信号源 -10dBFS）</td>
+</tr>
+<tr>
+<td>功放自身的估计值</td>
+<td>THD+N -110 到 -115dB（未实测）</td>
+</tr>
+<tr>
+<td>开环 THD</td>
+<td>-92.8dB（信号源 -10dBFS）</td>
+</tr>
+<tr>
+<td>反馈模式</td>
+<td>4 种可选</td>
+</tr>
+<tr>
+<td>输入级</td>
+<td>2 种可选（JFET@JFE2140&#x2F;BJT@opa1633）</td>
+</tr>
+<tr>
+<td>尺寸</td>
+<td>10×10×5 cm</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="Future-Plans"><a href="#Future-Plans" class="headerlink" title="接下来"></a>接下来</h2><ol>
+<li><strong>CNC 外壳</strong>：给整套系统做一个像样的铝机箱</li>
+<li><strong>更干净的信号源</strong>：换一台本底更低的信号源重测一遍，把功放和测试系统的成绩分开</li>
+<li><strong>继续卖</strong>：套件和成品都会接着卖给烧友</li>
+</ol>
+<hr>
+<h2 id="Resources"><a href="#Resources" class="headerlink" title="资料"></a>资料</h2><ul>
+<li><strong>原理图</strong>：找我要就行</li>
+<li><strong>PCB 文件</strong>：授权的事请联系我</li>
+<li><strong>购买</strong>：套件和成品的价格，B 站私信我</li>
+</ul>
+<hr>
+<p><em>对这个项目有问题？去<a href="/zh/contact/">联系</a>页面或者我的 <a target="_blank" rel="noopener" href="https://space.bilibili.com/490557212/">B 站主页</a>找我都行。</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://peijie.dev/zh/2025/04/20/project-superFDA/">https://peijie.dev/zh/2025/04/20/project-superFDA/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://peijie.dev/zh" target="_blank">Peijie Liu - 电气工程作品集</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/zh/tags/Audio-Electronics/">音频电子</a><a class="post-meta__tags" href="/zh/tags/PCB-Design/">PCB 设计</a><a class="post-meta__tags" href="/zh/tags/Analog-Design/">模拟电路</a><a class="post-meta__tags" href="/zh/tags/Hi-Fi/">Hi-Fi</a></div></div><nav class="pl nx inst--projects" aria-label="更多作品"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">下一个通道</span><span class="inst-status">已上车</span><span class="inst-model nx-ch"><span>CH3</span><span aria-hidden="true">&rarr;</span><b>CH4</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 380px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/zh/2026/04/05/project-usb-can-uart/">USB 转 CAN &#x2F; UART Hub</a></p><p class="nx-tag">5 × 5 cm 的 USB hub，给 Linux 机器人接出 4 路 CAN 和 3 路 UART，每个口靠硬件 ID 和电脑绑定。</p><dl class="inst-readouts"><div style="--i:0"><dt>通道</dt><dd><span class="ro-num is-xlong">4 CAN + 3 UART</span></dd></div><div style="--i:1"><dt>板子尺寸</dt><dd><span class="ro-num is-long">5 × 5 cm</span></dd></div></dl><span class="nx-go" aria-hidden="true">阅读全文 <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--projects" d="M0.0 22.0L1.2 20.9L2.3 19.8L3.5 18.7L4.6 17.7L5.8 16.7L7.0 15.7L8.1 14.8L9.3 13.9L10.4 13.2L11.6 12.5L12.8 11.9L13.9 11.3L15.1 10.9L16.2 10.6L17.4 10.4L18.6 10.2L19.7 10.2L20.9 10.3L22.0 10.5L23.2 10.8L24.4 11.2L25.5 11.7L26.7 12.3L27.8 12.9L29.0 13.7L30.2 14.5L31.3 15.4L32.5 16.3L33.6 17.3L34.8 18.4L36.0 19.4L37.1 20.5L38.3 21.6L39.4 22.7L40.6 23.8L41.8 24.9L42.9 26.0L44.1 27.0L45.2 28.0L46.4 28.9L47.6 29.8L48.7 30.6L49.9 31.3L51.0 31.9L52.2 32.5L53.4 33.0L54.5 33.3L55.7 33.6L56.8 33.7L58.0 33.8L59.2 33.7L60.3 33.6L61.5 33.3L62.6 33.0L63.8 32.5L65.0 31.9L66.1 31.3L67.3 30.6L68.4 29.8L69.6 28.9L70.8 28.0L71.9 27.0L73.1 26.0L74.2 24.9L75.4 23.8L76.6 22.7L77.7 21.6L78.9 20.5L80.0 19.4L81.2 18.4L82.4 17.3L83.5 16.3L84.7 15.4L85.8 14.5L87.0 13.7L88.2 12.9L89.3 12.3L90.5 11.7L91.6 11.2L92.8 10.8L94.0 10.5L95.1 10.3L96.3 10.2L97.4 10.2L98.6 10.4L99.8 10.6L100.9 10.9L102.1 11.3L103.2 11.9L104.4 12.5L105.6 13.2L106.7 13.9L107.9 14.8L109.0 15.7L110.2 16.7L111.4 17.7L112.5 18.7L113.7 19.8L114.8 20.9L116.0 22.0L117.2 23.1L118.3 24.2L119.5 25.3L120.6 26.3L121.8 27.3L123.0 28.3L124.1 29.2L125.3 30.1L126.4 30.8L127.6 31.5L128.8 32.1L129.9 32.7L131.1 33.1L132.2 33.4L133.4 33.6L134.6 33.8L135.7 33.8L136.9 33.7L138.0 33.5L139.2 33.2L140.4 32.8L141.5 32.3L142.7 31.7L143.8 31.1L145.0 30.3L146.2 29.5L147.3 28.6L148.5 27.7L149.6 26.7L150.8 25.6L152.0 24.6L153.1 23.5L154.3 22.4L155.4 21.3L156.6 20.2L157.8 19.1L158.9 18.0L160.1 17.0L161.2 16.0L162.4 15.1L163.6 14.2L164.7 13.4L165.9 12.7L167.0 12.1L168.2 11.5L169.4 11.0L170.5 10.7L171.7 10.4L172.8 10.3L174.0 10.2L175.2 10.3L176.3 10.4L177.5 10.7L178.6 11.0L179.8 11.5L181.0 12.1L182.1 12.7L183.3 13.4L184.4 14.2L185.6 15.1L186.8 16.0L187.9 17.0L189.1 18.0L190.2 19.1L191.4 20.2L192.6 21.3L193.7 22.4L194.9 23.5L196.0 24.6L197.2 25.6L198.4 26.7L199.5 27.7L200.7 28.6L201.8 29.5L203.0 30.3L204.2 31.1L205.3 31.7L206.5 32.3L207.6 32.8L208.8 33.2L210.0 33.5L211.1 33.7L212.3 33.8L213.4 33.8L214.6 33.6L215.8 33.4L216.9 33.1L218.1 32.7L219.2 32.1L220.4 31.5L221.6 30.8L222.7 30.1L223.9 29.2L225.0 28.3L226.2 27.3L227.4 26.3L228.5 25.3L229.7 24.2L230.8 23.1L232.0 22.0"/><path class="nx-from inst--projects is-b" d="M0.0 22.0L1.2 23.1L2.3 24.2L3.5 25.3L4.6 26.3L5.8 27.3L7.0 28.3L8.1 29.2L9.3 30.1L10.4 30.8L11.6 31.5L12.8 32.1L13.9 32.7L15.1 33.1L16.2 33.4L17.4 33.6L18.6 33.8L19.7 33.8L20.9 33.7L22.0 33.5L23.2 33.2L24.4 32.8L25.5 32.3L26.7 31.7L27.8 31.1L29.0 30.3L30.2 29.5L31.3 28.6L32.5 27.7L33.6 26.7L34.8 25.6L36.0 24.6L37.1 23.5L38.3 22.4L39.4 21.3L40.6 20.2L41.8 19.1L42.9 18.0L44.1 17.0L45.2 16.0L46.4 15.1L47.6 14.2L48.7 13.4L49.9 12.7L51.0 12.1L52.2 11.5L53.4 11.0L54.5 10.7L55.7 10.4L56.8 10.3L58.0 10.2L59.2 10.3L60.3 10.4L61.5 10.7L62.6 11.0L63.8 11.5L65.0 12.1L66.1 12.7L67.3 13.4L68.4 14.2L69.6 15.1L70.8 16.0L71.9 17.0L73.1 18.0L74.2 19.1L75.4 20.2L76.6 21.3L77.7 22.4L78.9 23.5L80.0 24.6L81.2 25.6L82.4 26.7L83.5 27.7L84.7 28.6L85.8 29.5L87.0 30.3L88.2 31.1L89.3 31.7L90.5 32.3L91.6 32.8L92.8 33.2L94.0 33.5L95.1 33.7L96.3 33.8L97.4 33.8L98.6 33.6L99.8 33.4L100.9 33.1L102.1 32.7L103.2 32.1L104.4 31.5L105.6 30.8L106.7 30.1L107.9 29.2L109.0 28.3L110.2 27.3L111.4 26.3L112.5 25.3L113.7 24.2L114.8 23.1L116.0 22.0L117.2 20.9L118.3 19.8L119.5 18.7L120.6 17.7L121.8 16.7L123.0 15.7L124.1 14.8L125.3 13.9L126.4 13.2L127.6 12.5L128.8 11.9L129.9 11.3L131.1 10.9L132.2 10.6L133.4 10.4L134.6 10.2L135.7 10.2L136.9 10.3L138.0 10.5L139.2 10.8L140.4 11.2L141.5 11.7L142.7 12.3L143.8 12.9L145.0 13.7L146.2 14.5L147.3 15.4L148.5 16.3L149.6 17.3L150.8 18.4L152.0 19.4L153.1 20.5L154.3 21.6L155.4 22.7L156.6 23.8L157.8 24.9L158.9 26.0L160.1 27.0L161.2 28.0L162.4 28.9L163.6 29.8L164.7 30.6L165.9 31.3L167.0 31.9L168.2 32.5L169.4 33.0L170.5 33.3L171.7 33.6L172.8 33.7L174.0 33.8L175.2 33.7L176.3 33.6L177.5 33.3L178.6 33.0L179.8 32.5L181.0 31.9L182.1 31.3L183.3 30.6L184.4 29.8L185.6 28.9L186.8 28.0L187.9 27.0L189.1 26.0L190.2 24.9L191.4 23.8L192.6 22.7L193.7 21.6L194.9 20.5L196.0 19.4L197.2 18.4L198.4 17.3L199.5 16.3L200.7 15.4L201.8 14.5L203.0 13.7L204.2 12.9L205.3 12.3L206.5 11.7L207.6 11.2L208.8 10.8L210.0 10.5L211.1 10.3L212.3 10.2L213.4 10.2L214.6 10.4L215.8 10.6L216.9 10.9L218.1 11.3L219.2 11.9L220.4 12.5L221.6 13.2L222.7 13.9L223.9 14.8L225.0 15.7L226.2 16.7L227.4 17.7L228.5 18.7L229.7 19.8L230.8 20.9L232.0 22.0"/><path class="nx-to" d="M240.0 10.6L256.2 10.6L258.0 20.1L272.4 20.1L274.2 10.6L436.2 10.6L438.0 20.1L452.4 20.1L454.2 10.6L468.6 10.6L470.4 20.1L484.8 20.1L486.6 10.6L501.0 10.6L502.8 20.1L533.4 20.1L535.2 10.6L549.6 10.6L551.4 20.1L565.8 20.1L567.6 10.6L582.0 10.6L583.8 20.1L600.0 20.1"/><path class="nx-to is-b" d="M240.0 33.4L256.2 33.4L258.0 23.9L272.4 23.9L274.2 33.4L436.2 33.4L438.0 23.9L452.4 23.9L454.2 33.4L468.6 33.4L470.4 23.9L484.8 23.9L486.6 33.4L501.0 33.4L502.8 23.9L533.4 23.9L535.2 33.4L549.6 33.4L551.4 23.9L565.8 23.9L567.6 33.4L582.0 33.4L583.8 23.9L600.0 23.9"/></svg><span class="nx-demo">示意波形</span></div></div><div class="nx-foot"><a class="nx-prev inst--projects" href="/zh/2026/03/16/project-hitl/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH2</span><span class="nx-prev-n"><span class="nx-sr">上一个：</span>HITL SAM 板测试台</span></a><a class="nx-ask" href="/zh/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">在找 2027 年夏天到秋天的硬件设计实习</span><span class="nx-ask-go">找我聊聊 <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="rel-list"><a class="rel inst--projects" href="/zh/2026/01/15/project-uChimera/" title="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统"><span class="rel-screen"><img width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="(max-width: 768px) 140px, 250px" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">项目</span><span class="inst-model">2026 年 1 月</span></span><span class="rel-name">μCHIMERA</span></span></a><a class="rel inst--notes" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><span class="rel-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 140px, 250px" src="/2026/11/18/note-NUCPower/cover.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2026 年 11 月</span></span><span class="rel-name">NUC Power</span></span></a><a class="rel inst--notes" href="/zh/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729：拿 30 年前的老芯片搓一台 18 位解码器"><span class="rel-screen"><img width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="(max-width: 768px) 140px, 250px" src="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/dac729.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">笔记</span><span class="inst-model">2022 年 1 月</span></span><span class="rel-name">DAC729 R-2R 解码器</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:11.88"><span class="ai-line">佐治亚理工 EE 大三</span><span class="ai-line">电源、模拟与嵌入式</span><span class="ai-line">PADI 名仕潜水员</span></div><div class="site-data"><a href="/zh/archives/"><div class="headline">文章</div><div class="length-num">17</div></a><a href="/zh/tags/"><div class="headline">标签</div><div class="length-num">45</div></a><a href="/zh/categories/"><div class="headline">分类</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>LinkedIn 找我</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">在找 2027 年夏天到秋天的硬件设计实习！可以先看看我的<a href="/zh/categories/Technical-Projects/" class="ch-link ch-link--projects">项目</a>和<a href="/zh/resume/" class="ch-link ch-link--gold">简历</a>。</br> </br> 网站搬到 🎊<a href="https://peijie.dev/zh/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉 啦！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Project-Overview"><span class="toc-number">1.</span> <span class="toc-text">项目简介</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Motivation-Bridging-Efficiency-and-Fidelity"><span class="toc-number">2.</span> <span class="toc-text">为什么要做：效率和音质能不能都要</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Fully-Differential-Architecture"><span class="toc-number">2.1.</span> <span class="toc-text">全差分架构</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Circuit-Architecture"><span class="toc-number">3.</span> <span class="toc-text">电路结构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Single-Ended-Power-Module-Design"><span class="toc-number">3.1.</span> <span class="toc-text">单端功放模块</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Complete-System-Integration"><span class="toc-number">3.2.</span> <span class="toc-text">拼成整机</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Four-Selectable-Feedback-Architectures"><span class="toc-number">3.3.</span> <span class="toc-text">四种反馈结构随便切</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Optional-Ultra-Low-Noise-JFET-Input-Stage"><span class="toc-number">3.4.</span> <span class="toc-text">可选的超低噪声 JFET 输入级</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Design-Features"><span class="toc-number">4.</span> <span class="toc-text">设计细节</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PCB-Evolution"><span class="toc-number">5.</span> <span class="toc-text">PCB 改版</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-1-0-The-First-Attempt"><span class="toc-number">5.1.</span> <span class="toc-text">1.0 版：第一次尝试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-2-0-50-Size-Reduction"><span class="toc-number">5.2.</span> <span class="toc-text">2.0 版：面积砍掉 50%</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-2-2-The-Final-Design"><span class="toc-number">5.3.</span> <span class="toc-text">2.2 版：最终版</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Assembly"><span class="toc-number">6.</span> <span class="toc-text">焊接和组装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Innovative-MOSFET-Mounting-Solution"><span class="toc-number">6.1.</span> <span class="toc-text">MOSFET 藏到板子背面</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Power-Supply-Development"><span class="toc-number">7.</span> <span class="toc-text">电源</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#First-Approach-Paralleled-TPS7A47-33"><span class="toc-number">7.1.</span> <span class="toc-text">第一版：TPS7A47&#x2F;33 并联</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Disaster"><span class="toc-number">7.2.</span> <span class="toc-text">翻车</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Custom-High-Current-LDO"><span class="toc-number">7.3.</span> <span class="toc-text">自己做一个大电流 LDO</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Final-Assembly-Testing"><span class="toc-number">8.</span> <span class="toc-text">整机测试</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Test-Conditions"><span class="toc-number">8.1.</span> <span class="toc-text">测试条件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Results"><span class="toc-number">8.2.</span> <span class="toc-text">实测结果</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Open-Loop-Mode"><span class="toc-number">8.3.</span> <span class="toc-text">开环模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Small-Loop-Feedback-Mode"><span class="toc-number">8.4.</span> <span class="toc-text">小环路反馈模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Large-Loop-Differential-Feedback-Mode"><span class="toc-number">8.5.</span> <span class="toc-text">大环路差分反馈模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Hybrid-Feedback-Mode"><span class="toc-number">8.6.</span> <span class="toc-text">混合反馈模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Estimates"><span class="toc-number">8.7.</span> <span class="toc-text">估计值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Additional-Measurements"><span class="toc-number">8.8.</span> <span class="toc-text">其他测量</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Specifications-Summary"><span class="toc-number">9.</span> <span class="toc-text">参数汇总</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Future-Plans"><span class="toc-number">10.</span> <span class="toc-text">接下来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-number">11.</span> <span class="toc-text">资料</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>系列文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2025/04/20/project-superFDA/" title="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB"><img decoding="async" width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="130px" src="/2025/04/20/project-superFDA/Flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB" loading='lazy'></a><div class="content"><a class="title" href="/zh/2025/04/20/project-superFDA/" title="Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB">Super FDA：200W 全差分 Class AB 功放，THD 实测 -129dB</a><time datetime="2025-04-20T04:00:00.000Z" title="发表于 2025-04-20 00:00:00">2025-04-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/01/15/project-uChimera/" title="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统"><img decoding="async" width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="130px" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统" loading='lazy'></a><div class="content"><a class="title" href="/zh/2026/01/15/project-uChimera/" title="μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统">μCHIMERA：给无电池医疗设备供电的可堆叠能量采集系统</a><time datetime="2026-01-15T05:00:00.000Z" title="发表于 2026-01-15 00:00:00">2026-01-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="免费领养：拿示波器给 1997 年的 Power Mac 当显示器" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/12/22/note-PowerMac6500/" title="免费领养：拿示波器给 1997 年的 Power Mac 当显示器">免费领养：拿示波器给 1997 年的 Power Mac 当显示器</a><time datetime="2026-12-22T05:00:00.000Z" title="发表于 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/18/note-NUCPower/" title="NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子">NUC Power：一块占空比拉得很高的 buck，也是我第一次让 Claude 画板子</a><time datetime="2026-11-18T05:00:00.000Z" title="发表于 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand：一张能让 Claude 实时感知信号的工作台" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/11/08/project-firsthand/" title="Firsthand：一张能让 Claude 实时感知信号的工作台">Firsthand：一张能让 Claude 实时感知信号的工作台</a><time datetime="2026-11-08T05:00:00.000Z" title="发表于 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/04/05/project-usb-can-uart/" title="多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口">多通道 USB 转 CAN / UART：RoboMaster 机器人的控制接口</a><time datetime="2026-04-05T04:00:00.000Z" title="发表于 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM 板测试台：给火箭航电做硬件在环测试" loading='lazy'/></a><div class="content"><a class="title" href="/zh/2026/03/16/project-hitl/" title="HITL SAM 板测试台：给火箭航电做硬件在环测试">HITL SAM 板测试台：给火箭航电做硬件在环测试</a><time datetime="2026-03-16T04:00:00.000Z" title="发表于 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">联系我</p><a class="ft-big" href="/zh/contact/">来，一起做点东西 <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="页脚"><div class="ft-col"><p class="ft-col-title">作品</p><a href="/zh/categories/Technical-Projects/">项目</a><a href="/zh/categories/Tech-Notes/">技术笔记</a><a href="/zh/categories/Stories-Writing/">随笔</a><a href="/zh/archives/">归档</a><a href="/zh/tags/">标签</a></div><div class="ft-col"><p class="ft-col-title">我</p><a href="/zh/about/">关于我</a><a href="/zh/skills/">技能</a><a href="/zh/resume/">简历</a><a href="/zh/contact/">联系</a></div><div class="ft-col"><p class="ft-col-title">别处找我</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">邮箱</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"zh-CN"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': 'specific', 'data-term': location.pathname.replace(/^\/zh\//, '').replace(/\.\w+$/, '') || 'index' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="创新,精密,模拟,FPGA,火箭,电路,PCB,探索,电源,潜水,烧友,计量" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/zh/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/zh/search.json?v=d128a0ec" data-instead="/zh/archives/" data-placeholder="搜项目、笔记、随笔……">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

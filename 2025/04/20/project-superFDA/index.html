@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD | Peijie Liu</title><meta name="description" content="A 200W fully differential Class AB amplifier with switchable feedback architectures, measured at -129dB THD and -110dB THD+N (1W resistive, 1kHz)."><meta property="og:description" content="A 200W fully differential Class AB amplifier with switchable feedback architectures, measured at -129dB THD and -110dB THD+N (1W resistive, 1kHz)."><meta property="og:image" content="https://peijie.dev/images/share/en/project-superFDA.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Super FDA: 200 W fully differential Class AB amplifier with four switchable feedback modes and two input stages."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/en/project-superFDA.jpg"><meta name="twitter:image:alt" content="Super FDA: 200 W fully differential Class AB amplifier with four switchable feedback modes and two input stages."><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://peijie.dev/2025/04/20/project-superFDA/#post","mainEntityOfPage":"https://peijie.dev/2025/04/20/project-superFDA/","url":"https://peijie.dev/2025/04/20/project-superFDA/","headline":"Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD","description":"A 200W fully differential Class AB amplifier with switchable feedback architectures, measured at -129dB THD and -110dB THD+N (1W resistive, 1kHz).","image":"https://peijie.dev/images/share/en/project-superFDA.jpg","datePublished":"2025-04-20T04:00:00.000Z","dateModified":"2026-12-23T05:00:00.000Z","inLanguage":"en","keywords":["Audio Electronics","PCB Design","Analog Design","Hi-Fi"],"isPartOf":{"@id":"https://peijie.dev/#website"},"author":{"@type":"Person","@id":"https://peijie.dev/#person","name":"Peijie Liu","url":"https://peijie.dev/"}}]}</script><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD">
+<meta property="og:url" content="https://peijie.dev/2025/04/20/project-superFDA/">
+<meta property="og:site_name" content="Peijie Liu - Electrical Engineering Portfolio">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2025-04-20T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="Analog Design">
+<meta property="article:tag" content="Audio Electronics">
+<meta property="article:tag" content="Hi-Fi">
+<meta property="article:tag" content="PCB Design"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/flyer-8837a859ba-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/flyer-8837a859ba-1920.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/flyer-8837a859ba-1920.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/2025/04/20/project-superFDA/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"Author: Peijie Liu","link":"Link: ","source":"Source: Peijie Liu - Electrical Engineering Portfolio","info":"Copyright belongs to the author. For commercial use, please contact the author for authorization. For non-commercial use, please indicate the source."}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Peijie Liu - Electrical Engineering Portfolio" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/2025/04/20/project-superFDA/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/2025/04/20/project-superFDA/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/2025/04/20/project-superFDA/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">Skip to content</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/zh/2025/04/20/project-superFDA/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background-image: url(/2025/04/20/project-superFDA/Flyer.jpg);--hd:url(/pics/flyer-8837a859ba-1920.webp);--hd-m:url(/pics/flyer-8837a859ba-1280.webp);--hd-l:url(/pics/flyer-8837a859ba-1920.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">Electrical Engineering Portfolio</span></span></a><a class="nav-page-title" href="/"><span class="site-name">Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  Back to Home</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="Search ( / )"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/zh/2025/04/20/project-superFDA/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="Menu" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><div class="inst-bar np-kicker inst--projects"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Project</span><span class="inst-status">Released</span><span class="inst-model">2025</span></div><h1 class="post-title">Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2025-04-20T04:00:00.000Z" title="Created 2025-04-20 00:00:00">2025-04-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-23T05:00:00.000Z" title="Updated 2026-12-23 00:00:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Technical-Projects/">Technical Projects</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">Word Count:</span><span class="word-count">2187</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">Reading Time:</span><span>14 mins</span></span><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div class="pl inst-panel inst--projects"><div class="pl inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Key specs</span><span class="inst-status">Released</span><span class="inst-model">2025</span></div><p class="inst-what">200 W fully differential Class AB amplifier with four switchable feedback modes and two input stages.</p><dl class="pl inst-readouts"><div style="--i:0"><dt>Output power</dt><dd><span class="ro-num">200</span> <span class="ro-unit">W</span></dd></div><div style="--i:1"><dt>THD at 1 W, <span class="u">1 kHz</span></dt><dd><span class="ro-num">-129</span> <span class="ro-unit">dB</span></dd><dd class="ro-proof"><a class="proof proof--measured" href="#Results" title="Measured: see the evidence"><i aria-hidden="true"></i>Measured<span class="proof-go" aria-hidden="true">&darr;</span></a></dd></div><div style="--i:2"><dt>Output swing</dt><dd><span class="ro-num">80</span> <span class="ro-unit">Vpp</span></dd></div><div style="--i:3"><dt>Size</dt><dd><span class="ro-num is-long">10×10×5</span> <span class="ro-unit">cm</span></dd></div></dl></div><details class="ai-disclaimer">
+<summary><strong>AI Assistance Disclosure</strong> (click to expand)</summary>
+
+<p>This technical documentation has been proofread by Claude-Sonnet-4 for readability, grammar, and formatting consistency. All technical content, project details, circuit designs, measurements, and conclusions have been verified and approved by the author.</p>
+<p><strong>Interested in my personal writing style?</strong> Check out my <a href="/categories/Stories-Writing/">Stories &amp; Writing</a> for 100% human-authored content.</p>
+</details>
+
+<hr>
+<h2 id="Project-Overview"><a href="#Project-Overview" class="headerlink" title="Project Overview"></a>Project Overview</h2><p><strong>Super FDA (Fully Differential Amplifier)</strong><br><em>release date: 2025-04-20</em><br><em>last updated: 2026-12-23</em></p>
+<p><em>This project is made possible with the help of my friend <strong>BH4GEX</strong>,</em><br><em>who proposed the ideas behind the LDO architecture and the rev2 layout.</em></p>
+<p>This project aimed to develop a 200W fully differential Class AB amplifier that achieves exceptionally low distortion and high efficiency. The circuit can dynamically shift among <strong>4 feedback architectures</strong> and <strong>2 input stages</strong>, measuring <strong>-129dB THD</strong> and <strong>-110dB THD+N</strong> in its best mode at 1 W into a resistive load at 1 kHz. Those readings sit at the residual of my test setup. For the amplifier alone I estimate between -110 and -115dB THD+N; that is an estimate, not a measurement.</p>
+<p><strong>Key Achievements:</strong></p>
+<ul>
+<li>Designed and fabricated 5 PCB iterations and brought it to market: <strong>2 units sold</strong>, plus 10 of its smaller sibling, the Dumbbell Lite</li>
+<li>Designed a MOSFET bias compensation circuit that reduces crossover distortion: <strong>-92.8dB open-loop THD</strong></li>
+<li>Implemented fully differential architecture, realizing <strong>80Vpp output</strong> within ±24V supply and supporting remote common-mode feedback to eliminate interference.</li>
+<li>Developed high-power linear LDO architecture achieving <strong>20A output</strong> with only <strong>2.5V dropout voltage</strong> (both in simulation).</li>
+</ul>
+<figure class="fig" id="fig-1" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAQCdASoQAAkABABoJYwCdACSaSAAAP3+oB9YFguj7j28tjkh81+c3CG+VGBupOTf82K1lIFI8HaBjS3fn/gXC2wxeIRROKoAAA==) center/cover" src="/2025/04/20/project-superFDA/Flyer.jpg" alt="Super FDA - Fully Differential Class AB Amplifier" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-1">FIG. 1</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Super FDA - Fully Differential Class AB Amplifier</span></figcaption></figure>
+
+<hr>
+<h2 id="Motivation-Bridging-Efficiency-and-Fidelity"><a href="#Motivation-Bridging-Efficiency-and-Fidelity" class="headerlink" title="Motivation: Bridging Efficiency and Fidelity"></a>Motivation: Bridging Efficiency and Fidelity</h2><p>Class D amplifiers offer impressive efficiency, but distortion is an unavoidable trade-off. Even with post-filter feedback, the audio quality simply cannot match traditional Class AB amplifiers. This led me to wonder: <em>Is there a way to build a compact, high-efficiency Class AB amplifier?</em></p>
+<p>The answer came when I discovered TI&#39;s newly released <strong>opa1633</strong> fully differential op-amp. A thought struck me: <em>Why hasn&#39;t anyone built an ultra-high-power fully differential Class AB amplifier?</em></p>
+<h3 id="The-Fully-Differential-Architecture"><a href="#The-Fully-Differential-Architecture" class="headerlink" title="The Fully Differential Architecture"></a>The Fully Differential Architecture</h3><p>The structure of a fully differential amplifier can be simplified as shown below:</p>
+<figure class="fig" id="fig-2" data-kind="schematic"><img decoding="async" width="1526" height="1080" srcset="/pics/fda-a96c446d84-400.webp 400w, /pics/fda-a96c446d84-800.webp 800w, /pics/fda-a96c446d84-1280.webp 1280w, /pics/fda-a96c446d84-1526.webp 1526w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoQAAsABABoJaV2AAGIAAD+8TTR62irDdwY02GAAAA=) center/cover" src="/2025/04/20/project-superFDA/fda.jpg" alt="Simplified Fully Differential Amplifier Structure" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-2">FIG. 2</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">SCHEMATIC</span></span> <span class="fig-cap">Simplified Fully Differential Amplifier Structure</span></figcaption></figure>
+
+<p>The implementation is elegantly straightforward:</p>
+<ol>
+<li>Add a differential input stage (to provide gain)</li>
+<li>Replace the two amplifying op-amps with conventional single-ended power amplifier circuits</li>
+<li>Connect the servo amplifier output to the input stage&#39;s fully differential op-amp VOCM pin</li>
+</ol>
+<p>That&#39;s all there is to it!</p>
+<p>Here&#39;s what makes this architecture remarkable: with a ±24V input, the theoretical output can reach <strong>96Vpp</strong>! This might sound counterintuitive at first, but consider this—when one module outputs +48V relative to the negative rail, the other module outputs -48V relative to the positive rail. The differential output is the sum: 96V peak-to-peak. Truly remarkable!</p>
+<p>Furthermore, this common-mode feedback architecture inherently cancels distortion caused by component mismatch between the two channels.</p>
+<hr>
+<h2 id="Circuit-Architecture"><a href="#Circuit-Architecture" class="headerlink" title="Circuit Architecture"></a>Circuit Architecture</h2><h3 id="Single-Ended-Power-Module-Design"><a href="#Single-Ended-Power-Module-Design" class="headerlink" title="Single-Ended Power Module Design"></a>Single-Ended Power Module Design</h3><p>Following this concept, I first designed the single-ended power amplifier module. It&#39;s essentially a MOSFET push-pull stage driven by an op-amp, with one addition: a small-ratio feedback from the current mirrors at both MOSFET source terminals compensates for crossover distortion.</p>
+<p>The detailed theory behind this technique can be found in this IEEE paper:<br><a target="_blank" rel="noopener" href="https://ieeexplore.ieee.org/document/9381527">https://ieeexplore.ieee.org/document/9381527</a></p>
+<figure class="fig" id="fig-3" data-kind="schematic"><img decoding="async" width="2362" height="1672" srcset="/pics/cfaschematic-3814b003d4-400.webp 400w, /pics/cfaschematic-3814b003d4-800.webp 800w, /pics/cfaschematic-3814b003d4-1280.webp 1280w, /pics/cfaschematic-3814b003d4-2362.webp 2362w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/cfaschematic.png" alt="Schematic of one power stage" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-3">FIG. 3</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">SCHEMATIC</span></span> <span class="fig-cap">Schematic of one power stage</span></figcaption></figure>
+
+<h3 id="Complete-System-Integration"><a href="#Complete-System-Integration" class="headerlink" title="Complete System Integration"></a>Complete System Integration</h3><p>Two of these single-ended amplifier modules are connected after a fully differential input stage built around the opa1633. The outputs cross-feedback to each other&#39;s input terminals (common-mode feedback), and the servo amplifier output connects to the VOCM pin of the input stage. The current feedback mode made the complex loop stable.</p>
+<p>With proper common-mode and differential-mode compensation, the gain margin is excellent—the system remains stable up to <strong>1MHz</strong>!</p>
+<figure class="fig" id="fig-4" data-kind="simulation"><img decoding="async" width="3800" height="1952" srcset="/pics/fdasim-4007d8d0bc-400.webp 400w, /pics/fdasim-4007d8d0bc-800.webp 800w, /pics/fdasim-4007d8d0bc-1280.webp 1280w, /pics/fdasim-4007d8d0bc-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAgABABoJaQAAudgRYbJgAD+9NFo94wk6qWw9dgQAAAA) center/cover" src="/2025/04/20/project-superFDA/FDAsim.png" alt="Simulation Results Showing Excellent Stability Margins" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-4">FIG. 4</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">SIMULATION</span></span> <span class="fig-cap">Simulation Results Showing Excellent Stability Margins</span></figcaption></figure>
+
+<h3 id="Four-Selectable-Feedback-Architectures"><a href="#Four-Selectable-Feedback-Architectures" class="headerlink" title="Four Selectable Feedback Architectures"></a>Four Selectable Feedback Architectures</h3><p>To facilitate debugging and experimentation, I incorporated two relays that allow free selection among feedback configurations:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Mode</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Open Loop</strong></td>
+<td>Only MOSFET bias compensation active</td>
+</tr>
+<tr>
+<td><strong>Small Loop Only</strong></td>
+<td>Each single-ended power module feeds back locally</td>
+</tr>
+<tr>
+<td><strong>Large Loop Only</strong></td>
+<td>Power outputs cross-feedback to the differential input stage</td>
+</tr>
+<tr>
+<td><strong>Hybrid Feedback</strong></td>
+<td>Both small-loop local feedback and large-loop common-mode feedback active</td>
+</tr>
+</tbody></table>
+<h3 id="Optional-Ultra-Low-Noise-JFET-Input-Stage"><a href="#Optional-Ultra-Low-Noise-JFET-Input-Stage" class="headerlink" title="Optional Ultra-Low-Noise JFET Input Stage"></a>Optional Ultra-Low-Noise JFET Input Stage</h3><p>Taking the design even further, I added an optional input stage based on the <strong>JFE2140</strong> ultra-low-noise JFET, also selectable via relay.</p>
+<p>This gives the board a total of <strong>eight hardware-selectable sound profiles</strong>!</p>
+<hr>
+<h2 id="Design-Features"><a href="#Design-Features" class="headerlink" title="Design Features"></a>Design Features</h2><p>The PCB includes several thoughtful engineering touches:</p>
+<ul>
+<li><strong>XT90 2+2 Terminals</strong>: Thanks to the excellent phase and gain margins, remote feedback lines can be connected directly from the speaker terminals to further reduce distortion</li>
+<li><strong>TPS7A39 Ultra-High PSRR Dual LDO</strong>: Powers the op-amps with exceptional power supply rejection</li>
+<li><strong>BCM846&#x2F;856 Matched Transistor Pairs</strong>: Ensures precise matching in critical differential stages</li>
+<li><strong>IRFP240&#x2F;9240 Power MOSFETs</strong>: Affordable and reliable workhorses</li>
+<li><strong>Output Protection Relay &amp; Common-Mode Choke</strong>: Filters out the last traces of noise</li>
+<li><strong>Generous Capacitor Footprints</strong>: Reserved space for audiophile-grade capacitors—I personally favor ELNA&#39;s Cerafine and Silmic II series!</li>
+</ul>
+<hr>
+<h2 id="PCB-Evolution"><a href="#PCB-Evolution" class="headerlink" title="PCB Evolution"></a>PCB Evolution</h2><h3 id="Version-1-0-The-First-Attempt"><a href="#Version-1-0-The-First-Attempt" class="headerlink" title="Version 1.0: The First Attempt"></a>Version 1.0: The First Attempt</h3><p>My initial layout measured a hefty <strong>20×10cm</strong>—functional, but not compact enough for my standards.</p>
+<figure class="fig" id="fig-5" data-kind="layout"><img decoding="async" width="1920" height="1059" srcset="/pics/superfda-v1-0-2d-15bf2b0421-400.webp 400w, /pics/superfda-v1-0-2d-15bf2b0421-800.webp 800w, /pics/superfda-v1-0-2d-15bf2b0421-1280.webp 1280w, /pics/superfda-v1-0-2d-15bf2b0421-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAwAgCdASoQAAkABABoJZgCdAEQFJB3UzU7AAD+9JUG9kVdg91ejPBCVfVJJACNLesCdkrCl1HAk4Qbv43XQgKlD5rB/GgAAAA=) center/cover" src="/2025/04/20/project-superFDA/SuperFDA_V1.0_2D.png" alt="Super FDA V1.0 - 2D Layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-5">FIG. 5</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">LAYOUT</span></span> <span class="fig-cap">Super FDA V1.0 - 2D Layout</span></figcaption></figure>
+<figure class="fig" id="fig-6" data-kind="render"><img decoding="async" width="1920" height="1280" srcset="/pics/superfda-v1-0-3d-fb181fbe27-400.webp 400w, /pics/superfda-v1-0-3d-fb181fbe27-800.webp 800w, /pics/superfda-v1-0-3d-fb181fbe27-1280.webp 1280w, /pics/superfda-v1-0-3d-fb181fbe27-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/SuperFDA_V1.0_3D.png" alt="Super FDA V1.0 - 3D Render" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-6">FIG. 6</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">RENDER</span></span> <span class="fig-cap">Super FDA V1.0 - 3D Render</span></figcaption></figure>
+
+<h3 id="Version-2-0-50-Size-Reduction"><a href="#Version-2-0-50-Size-Reduction" class="headerlink" title="Version 2.0: 50% Size Reduction"></a>Version 2.0: 50% Size Reduction</h3><p>After another week of intensive layout work, I managed to compress the board area by <strong>50%</strong>!</p>
+<figure class="fig" id="fig-7" data-kind="layout" style="--fw:646px"><img decoding="async" width="1920" height="2141" srcset="/pics/superfda-v2-0-2d-f68a0ca6ce-400.webp 400w, /pics/superfda-v2-0-2d-f68a0ca6ce-800.webp 800w, /pics/superfda-v2-0-2d-f68a0ca6ce-1280.webp 1280w, /pics/superfda-v2-0-2d-f68a0ca6ce-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAwCdASoQABIAPxFysFAsJqSisAgBgCIJaF2ATKAVFDAA/u5KPoM7JYnVYyTeC4zAMqayE2eRtgI1MQ5HLXOlcNmPY2yQmEi2nMgbQAA=) center/cover" src="/2025/04/20/project-superFDA/SuperFDA_V2.0_2D.png" alt="Super FDA V2.0 - Dramatically Reduced Footprint" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-7">FIG. 7</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">LAYOUT</span></span> <span class="fig-cap">Super FDA V2.0 - Dramatically Reduced Footprint</span></figcaption></figure>
+
+<h3 id="Version-2-2-The-Final-Design"><a href="#Version-2-2-The-Final-Design" class="headerlink" title="Version 2.2: The Final Design"></a>Version 2.2: The Final Design</h3><p>The compact layout made high-power routing challenging. Despite using a 4-layer board, managing two main high-current power rails plus five auxiliary supply rails required significant effort.</p>
+<figure class="fig" id="fig-8" data-kind="layout" style="--fw:704px"><img decoding="async" width="1920" height="1963" srcset="/pics/superfda-v2-2-2d-7dbbb4ba68-400.webp 400w, /pics/superfda-v2-2-2d-7dbbb4ba68-800.webp 800w, /pics/superfda-v2-2-2d-7dbbb4ba68-1280.webp 1280w, /pics/superfda-v2-2-2d-7dbbb4ba68-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoQABAABABoJbACdAYxZvM5A0NlsAD+8aPCpRPJKRrsvPWnK7kjElkI4x490AlmF0Di5owq5zd0EPQK7CnzADvQKrFJfnLUtUuR2XNMPgOzX8JzCze6TW7d0XAAAA==) center/cover" src="/2025/04/20/project-superFDA/SuperFDA_V2.2_2D.png" alt="Super FDA V2.2 - Final 2D Layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-8">FIG. 8</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">LAYOUT</span></span> <span class="fig-cap">Super FDA V2.2 - Final 2D Layout</span></figcaption></figure>
+<figure class="fig" id="fig-9" data-kind="render" style="--fw:715px"><img decoding="async" width="1920" height="1934" srcset="/pics/superfda-v2-2-3d1-354439ddb2-400.webp 400w, /pics/superfda-v2-2-3d1-354439ddb2-800.webp 800w, /pics/superfda-v2-2-3d1-354439ddb2-1280.webp 1280w, /pics/superfda-v2-2-3d1-354439ddb2-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/SuperFDA_V2.2_3D1.png" alt="Super FDA V2.2 - 3D Render Top View" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-9">FIG. 9</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">RENDER</span></span> <span class="fig-cap">Super FDA V2.2 - 3D Render Top View</span></figcaption></figure>
+
+<hr>
+<h2 id="Assembly"><a href="#Assembly" class="headerlink" title="Assembly"></a>Assembly</h2><p>After PCB fabrication, the soldering process yielded beautiful results!</p>
+<figure class="fig" id="fig-10" data-kind="photo"><img decoding="async" width="1920" height="1080" srcset="/pics/soldered-6672e88792-400.webp 400w, /pics/soldered-6672e88792-800.webp 800w, /pics/soldered-6672e88792-1280.webp 1280w, /pics/soldered-6672e88792-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAQAgCdASoQAAkABABoJQBOkCYird/OpH+AAP4AKBf4geCfboS9OtF1J3e7WdLK7pYuq50kIKS14inYH0jSRjzNYnrBL3gA) center/cover" src="/2025/04/20/project-superFDA/Soldered.jpg" alt="Completed Super FDA Board - Component Side" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-10">FIG. 10</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Completed Super FDA Board - Component Side</span></figcaption></figure>
+
+<h3 id="Innovative-MOSFET-Mounting-Solution"><a href="#Innovative-MOSFET-Mounting-Solution" class="headerlink" title="Innovative MOSFET Mounting Solution"></a>Innovative MOSFET Mounting Solution</h3><p>To save space, I folded the MOSFETs onto the back of the PCB—effectively sandwiching them between the PCB and the heatsink. With the heatsink attached, the complete assembly measures just <strong>10×10×5cm</strong> while delivering <strong>200W</strong> of output power!</p>
+<figure class="fig" id="fig-11" data-kind="photo"><img decoding="async" width="1920" height="1081" srcset="/pics/final-35131b1f4d-400.webp 400w, /pics/final-35131b1f4d-800.webp 800w, /pics/final-35131b1f4d-1280.webp 1280w, /pics/final-35131b1f4d-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQAgCdASoQAAkABABoJbACdH8AgoCuTFjfKAAA9rdN362BcAMvljhDuc9D3GcCINNqUJmlyGcS8CgZEBvuULRRsyOB8UEAPdCFfFwaJgZdtQhOUDbEAAAA) center/cover" src="/2025/04/20/project-superFDA/Final.jpg" alt="Final Assembly with Heatsink - Remarkably Compact" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-11">FIG. 11</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Final Assembly with Heatsink - Remarkably Compact</span></figcaption></figure>
+<figure class="fig" id="fig-12" data-kind="render"><img decoding="async" width="1920" height="1440" srcset="/pics/superfda-v2-2-3d2-45715024d0-400.webp 400w, /pics/superfda-v2-2-3d2-45715024d0-800.webp 800w, /pics/superfda-v2-2-3d2-45715024d0-1280.webp 1280w, /pics/superfda-v2-2-3d2-45715024d0-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/SuperFDA_V2.2_3D2.png" alt="3D Render Showing MOSFET Mounting Configuration" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-12">FIG. 12</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">RENDER</span></span> <span class="fig-cap">3D Render Showing MOSFET Mounting Configuration</span></figcaption></figure>
+
+<hr>
+<h2 id="Power-Supply-Development"><a href="#Power-Supply-Development" class="headerlink" title="Power Supply Development"></a>Power Supply Development</h2><p>A compact, high-performance amplifier demands an equally compact, high-performance power supply. Switching power supplies inevitably introduce noise, so I needed to develop an equally compact linear LDO solution.</p>
+<h3 id="First-Approach-Paralleled-TPS7A47-33"><a href="#First-Approach-Paralleled-TPS7A47-33" class="headerlink" title="First Approach: Paralleled TPS7A47&#x2F;33"></a>First Approach: Paralleled TPS7A47&#x2F;33</h3><p>My initial solution paralleled five TPS7A47&#x2F;33 regulators to achieve 5A capacity.</p>
+<figure class="fig" id="fig-13" data-kind="photo"><img decoding="async" width="1366" height="913" srcset="/pics/tps7a-68e281c438-400.webp 400w, /pics/tps7a-68e281c438-800.webp 800w, /pics/tps7a-68e281c438-1366.webp 1366w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAsABABoJbACdAEPdyeyfFxR5AAA/KwM1adC0x42aJ32HvY9d+fOZ4v3HftRen4h+OULxqGn8tMh+NEEmVsqu2QqEcgBFCw9vTMp8kDYJ+iWDS4AAA==) center/cover" src="/2025/04/20/project-superFDA/tps7a.jpg" alt="Paralleled TPS7A Regulators" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-13">FIG. 13</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Paralleled TPS7A Regulators</span></figcaption></figure>
+
+<p>Despite adding balancing resistors, some chips were &quot;slacking off&quot; due to slight output voltage mismatches. I had to add individual trimmer potentiometers to precisely adjust each regulator&#39;s output.</p>
+<h3 id="The-Disaster"><a href="#The-Disaster" class="headerlink" title="The Disaster"></a>The Disaster</h3><p>After painstakingly soldering the board, it failed shortly after power-up! A cold solder joint on a compensation capacitor caused unstable high-frequency oscillation in the feedback loop. The fragile TPS7A47 chips were instantly destroyed by the massive current surge (I had a load connected).</p>
+<h3 id="The-Custom-High-Current-LDO"><a href="#The-Custom-High-Current-LDO" class="headerlink" title="The Custom High-Current LDO"></a>The Custom High-Current LDO</h3><p>With no choice but to start over, I designed a completely custom high-current LDO.</p>
+<figure class="fig" id="fig-14" data-kind="layout" style="--fw:606px"><img decoding="async" width="1920" height="2281" srcset="/pics/ldo-v4-0-2d-722c9ea37c-400.webp 400w, /pics/ldo-v4-0-2d-722c9ea37c-800.webp 800w, /pics/ldo-v4-0-2d-722c9ea37c-1280.webp 1280w, /pics/ldo-v4-0-2d-722c9ea37c-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoQABMAPxFysFAsJqSisAgBgCIJbACdIE1wAATvKK7X+zkAAP7c1pcjr8XtlmCu3ySSKFxlwpzdGxgUjRI3daHp+QA79tXdIPfpMr3HTLeQ+U3Ts4NlDDDBBpa70T4L8HfTzZi1eqQwxA20AAA=) center/cover" src="/2025/04/20/project-superFDA/LDO_V4.0_2D.png" alt="Custom LDO V4.0 - 2D Layout" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-14">FIG. 14</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">LAYOUT</span></span> <span class="fig-cap">Custom LDO V4.0 - 2D Layout</span></figcaption></figure>
+<figure class="fig" id="fig-15" data-kind="render" style="--fw:710px"><img decoding="async" width="1920" height="1946" srcset="/pics/ldo-v4-0-3d-cce884979d-400.webp 400w, /pics/ldo-v4-0-3d-cce884979d-800.webp 800w, /pics/ldo-v4-0-3d-cce884979d-1280.webp 1280w, /pics/ldo-v4-0-3d-cce884979d-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" src="/2025/04/20/project-superFDA/LDO_V4.0_3D.png" alt="Custom LDO V4.0 - 3D Render" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-15">FIG. 15</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">RENDER</span></span> <span class="fig-cap">Custom LDO V4.0 - 3D Render</span></figcaption></figure>
+
+<p>The main challenge was reducing the dropout voltage.</p>
+<p>The clever solution connects the TPS7A47 with an external low-Vth MOSFET in a Darlington-like configuration:</p>
+<figure class="fig" id="fig-16" data-kind="simulation" style="--fw:784px"><img decoding="async" width="1844" height="1694" srcset="/pics/ldosim-0130c96c1f-400.webp 400w, /pics/ldosim-0130c96c1f-1844.webp 1844w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAA8ABABoJQAO0ABk7pW2kAAA/vTUMsPXGv4lyZ2yfCVFVm89ayvH2+O71/Rv9QaZWZhDAAA=) center/cover" src="/2025/04/20/project-superFDA/LDOsim.png" alt="LDO Simulation Results" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-16">FIG. 16</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">SIMULATION</span></span> <span class="fig-cap">LDO Simulation Results</span></figcaption></figure>
+
+<p>In simulation, this architecture reaches <strong>&gt;60dB PSRR</strong> at 20A output with only <strong>2.5V dropout</strong>.</p>
+<figure class="fig" id="fig-17" data-kind="photo" style="--fw:540px"><img decoding="async" width="1920" height="2560" srcset="/pics/ldo-e2cd220042-400.webp 400w, /pics/ldo-e2cd220042-800.webp 800w, /pics/ldo-e2cd220042-1280.webp 1280w, /pics/ldo-e2cd220042-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoQABUAPxFwsFAsJiSisAgBgCIJYwCw8agBHb/VsG0sSytagADv/L+OOp0X/sexj2taWQe4z/k6XW0Fqxf6FVOpYRrUTCYqlNyntCSl6u6Gfv1ZTgOANfkjGB9XO+CZ1M9QMSGm3gn0p6ebJdCf08p0SAA=) center/cover" src="/2025/04/20/project-superFDA/LDO.jpg" alt="Completed Custom LDO Board" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-17">FIG. 17</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Completed Custom LDO Board</span></figcaption></figure>
+
+<hr>
+<h2 id="Final-Assembly-Testing"><a href="#Final-Assembly-Testing" class="headerlink" title="Final Assembly &amp; Testing"></a>Final Assembly &amp; Testing</h2><p>With the power supply complete, I could finally test the full system!</p>
+<figure class="fig" id="fig-18" data-kind="photo"><img decoding="async" width="1920" height="1440" srcset="/pics/testing-ff54cf383e-400.webp 400w, /pics/testing-ff54cf383e-800.webp 800w, /pics/testing-ff54cf383e-1280.webp 1280w, /pics/testing-ff54cf383e-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoQAAwABABoJbAC7AYvXgIaPAAA/uYJbpUU2rmA+mYFrGxs3ibZF1h//LTxKOlkfiTPUzXQyHu9Ij3Fmvyhap9KzDoQ7NB2rg7il7XBQAAAAA==) center/cover" src="/2025/04/20/project-superFDA/Testing.jpg" alt="Complete System Under Test" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-18">FIG. 18</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">PHOTO</span></span> <span class="fig-cap">Complete System Under Test</span></figcaption></figure>
+
+<p>The sound quality is delightful! Each feedback mode and input stage configuration offers a distinct sonic character.</p>
+<h3 id="Test-Conditions"><a href="#Test-Conditions" class="headerlink" title="Test Conditions"></a>Test Conditions</h3><p>The headline numbers are a <strong>1 kHz</strong> tone at <strong>21.5 Vrms</strong> into two <strong>220 Ω</strong> resistors in series (about 426 Ω with the ADC&#39;s 13.6 kΩ input in parallel), about <strong>1 W</strong>. Distortion is taken over 10 Hz to 22.4 kHz.</p>
+<p>Test gear: an E1DA Cosmos ADC, with a Fosi Audio ZD3 DAC as the signal source. Every amplifier measurement below runs the source at <strong>-10dBFS</strong>. The limit is the amplifier&#39;s output swing, not the ADC: 21.5 Vrms is only 2.4 dB below the 80Vpp maximum, and any more drive would clip the amplifier. The ADC, on its 43 Vrms range, sits at about -6dBFS.</p>
+<p>Running the source 10 dB down costs the setup about 10 dB of its own performance. Looped back DAC to ADC with no amplifier in the path, it reads:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Loopback, no amplifier</th>
+<th scope="col">THD</th>
+<th scope="col">THD+N</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Source at -3dBFS</td>
+<td>-132.5dB</td>
+<td>-121.2dB</td>
+</tr>
+<tr>
+<td>Source at -10dBFS</td>
+<td>-127.4dB</td>
+<td>-111.7dB</td>
+</tr>
+</tbody></table>
+<figure class="fig" id="fig-19" data-kind="measured"><img decoding="async" width="2551" height="1400" srcset="/pics/source-3db-ba51594a88-400.webp 400w, /pics/source-3db-ba51594a88-800.webp 800w, /pics/source-3db-ba51594a88-2551.webp 2551w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABABoJZwAAudXmvcQAP7xVRX3jfIrSoWssNLD4Y8eYFrwgAAA) center/cover" src="/2025/04/20/project-superFDA/Source_-3dB.png" alt="Test setup loopback, source at -3dBFS" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-19">FIG. 19</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">Test setup loopback, source at -3dBFS</span></figcaption></figure>
+<figure class="fig" id="fig-20" data-kind="measured"><img decoding="async" width="2553" height="1392" srcset="/pics/source-10db-c2d9dcf4bc-400.webp 400w, /pics/source-10db-c2d9dcf4bc-800.webp 800w, /pics/source-10db-c2d9dcf4bc-2553.webp 2553w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAkABABoJZwAAudoIWfAAP7xVRX3jfIrIifX9eMhMW8P4Z7c6ZsIAAA=) center/cover" src="/2025/04/20/project-superFDA/Source_-10dB.png" alt="Test setup loopback, source at -10dBFS" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-20">FIG. 20</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">Test setup loopback, source at -10dBFS</span></figcaption></figure>
+
+<p>So at -10dBFS a THD reading near -127dB, or THD+N near -112dB, is mostly the setup itself.</p>
+<h3 id="Results"><a href="#Results" class="headerlink" title="Results"></a>Results</h3><p>All four modes, 1 kHz, source at -10dBFS:</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Mode</th>
+<th scope="col">THD</th>
+<th scope="col">THD+N</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Open loop</td>
+<td>-92.8dB</td>
+<td>-91.3dB</td>
+</tr>
+<tr>
+<td>Small loop (VAS loop)</td>
+<td>-123.1dB</td>
+<td>-109.6dB</td>
+</tr>
+<tr>
+<td>Large loop (CMFB loop)</td>
+<td>-129.3dB</td>
+<td>-110.1dB</td>
+</tr>
+<tr>
+<td>Hybrid</td>
+<td>-127.0dB</td>
+<td>-110.1dB</td>
+</tr>
+</tbody></table>
+<p>Here are the four modes with their harmonics and the capture of each one:</p>
+<link rel="stylesheet" href="/css/bench.css?v=c4fa69eb"><script src="/js/bench.js?v=6792f6d7" data-pjax defer></script><section class="pl bn bn--modes bn-fda inst--projects" data-bn="modes" aria-label="Feedback bench"><div class="inst-bar bn-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Feedback bench</span><span class="bn-hint">Switch the loop and see how much distortion is left.</span><span class="inst-status bn-chip">Measured, 1 W, 1 kHz</span></div><div class="bn-body"><div class="bn-side"><div class="bn-picks" role="radiogroup" aria-label="Feedback mode"><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="0" checked><span>Open loop</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="1"><span>Small loop</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="2"><span>Large loop</span></label><label class="bn-pick"><input class="bn-r" type="radio" name="bn-fda" value="3"><span>Hybrid</span></label></div><label class="bn-over"><input class="bn-c" type="checkbox" role="switch"><i class="bn-sw" aria-hidden="true"></i><span>Test setup alone<small>DAC straight into the ADC</small></span></label></div><div class="bn-lcd bn-meter" role="group" aria-label="Harmonic levels, dB relative to the 1 kHz tone"><div class="bn-ytitle">dB relative to the 1 kHz tone</div><div class="bn-scale" aria-hidden="true"><span style="--y:1">-80</span><span style="--y:0.75">-100</span><span style="--y:0.5">-120</span><span style="--y:0.25">-140</span><span style="--y:0">-160</span></div><div class="bn-cols"><div class="bn-col" style="--v0:0.61625;--v1:0.20625;--v2:0.2375;--v3:0.12625;--ref:0.61625;--lb:0.16" data-near="1 2 3"><span class="bn-h"><b>H2</b> <small>2 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-110.7</b><b data-m="1" data-n>-143.5</b><b data-m="2" data-n>-141.0</b><b data-m="3" data-n>-149.9</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">Test setup alone </span>-147.2</span></div><div class="bn-col" style="--v0:0.84;--v1:0.44625;--v2:0.2125;--v3:0.3975;--ref:0.84;--lb:0.28125" data-near="2"><span class="bn-h"><b>H3</b> <small>3 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-92.8</b><b data-m="1" data-n>-124.3</b><b data-m="2" data-n>-143.0</b><b data-m="3" data-n>-128.2</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">Test setup alone </span>-137.5</span></div><div class="bn-col" style="--v0:0.34875;--v1:0.18;--v2:0.2225;--v3:0.16;--ref:0.34875;--lb:0.17125" data-near="1 2 3"><span class="bn-h"><b>H4</b> <small>4 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-132.1</b><b data-m="1" data-n>-145.6</b><b data-m="2" data-n>-142.2</b><b data-m="3" data-n>-147.2</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">Test setup alone </span>-146.3</span></div><div class="bn-col" style="--v0:0.48125;--v1:0.27625;--v2:0.18125;--v3:0.19875;--ref:0.48125;--lb:0.3525" data-near="1 2 3"><span class="bn-h"><b>H5</b> <small>5 kHz</small></span><div class="bn-well"><i class="bn-ref" aria-hidden="true"></i><i class="bn-fill" aria-hidden="true"></i><i class="bn-tick bn-lb" aria-hidden="true"></i><span class="bn-val"><b data-m="0" data-n>-121.5</b><b data-m="1" data-n>-137.9</b><b data-m="2" data-n>-145.5</b><b data-m="3" data-n>-144.1</b></span></div><span class="bn-h bn-lb"><span class="bn-sr">Test setup alone </span>-131.8</span></div></div></div><div class="bn-info"><dl class="inst-readouts bn-ros"><div class="bn-ro"><dt>THD</dt><dd><span class="ro-num" data-m="0" data-n>-92.8</span><span class="ro-num" data-m="1" data-n>-123.1</span><span class="ro-num" data-m="2" data-n>-129.3</span><span class="ro-num" data-m="3" data-n>-127.0</span> <span class="ro-unit">dB</span></dd><dd class="bn-sub"><span data-m="0">the reference</span><span data-m="1">30.3 dB below open loop</span><span data-m="2">36.5 dB below open loop</span><span data-m="3">34.2 dB below open loop</span></dd><dd class="bn-sub bn-lb"><i aria-hidden="true"></i>Test setup alone -127.4</dd></div><div class="bn-ro"><dt>THD+N</dt><dd><span class="ro-num" data-m="0" data-n>-91.3</span><span class="ro-num" data-m="1" data-n>-109.6</span><span class="ro-num" data-m="2" data-n>-110.1</span><span class="ro-num" data-m="3" data-n>-110.1</span> <span class="ro-unit">dB</span></dd><dd class="bn-sub"><span data-m="0">the reference</span><span data-m="1">18.3 dB below open loop</span><span data-m="2">18.8 dB below open loop</span><span data-m="3">18.8 dB below open loop</span></dd><dd class="bn-sub bn-lb"><i aria-hidden="true"></i>Test setup alone -111.7</dd></div></dl><div class="bn-notes"><p data-m="0">Only the MOSFET bias compensation is working. H3 is real distortion from the power stage.</p><p data-m="1">Each power module feeds back on itself. H3 drops by 31.5 dB and still stands clear of the noise.</p><p data-m="2">The outputs feed back to the input stage. No harmonic stands above the noise: the reading is at the limit of the test setup.</p><p data-m="3">Both loops are closed. Only H3 stands above the noise.</p></div></div></div><p class="bn-key" aria-hidden="true"><span><i class="k-solid"></i>clear of the noise</span><span><i class="k-near"></i>less than 3 dB above the noise around it</span><span><i class="k-ref"></i>Open loop</span><span class="bn-lb"><i class="k-lb"></i>Test setup alone</span></p><div class="bn-shots"><figure class="bn-shot" data-m="0"><figcaption><span>FFT capture · Open loop</span><a href="/2025/04/20/project-superFDA/open-loop-10dbFS.jpg" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="Open loop: THD -92.8 dB, THD+N -91.3 dB">Full size <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2312/1219"><img width="2334" height="1280" srcset="/pics/open-loop-10dbfs-1e7dab78fd-400.webp 400w, /pics/open-loop-10dbfs-1e7dab78fd-800.webp 800w, /pics/open-loop-10dbfs-1e7dab78fd-1280.webp 1280w, /pics/open-loop-10dbfs-1e7dab78fd-1920.webp 1920w, /pics/open-loop-10dbfs-1e7dab78fd-2334.webp 2334w" sizes="(max-width: 768px) 101vw, 808px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/open-loop-10dbFS.jpg" alt="FFT capture, Open loop: THD -92.8 dB, THD+N -91.3 dB" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABABoJZwAAudvCfHSZAAA/vFVFeDZBPks+TF0Gkl4c8w4AA==) center/cover;width:100.9516%;height:105.0041%;left:-0.5623%;top:-4.1838%" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="bn-shot" data-m="1"><figcaption><span>FFT capture · Small loop</span><a href="/2025/04/20/project-superFDA/vas-loop-10dbFS.jpg" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="Small loop: THD -123.1 dB, THD+N -109.6 dB">Full size <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2311/1219"><img width="2331" height="1280" srcset="/pics/vas-loop-10dbfs-28005bef10-400.webp 400w, /pics/vas-loop-10dbfs-28005bef10-800.webp 800w, /pics/vas-loop-10dbfs-28005bef10-1280.webp 1280w, /pics/vas-loop-10dbfs-28005bef10-1920.webp 1920w, /pics/vas-loop-10dbfs-28005bef10-2331.webp 2331w" sizes="(max-width: 768px) 101vw, 807px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/vas-loop-10dbFS.jpg" alt="FFT capture, Small loop: THD -123.1 dB, THD+N -109.6 dB" style="background:url(data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAkABABoJZwAAudZ+svgAP7xVRX3jfVlG04t5O6BH9wgAAA=) center/cover;width:100.8654%;height:105.0041%;left:-0.6058%;top:-4.2658%" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="bn-shot" data-m="2"><figcaption><span>FFT capture · Large loop</span><a href="/2025/04/20/project-superFDA/cmfb-loop-10dbFS.jpg" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="Large loop: THD -129.3 dB, THD+N -110.1 dB">Full size <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2312/1219"><img width="2336" height="1280" srcset="/pics/cmfb-loop-10dbfs-d016513f73-400.webp 400w, /pics/cmfb-loop-10dbfs-d016513f73-800.webp 800w, /pics/cmfb-loop-10dbfs-d016513f73-1280.webp 1280w, /pics/cmfb-loop-10dbfs-d016513f73-1920.webp 1920w, /pics/cmfb-loop-10dbfs-d016513f73-2336.webp 2336w" sizes="(max-width: 768px) 101vw, 808px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/cmfb-loop-10dbFS.jpg" alt="FFT capture, Large loop: THD -129.3 dB, THD+N -110.1 dB" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABABoJZwAAudLMR0AAP7xVRX3jfVlHHS8Ymrg55E5wsHhwAAA) center/cover;width:101.0381%;height:105.0041%;left:-0.6488%;top:-4.1017%" loading="lazy" decoding="async" draggable="false"></div></figure><figure class="bn-shot" data-m="3"><figcaption><span>FFT capture · Hybrid</span><a href="/2025/04/20/project-superFDA/hybrid-loop-10dbFS.png" target="_blank" rel="noopener" data-fancybox="bench-bn-fda" data-caption="Hybrid: THD -127.0 dB, THD+N -110.1 dB">Full size <span aria-hidden="true">&#8599;</span></a></figcaption><div class="bn-crop" style="aspect-ratio:2522/1330"><img width="2554" height="1389" srcset="/pics/hybrid-loop-10dbfs-2b6563c808-400.webp 400w, /pics/hybrid-loop-10dbfs-2b6563c808-800.webp 800w, /pics/hybrid-loop-10dbfs-2b6563c808-2554.webp 2554w" sizes="(max-width: 768px) 101vw, 810px" class="no-lightbox bn-img" data-bench src="/2025/04/20/project-superFDA/hybrid-loop-10dbFS.png" alt="FFT capture, Hybrid: THD -127.0 dB, THD+N -110.1 dB" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAkABABoJZwAAudWnWOAAP7xVRX3jbk79MOiwIQF5Axdmo8gqOBAAAA=) center/cover;width:101.2688%;height:104.4361%;left:-0.6344%;top:-4.0602%" loading="lazy" decoding="async" draggable="false"></div></figure></div><div class="bn-foot"><p>Levels as printed by Multitone in the captures. Source at -10 dBFS, 10 Hz to 22.4 kHz. THD counts more harmonics than the four shown. The test setup alone is a comparison, not a floor: its H5 reads higher than the amplifier&#39;s in large loop mode.</p><details class="bn-table"><summary>All values as a table</summary><table><thead><tr><th scope="col">Mode (dB)</th><th scope="col">THD</th><th scope="col">THD+N</th><th scope="col">H2</th><th scope="col">H3</th><th scope="col">H4</th><th scope="col">H5</th></tr></thead><tbody><tr><th scope="row">Open loop</th><td>-92.8</td><td>-91.3</td><td>-110.7</td><td>-92.8</td><td>-132.1</td><td>-121.5</td></tr><tr><th scope="row">Small loop</th><td>-123.1</td><td>-109.6</td><td>-143.5</td><td>-124.3</td><td>-145.6</td><td>-137.9</td></tr><tr><th scope="row">Large loop</th><td>-129.3</td><td>-110.1</td><td>-141.0</td><td>-143.0</td><td>-142.2</td><td>-145.5</td></tr><tr><th scope="row">Hybrid</th><td>-127.0</td><td>-110.1</td><td>-149.9</td><td>-128.2</td><td>-147.2</td><td>-144.1</td></tr><tr><th scope="row">Test setup alone</th><td>-127.4</td><td>-111.7</td><td>-147.2</td><td>-137.5</td><td>-146.3</td><td>-131.8</td></tr></tbody></table></details></div><p class="bn-sr" data-live role="status"></p></section>
+
+<h3 id="Open-Loop-Mode"><a href="#Open-Loop-Mode" class="headerlink" title="Open Loop Mode"></a>Open Loop Mode</h3><p>Even in open loop, the amplifier measures <strong>-92.8dB THD</strong> and -91.3dB THD+N. The FFT reveals the rich third-harmonic content naturally produced by the MOSFET power stage—this mode offers the most natural, organic sound character. <em>Personally, my favorite mode!</em></p>
+<figure class="fig" id="fig-21" data-kind="measured"><img decoding="async" width="2334" height="1280" srcset="/pics/open-loop-10dbfs-1e7dab78fd-400.webp 400w, /pics/open-loop-10dbfs-1e7dab78fd-800.webp 800w, /pics/open-loop-10dbfs-1e7dab78fd-1280.webp 1280w, /pics/open-loop-10dbfs-1e7dab78fd-1920.webp 1920w, /pics/open-loop-10dbfs-1e7dab78fd-2334.webp 2334w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoQAAkABABoJZwAAudvCfHSZAAA/vFVFeDZBPks+TF0Gkl4c8w4AA==) center/cover" src="/2025/04/20/project-superFDA/open-loop-10dbFS.jpg" alt="Open Loop Mode - third harmonic at -92.8dB" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-21">FIG. 21</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">Open Loop Mode - third harmonic at -92.8dB</span></figcaption></figure>
+
+<h3 id="Small-Loop-Feedback-Mode"><a href="#Small-Loop-Feedback-Mode" class="headerlink" title="Small Loop Feedback Mode"></a>Small Loop Feedback Mode</h3><p>With only the local loop closed, THD drops to <strong>-123.1dB</strong> and THD+N to -109.6dB. The third harmonic, at -124.3dB, still stands clear of the noise floor.</p>
+<figure class="fig" id="fig-22" data-kind="measured"><img decoding="async" width="2331" height="1280" srcset="/pics/vas-loop-10dbfs-28005bef10-400.webp 400w, /pics/vas-loop-10dbfs-28005bef10-800.webp 800w, /pics/vas-loop-10dbfs-28005bef10-1280.webp 1280w, /pics/vas-loop-10dbfs-28005bef10-1920.webp 1920w, /pics/vas-loop-10dbfs-28005bef10-2331.webp 2331w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQAAkABABoJZwAAudZ+svgAP7xVRX3jfVlG04t5O6BH9wgAAA=) center/cover" src="/2025/04/20/project-superFDA/vas-loop-10dbFS.jpg" alt="Small Loop (VAS loop) Mode: -123.1dB THD" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-22">FIG. 22</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">Small Loop (VAS loop) Mode: -123.1dB THD</span></figcaption></figure>
+
+<h3 id="Large-Loop-Differential-Feedback-Mode"><a href="#Large-Loop-Differential-Feedback-Mode" class="headerlink" title="Large Loop Differential Feedback Mode"></a>Large Loop Differential Feedback Mode</h3><p>This mode gives the lowest THD of the four: <strong>-129.3dB</strong>, with -110.1dB THD+N. No harmonic stands above the noise floor, and the reading is at the residual of the test setup. IMD also improves by a substantial <strong>10dB</strong> over small loop mode; that comparison comes from an earlier measurement whose capture is not shown here.</p>
+<figure class="fig" id="fig-23" data-kind="measured"><img decoding="async" width="2336" height="1280" srcset="/pics/cmfb-loop-10dbfs-d016513f73-400.webp 400w, /pics/cmfb-loop-10dbfs-d016513f73-800.webp 800w, /pics/cmfb-loop-10dbfs-d016513f73-1280.webp 1280w, /pics/cmfb-loop-10dbfs-d016513f73-1920.webp 1920w, /pics/cmfb-loop-10dbfs-d016513f73-2336.webp 2336w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAkABABoJZwAAudLMR0AAP7xVRX3jfVlHHS8Ymrg55E5wsHhwAAA) center/cover" src="/2025/04/20/project-superFDA/cmfb-loop-10dbFS.jpg" alt="Large Loop (CMFB loop) Mode: -129.3dB THD" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-23">FIG. 23</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">Large Loop (CMFB loop) Mode: -129.3dB THD</span></figcaption></figure>
+
+<h3 id="Hybrid-Feedback-Mode"><a href="#Hybrid-Feedback-Mode" class="headerlink" title="Hybrid Feedback Mode"></a>Hybrid Feedback Mode</h3><p>With both loops active the amplifier measures <strong>-127.0dB THD</strong> and -110.1dB THD+N. Only the third harmonic, at -128.2dB, stands above the noise floor. With the large loop closed, this mode keeps the IMD improvement as well.</p>
+<figure class="fig" id="fig-24" data-kind="measured"><img decoding="async" width="2554" height="1389" srcset="/pics/hybrid-loop-10dbfs-2b6563c808-400.webp 400w, /pics/hybrid-loop-10dbfs-2b6563c808-800.webp 800w, /pics/hybrid-loop-10dbfs-2b6563c808-2554.webp 2554w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAkABABoJZwAAudWnWOAAP7xVRX3jbk79MOiwIQF5Axdmo8gqOBAAAA=) center/cover" src="/2025/04/20/project-superFDA/hybrid-loop-10dbFS.png" alt="Hybrid Mode: -127.0dB THD" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-24">FIG. 24</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">Hybrid Mode: -127.0dB THD</span></figcaption></figure>
+
+<h3 id="Estimates"><a href="#Estimates" class="headerlink" title="Estimates"></a>Estimates</h3><p>The closed-loop readings are limited by the test setup, so here is what I estimate beyond them. None of this has been measured.</p>
+<ul>
+<li><strong>THD+N of the amplifier alone: between about -110 and -115dB.</strong> In large loop and hybrid mode the reading (-110.1dB) is within 2 dB of the loopback at the same level (-111.7dB), so much of it is the source. Subtracting the loopback&#39;s power from the reading leaves about -115dB, but that is the optimistic end. An error of ±0.3 dB on each reading moves the result between -113.8 and -117.3dB, and if the test setup contributed less during the amplifier measurement than in the loopback, the true figure lies between -110 and -115dB.</li>
+<li><strong>A cleaner source would change the reading little.</strong> With the source as clean as the -3dBFS loopback (-121.2dB), an amplifier at -115dB would still read about -114dB. The amplifier cannot be driven harder to gain margin either: it is already 2.4 dB from its maximum swing.</li>
+<li><strong>THD in large loop mode: at or below what the setup resolves.</strong> No harmonic stands above the noise floor, and the -129.3dB reading is already below the loopback&#39;s -127.4dB at the same level. With a cleaner source I would expect a reading near -130dB; the setup itself stops at -132.5dB.</li>
+</ul>
+<p>The open-loop figure is different: its third harmonic is real distortion well above the noise floor, so it is the amplifier&#39;s own.</p>
+<h3 id="Additional-Measurements"><a href="#Additional-Measurements" class="headerlink" title="Additional Measurements"></a>Additional Measurements</h3><p>All measurements at -10dBFS source level. I did not note the feedback mode for these three; it was most likely hybrid:</p>
+<p><strong>60Hz Single Tone:</strong></p>
+<figure class="fig" id="fig-25" data-kind="measured"><img decoding="async" width="2534" height="1291" srcset="/pics/100-a46428e520-400.webp 400w, /pics/100-a46428e520-800.webp 800w, /pics/100-a46428e520-2534.webp 2534w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAgABABoJZwAAueGV0wgAP70fs/D5/vHf3GB1mtptsr/70HmOAAA) center/cover" src="/2025/04/20/project-superFDA/100.png" alt="60Hz Single Tone Analysis" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-25">FIG. 25</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">60Hz Single Tone Analysis</span></figcaption></figure>
+
+<p><strong>10kHz Single Tone:</strong></p>
+<figure class="fig" id="fig-26" data-kind="measured"><img decoding="async" width="2535" height="1347" srcset="/pics/10k-0472c18428-400.webp 400w, /pics/10k-0472c18428-800.webp 800w, /pics/10k-0472c18428-2535.webp 2535w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAkABABoJZwAAudujM+VAAD+7y9EVXU3Cacv18Nrw3FwyfDngmEAAAA=) center/cover" src="/2025/04/20/project-superFDA/10k.png" alt="10kHz Single Tone Analysis" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-26">FIG. 26</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">10kHz Single Tone Analysis</span></figcaption></figure>
+
+<p><strong>SMPTE IMD (Dual Tone):</strong></p>
+<figure class="fig" id="fig-27" data-kind="measured"><img decoding="async" width="2544" height="1383" srcset="/pics/imd-bb95c1caeb-400.webp 400w, /pics/imd-bb95c1caeb-800.webp 800w, /pics/imd-bb95c1caeb-2544.webp 2544w" sizes="(max-width: 768px) 100vw, 800px" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAkABABoJZwAAudoPmcRAAD+7y79gmCI4rdezMar0zjVEBgKheAAAAA=) center/cover" src="/2025/04/20/project-superFDA/imd.png" alt="SMPTE IMD Measurement" loading='lazy'><figcaption><span class="fig-tag"><a class="fig-no" href="#fig-27">FIG. 27</a> <span class="fig-dot" aria-hidden="true">·</span> <span class="fig-kind">MEASURED</span></span> <span class="fig-cap">SMPTE IMD Measurement</span></figcaption></figure>
+
+<hr>
+<h2 id="Specifications-Summary"><a href="#Specifications-Summary" class="headerlink" title="Specifications Summary"></a>Specifications Summary</h2><table>
+<thead>
+<tr>
+<th scope="col">Parameter</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Output Power</td>
+<td>200W</td>
+</tr>
+<tr>
+<td>Supply Voltage</td>
+<td>±24V</td>
+</tr>
+<tr>
+<td>Maximum Output Swing</td>
+<td>80Vpp (differential)</td>
+</tr>
+<tr>
+<td>THD</td>
+<td>-129dB (large loop; 1 W resistive, 1 kHz; source at -10dBFS)</td>
+</tr>
+<tr>
+<td>THD+N</td>
+<td>-110dB (large loop and hybrid; 1 W resistive, 1 kHz; source at -10dBFS)</td>
+</tr>
+<tr>
+<td>Estimate, amplifier alone</td>
+<td>-110 to -115dB THD+N (not measured)</td>
+</tr>
+<tr>
+<td>Open-Loop THD</td>
+<td>-92.8dB (source at -10dBFS)</td>
+</tr>
+<tr>
+<td>Feedback Modes</td>
+<td>4 selectable</td>
+</tr>
+<tr>
+<td>Input Stages</td>
+<td>2 selectable (JFET@JFE2140&#x2F;BJT@opa1633)</td>
+</tr>
+<tr>
+<td>Dimensions</td>
+<td>10×10×5 cm</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="Future-Plans"><a href="#Future-Plans" class="headerlink" title="Future Plans"></a>Future Plans</h2><ol>
+<li><strong>CNC Enclosure</strong>: Design a proper aluminum chassis for the complete system</li>
+<li><strong>Cleaner Test Source</strong>: Repeat the measurements with a lower-residual source to separate the amplifier from the test setup</li>
+<li><strong>Commercialization</strong>: Continue selling kits and assembled units to the audiophile community</li>
+</ol>
+<hr>
+<h2 id="Resources"><a href="#Resources" class="headerlink" title="Resources"></a>Resources</h2><ul>
+<li><strong>Schematic</strong>: Available on request</li>
+<li><strong>PCB Files</strong>: Contact for licensing information</li>
+<li><strong>Purchase</strong>: DM me on Bilibili for kit or assembled unit pricing</li>
+</ul>
+<hr>
+<p><em>Have questions about this project? Feel free to reach out via the <a href="/contact/">Contact</a> page or my <a target="_blank" rel="noopener" href="https://space.bilibili.com/490557212/">Bilibili channel</a>.</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="https://peijie.dev">Peijie Liu</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="https://peijie.dev/2025/04/20/project-superFDA/">https://peijie.dev/2025/04/20/project-superFDA/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles on this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise stated.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Audio-Electronics/">Audio Electronics</a><a class="post-meta__tags" href="/tags/PCB-Design/">PCB Design</a><a class="post-meta__tags" href="/tags/Analog-Design/">Analog Design</a><a class="post-meta__tags" href="/tags/Hi-Fi/">Hi-Fi</a></div></div><nav class="pl nx inst--projects" aria-label="More builds"><div class="nx-card"><div class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Next channel</span><span class="inst-status">On the robot</span><span class="inst-model nx-ch"><span>CH3</span><span aria-hidden="true">&rarr;</span><b>CH4</b></span></div><div class="nx-body"><span class="nx-screen"><img width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="(max-width: 768px) 100vw, 380px" src="&#x2F;2026&#x2F;04&#x2F;05&#x2F;project-usb-can-uart&#x2F;usb2can-3dv3.png" alt="" loading="lazy" decoding="async"></span><div class="nx-info"><p class="nx-name"><a href="/2026/04/05/project-usb-can-uart/">USB to CAN &#x2F; UART Hub</a></p><p class="nx-tag">5 × 5 cm USB hub giving a Linux robot 4 CAN and 3 UART ports, each bound to the computer by its hardware ID.</p><dl class="inst-readouts"><div style="--i:0"><dt>Channels</dt><dd><span class="ro-num is-xlong">4 CAN + 3 UART</span></dd></div><div style="--i:1"><dt>Board size</dt><dd><span class="ro-num is-long">5 × 5 cm</span></dd></div></dl><span class="nx-go" aria-hidden="true">Open the write-up <span>&rarr;</span></span></div></div><div class="nx-scope" aria-hidden="true"><svg viewBox="0 0 600 44" preserveAspectRatio="none"><path class="nx-from inst--projects" d="M0.0 22.0L1.2 20.9L2.3 19.8L3.5 18.7L4.6 17.7L5.8 16.7L7.0 15.7L8.1 14.8L9.3 13.9L10.4 13.2L11.6 12.5L12.8 11.9L13.9 11.3L15.1 10.9L16.2 10.6L17.4 10.4L18.6 10.2L19.7 10.2L20.9 10.3L22.0 10.5L23.2 10.8L24.4 11.2L25.5 11.7L26.7 12.3L27.8 12.9L29.0 13.7L30.2 14.5L31.3 15.4L32.5 16.3L33.6 17.3L34.8 18.4L36.0 19.4L37.1 20.5L38.3 21.6L39.4 22.7L40.6 23.8L41.8 24.9L42.9 26.0L44.1 27.0L45.2 28.0L46.4 28.9L47.6 29.8L48.7 30.6L49.9 31.3L51.0 31.9L52.2 32.5L53.4 33.0L54.5 33.3L55.7 33.6L56.8 33.7L58.0 33.8L59.2 33.7L60.3 33.6L61.5 33.3L62.6 33.0L63.8 32.5L65.0 31.9L66.1 31.3L67.3 30.6L68.4 29.8L69.6 28.9L70.8 28.0L71.9 27.0L73.1 26.0L74.2 24.9L75.4 23.8L76.6 22.7L77.7 21.6L78.9 20.5L80.0 19.4L81.2 18.4L82.4 17.3L83.5 16.3L84.7 15.4L85.8 14.5L87.0 13.7L88.2 12.9L89.3 12.3L90.5 11.7L91.6 11.2L92.8 10.8L94.0 10.5L95.1 10.3L96.3 10.2L97.4 10.2L98.6 10.4L99.8 10.6L100.9 10.9L102.1 11.3L103.2 11.9L104.4 12.5L105.6 13.2L106.7 13.9L107.9 14.8L109.0 15.7L110.2 16.7L111.4 17.7L112.5 18.7L113.7 19.8L114.8 20.9L116.0 22.0L117.2 23.1L118.3 24.2L119.5 25.3L120.6 26.3L121.8 27.3L123.0 28.3L124.1 29.2L125.3 30.1L126.4 30.8L127.6 31.5L128.8 32.1L129.9 32.7L131.1 33.1L132.2 33.4L133.4 33.6L134.6 33.8L135.7 33.8L136.9 33.7L138.0 33.5L139.2 33.2L140.4 32.8L141.5 32.3L142.7 31.7L143.8 31.1L145.0 30.3L146.2 29.5L147.3 28.6L148.5 27.7L149.6 26.7L150.8 25.6L152.0 24.6L153.1 23.5L154.3 22.4L155.4 21.3L156.6 20.2L157.8 19.1L158.9 18.0L160.1 17.0L161.2 16.0L162.4 15.1L163.6 14.2L164.7 13.4L165.9 12.7L167.0 12.1L168.2 11.5L169.4 11.0L170.5 10.7L171.7 10.4L172.8 10.3L174.0 10.2L175.2 10.3L176.3 10.4L177.5 10.7L178.6 11.0L179.8 11.5L181.0 12.1L182.1 12.7L183.3 13.4L184.4 14.2L185.6 15.1L186.8 16.0L187.9 17.0L189.1 18.0L190.2 19.1L191.4 20.2L192.6 21.3L193.7 22.4L194.9 23.5L196.0 24.6L197.2 25.6L198.4 26.7L199.5 27.7L200.7 28.6L201.8 29.5L203.0 30.3L204.2 31.1L205.3 31.7L206.5 32.3L207.6 32.8L208.8 33.2L210.0 33.5L211.1 33.7L212.3 33.8L213.4 33.8L214.6 33.6L215.8 33.4L216.9 33.1L218.1 32.7L219.2 32.1L220.4 31.5L221.6 30.8L222.7 30.1L223.9 29.2L225.0 28.3L226.2 27.3L227.4 26.3L228.5 25.3L229.7 24.2L230.8 23.1L232.0 22.0"/><path class="nx-from inst--projects is-b" d="M0.0 22.0L1.2 23.1L2.3 24.2L3.5 25.3L4.6 26.3L5.8 27.3L7.0 28.3L8.1 29.2L9.3 30.1L10.4 30.8L11.6 31.5L12.8 32.1L13.9 32.7L15.1 33.1L16.2 33.4L17.4 33.6L18.6 33.8L19.7 33.8L20.9 33.7L22.0 33.5L23.2 33.2L24.4 32.8L25.5 32.3L26.7 31.7L27.8 31.1L29.0 30.3L30.2 29.5L31.3 28.6L32.5 27.7L33.6 26.7L34.8 25.6L36.0 24.6L37.1 23.5L38.3 22.4L39.4 21.3L40.6 20.2L41.8 19.1L42.9 18.0L44.1 17.0L45.2 16.0L46.4 15.1L47.6 14.2L48.7 13.4L49.9 12.7L51.0 12.1L52.2 11.5L53.4 11.0L54.5 10.7L55.7 10.4L56.8 10.3L58.0 10.2L59.2 10.3L60.3 10.4L61.5 10.7L62.6 11.0L63.8 11.5L65.0 12.1L66.1 12.7L67.3 13.4L68.4 14.2L69.6 15.1L70.8 16.0L71.9 17.0L73.1 18.0L74.2 19.1L75.4 20.2L76.6 21.3L77.7 22.4L78.9 23.5L80.0 24.6L81.2 25.6L82.4 26.7L83.5 27.7L84.7 28.6L85.8 29.5L87.0 30.3L88.2 31.1L89.3 31.7L90.5 32.3L91.6 32.8L92.8 33.2L94.0 33.5L95.1 33.7L96.3 33.8L97.4 33.8L98.6 33.6L99.8 33.4L100.9 33.1L102.1 32.7L103.2 32.1L104.4 31.5L105.6 30.8L106.7 30.1L107.9 29.2L109.0 28.3L110.2 27.3L111.4 26.3L112.5 25.3L113.7 24.2L114.8 23.1L116.0 22.0L117.2 20.9L118.3 19.8L119.5 18.7L120.6 17.7L121.8 16.7L123.0 15.7L124.1 14.8L125.3 13.9L126.4 13.2L127.6 12.5L128.8 11.9L129.9 11.3L131.1 10.9L132.2 10.6L133.4 10.4L134.6 10.2L135.7 10.2L136.9 10.3L138.0 10.5L139.2 10.8L140.4 11.2L141.5 11.7L142.7 12.3L143.8 12.9L145.0 13.7L146.2 14.5L147.3 15.4L148.5 16.3L149.6 17.3L150.8 18.4L152.0 19.4L153.1 20.5L154.3 21.6L155.4 22.7L156.6 23.8L157.8 24.9L158.9 26.0L160.1 27.0L161.2 28.0L162.4 28.9L163.6 29.8L164.7 30.6L165.9 31.3L167.0 31.9L168.2 32.5L169.4 33.0L170.5 33.3L171.7 33.6L172.8 33.7L174.0 33.8L175.2 33.7L176.3 33.6L177.5 33.3L178.6 33.0L179.8 32.5L181.0 31.9L182.1 31.3L183.3 30.6L184.4 29.8L185.6 28.9L186.8 28.0L187.9 27.0L189.1 26.0L190.2 24.9L191.4 23.8L192.6 22.7L193.7 21.6L194.9 20.5L196.0 19.4L197.2 18.4L198.4 17.3L199.5 16.3L200.7 15.4L201.8 14.5L203.0 13.7L204.2 12.9L205.3 12.3L206.5 11.7L207.6 11.2L208.8 10.8L210.0 10.5L211.1 10.3L212.3 10.2L213.4 10.2L214.6 10.4L215.8 10.6L216.9 10.9L218.1 11.3L219.2 11.9L220.4 12.5L221.6 13.2L222.7 13.9L223.9 14.8L225.0 15.7L226.2 16.7L227.4 17.7L228.5 18.7L229.7 19.8L230.8 20.9L232.0 22.0"/><path class="nx-to" d="M240.0 10.6L256.2 10.6L258.0 20.1L272.4 20.1L274.2 10.6L436.2 10.6L438.0 20.1L452.4 20.1L454.2 10.6L468.6 10.6L470.4 20.1L484.8 20.1L486.6 10.6L501.0 10.6L502.8 20.1L533.4 20.1L535.2 10.6L549.6 10.6L551.4 20.1L565.8 20.1L567.6 10.6L582.0 10.6L583.8 20.1L600.0 20.1"/><path class="nx-to is-b" d="M240.0 33.4L256.2 33.4L258.0 23.9L272.4 23.9L274.2 33.4L436.2 33.4L438.0 23.9L452.4 23.9L454.2 33.4L468.6 33.4L470.4 23.9L484.8 23.9L486.6 33.4L501.0 33.4L502.8 23.9L533.4 23.9L535.2 33.4L549.6 33.4L551.4 23.9L565.8 23.9L567.6 33.4L582.0 33.4L583.8 23.9L600.0 23.9"/></svg><span class="nx-demo">Demo trace</span></div></div><div class="nx-foot"><a class="nx-prev inst--projects" href="/2026/03/16/project-hitl/"><span aria-hidden="true">&larr;</span><span class="nx-prev-ch">CH2</span><span class="nx-prev-n"><span class="nx-sr">Previous: </span>HITL SAM Board Tester</span></a><a class="nx-ask" href="/contact/#internship"><span class="inst-led" aria-hidden="true"></span><span class="nx-ask-t">Seeking Summer - Fall 2027 hardware design internships</span><span class="nx-ask-go">Open a channel <span aria-hidden="true">&rarr;</span></span></a></div></nav><div class="pl relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>Related Articles</span></div><div class="rel-list"><a class="rel inst--projects" href="/2026/01/15/project-uChimera/" title="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices"><span class="rel-screen"><img width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2026&#x2F;01&#x2F;15&#x2F;project-uChimera&#x2F;chimera_flyer.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Project</span><span class="inst-model">Jan 2026</span></span><span class="rel-name">μCHIMERA</span></span></a><a class="rel inst--notes" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude"><span class="rel-screen"><img width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2026&#x2F;11&#x2F;18&#x2F;note-NUCPower&#x2F;cover.png" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-model">Nov 2026</span></span><span class="rel-name">NUC Power</span></span></a><a class="rel inst--notes" href="/2022/01/12/note-DAC729-Vintage-R2R-Decoder/" title="DAC729 - Building a Vintage 18-bit Audio Decoder with 30-Year-Old Silicon"><span class="rel-screen"><img width="1922" height="1080" srcset="/pics/dac729-52bc1867ef-400.webp 400w, /pics/dac729-52bc1867ef-800.webp 800w, /pics/dac729-52bc1867ef-1280.webp 1280w, /pics/dac729-52bc1867ef-1922.webp 1922w" sizes="(max-width: 768px) 140px, 250px" src="&#x2F;2022&#x2F;01&#x2F;12&#x2F;note-DAC729-Vintage-R2R-Decoder&#x2F;dac729.jpg" alt="" loading="lazy" decoding="async"></span><span class="rel-body"><span class="inst-bar"><span class="inst-led" aria-hidden="true"></span><span class="inst-kind">Note</span><span class="inst-model">Jan 2022</span></span><span class="rel-name">DAC729 R-2R Decoder</span></span></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> Comments</span></div></div><div class="comment-wrap"><div><div id="giscus-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:16.50"><span class="ai-line">EE Junior @ Georgia Tech</span><span class="ai-line">Power & Analog & Embedded</span><span class="ai-line">PADI Master Scuba Diver</span></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>Connect</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Seeking Summer - Fall 2027 Hardware Design Internships! Check out my <a href="/categories/Technical-Projects/" class="ch-link ch-link--projects">Projects</a> and <a href="/resume/" class="ch-link ch-link--gold">Resume</a>. </br> </br> This site has moved to 🎊<a href="https://peijie.dev/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉!</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Project-Overview"><span class="toc-number">1.</span> <span class="toc-text">Project Overview</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Motivation-Bridging-Efficiency-and-Fidelity"><span class="toc-number">2.</span> <span class="toc-text">Motivation: Bridging Efficiency and Fidelity</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Fully-Differential-Architecture"><span class="toc-number">2.1.</span> <span class="toc-text">The Fully Differential Architecture</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Circuit-Architecture"><span class="toc-number">3.</span> <span class="toc-text">Circuit Architecture</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Single-Ended-Power-Module-Design"><span class="toc-number">3.1.</span> <span class="toc-text">Single-Ended Power Module Design</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Complete-System-Integration"><span class="toc-number">3.2.</span> <span class="toc-text">Complete System Integration</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Four-Selectable-Feedback-Architectures"><span class="toc-number">3.3.</span> <span class="toc-text">Four Selectable Feedback Architectures</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Optional-Ultra-Low-Noise-JFET-Input-Stage"><span class="toc-number">3.4.</span> <span class="toc-text">Optional Ultra-Low-Noise JFET Input Stage</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Design-Features"><span class="toc-number">4.</span> <span class="toc-text">Design Features</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PCB-Evolution"><span class="toc-number">5.</span> <span class="toc-text">PCB Evolution</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-1-0-The-First-Attempt"><span class="toc-number">5.1.</span> <span class="toc-text">Version 1.0: The First Attempt</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-2-0-50-Size-Reduction"><span class="toc-number">5.2.</span> <span class="toc-text">Version 2.0: 50% Size Reduction</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Version-2-2-The-Final-Design"><span class="toc-number">5.3.</span> <span class="toc-text">Version 2.2: The Final Design</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Assembly"><span class="toc-number">6.</span> <span class="toc-text">Assembly</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Innovative-MOSFET-Mounting-Solution"><span class="toc-number">6.1.</span> <span class="toc-text">Innovative MOSFET Mounting Solution</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Power-Supply-Development"><span class="toc-number">7.</span> <span class="toc-text">Power Supply Development</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#First-Approach-Paralleled-TPS7A47-33"><span class="toc-number">7.1.</span> <span class="toc-text">First Approach: Paralleled TPS7A47&#x2F;33</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Disaster"><span class="toc-number">7.2.</span> <span class="toc-text">The Disaster</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#The-Custom-High-Current-LDO"><span class="toc-number">7.3.</span> <span class="toc-text">The Custom High-Current LDO</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Final-Assembly-Testing"><span class="toc-number">8.</span> <span class="toc-text">Final Assembly &amp; Testing</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Test-Conditions"><span class="toc-number">8.1.</span> <span class="toc-text">Test Conditions</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Results"><span class="toc-number">8.2.</span> <span class="toc-text">Results</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Open-Loop-Mode"><span class="toc-number">8.3.</span> <span class="toc-text">Open Loop Mode</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Small-Loop-Feedback-Mode"><span class="toc-number">8.4.</span> <span class="toc-text">Small Loop Feedback Mode</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Large-Loop-Differential-Feedback-Mode"><span class="toc-number">8.5.</span> <span class="toc-text">Large Loop Differential Feedback Mode</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Hybrid-Feedback-Mode"><span class="toc-number">8.6.</span> <span class="toc-text">Hybrid Feedback Mode</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Estimates"><span class="toc-number">8.7.</span> <span class="toc-text">Estimates</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Additional-Measurements"><span class="toc-number">8.8.</span> <span class="toc-text">Additional Measurements</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Specifications-Summary"><span class="toc-number">9.</span> <span class="toc-text">Specifications Summary</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Future-Plans"><span class="toc-number">10.</span> <span class="toc-text">Future Plans</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resources"><span class="toc-number">11.</span> <span class="toc-text">Resources</span></a></li></ol></div></div><div class="card-widget card-post-series"><div class="item-headline"><i class="fa-solid fa-layer-group"></i><span>Post Series</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand — A Bench Where Claude Can Sense Signals in Real Time" loading='lazy'></a><div class="content"><a class="title" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time">Firsthand — A Bench Where Claude Can Sense Signals in Real Time</a><time datetime="2026-11-08T05:00:00.000Z" title="Created 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System" loading='lazy'></a><div class="content"><a class="title" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System">HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System</a><time datetime="2026-03-16T04:00:00.000Z" title="Created 2026-03-16 00:00:00">2026-03-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2025/04/20/project-superFDA/" title="Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD"><img decoding="async" width="1920" height="1080" srcset="/pics/flyer-8837a859ba-400.webp 400w, /pics/flyer-8837a859ba-800.webp 800w, /pics/flyer-8837a859ba-1280.webp 1280w, /pics/flyer-8837a859ba-1920.webp 1920w" sizes="130px" src="/2025/04/20/project-superFDA/Flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD" loading='lazy'></a><div class="content"><a class="title" href="/2025/04/20/project-superFDA/" title="Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD">Super FDA - A 200W Fully Differential Class AB Amplifier with -129dB THD</a><time datetime="2025-04-20T04:00:00.000Z" title="Created 2025-04-20 00:00:00">2025-04-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface" loading='lazy'></a><div class="content"><a class="title" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface">Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface</a><time datetime="2026-04-05T04:00:00.000Z" title="Created 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/01/15/project-uChimera/" title="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices"><img decoding="async" width="1707" height="1280" srcset="/pics/chimera-flyer-049dcd30d7-400.webp 400w, /pics/chimera-flyer-049dcd30d7-800.webp 800w, /pics/chimera-flyer-049dcd30d7-1280.webp 1280w, /pics/chimera-flyer-049dcd30d7-1707.webp 1707w" sizes="130px" src="/2026/01/15/project-uChimera/chimera_flyer.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices" loading='lazy'></a><div class="content"><a class="title" href="/2026/01/15/project-uChimera/" title="μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices">μCHIMERA - Stackable Multi-Source Energy Harvesting System for Battery-Free Medical Devices</a><time datetime="2026-01-15T05:00:00.000Z" title="Created 2026-01-15 00:00:00">2026-01-15</time></div></div></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac">Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac</a><time datetime="2026-12-22T05:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power: A High-Duty Buck, and My First Board with Claude" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude">NUC Power: A High-Duty Buck, and My First Board with Claude</a><time datetime="2026-11-18T05:00:00.000Z" title="Created 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand — A Bench Where Claude Can Sense Signals in Real Time" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time">Firsthand — A Bench Where Claude Can Sense Signals in Real Time</a><time datetime="2026-11-08T05:00:00.000Z" title="Created 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface" loading='lazy'/></a><div class="content"><a class="title" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface">Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface</a><time datetime="2026-04-05T04:00:00.000Z" title="Created 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System" loading='lazy'/></a><div class="content"><a class="title" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System">HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System</a><time datetime="2026-03-16T04:00:00.000Z" title="Created 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">Get in touch</p><a class="ft-big" href="/contact/">Let&#39;s build something <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="Footer"><div class="ft-col"><p class="ft-col-title">Work</p><a href="&#x2F;categories&#x2F;Technical-Projects&#x2F;">Projects</a><a href="&#x2F;categories&#x2F;Tech-Notes&#x2F;">Tech notes</a><a href="&#x2F;categories&#x2F;Stories-Writing&#x2F;">Stories &amp; writing</a><a href="&#x2F;archives&#x2F;">Archives</a><a href="&#x2F;tags&#x2F;">Tags</a></div><div class="ft-col"><p class="ft-col-title">Me</p><a href="&#x2F;about&#x2F;">About</a><a href="&#x2F;skills&#x2F;">Skills</a><a href="&#x2F;resume&#x2F;">Résumé</a><a href="&#x2F;contact&#x2F;">Contact</a></div><div class="ft-col"><p class="ft-col-title">Elsewhere</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">Email</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Reading Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="Scroll to Comments"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = {"mapping":"pathname","strict":0,"reactions-enabled":1,"emit-metadata":0,"input-position":"bottom","lang":"en"}
+
+  const getGiscusTheme = theme => theme === 'dark' ? 'transparent_dark' : 'light'
+
+  const createScriptElement = config => {
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => {
+      ele.setAttribute(key, value)
+    })
+    return ele
+  }
+
+  const loadGiscus = (el = document, key) => {
+    const mappingConfig = isShuoshuo
+      ? { 'data-mapping': 'specific', 'data-term': key }
+      : { 'data-mapping': (option && option['data-mapping']) || 'pathname' }
+
+    const giscusConfig = {
+      src: 'https://giscus.app/client.js',
+      'data-repo': 'FrostFlops/FrostFlops.github.io',
+      'data-repo-id': 'R_kgDOQUGGig',
+      'data-category-id': 'DIC_kwDOQUGGis4C6J-h',
+      'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+      'data-reactions-enabled': '1',
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      ...mappingConfig
+    }
+
+    const scriptElement = createScriptElement(giscusConfig)
+
+    el.querySelector('#giscus-wrap').appendChild(scriptElement)
+
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyGiscus = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+  }
+
+  const changeGiscusTheme = theme => {
+    const iframe = document.querySelector('#giscus-wrap iframe')
+    if (iframe) {
+      const message = {
+        giscus: {
+          setConfig: {
+            theme: getGiscusTheme(theme)
+          }
+        }
+      }
+      iframe.contentWindow.postMessage(message, 'https://giscus.app')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+
+  if (isShuoshuo) {
+    'Giscus' === 'Giscus'
+      ? window.shuoshuoComment = { loadComment: loadGiscus }
+      : window.loadOtherComment = loadGiscus
+    return
+  }
+
+  if ('Giscus' === 'Giscus' || !true) {
+    if (true) btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    else loadGiscus()
+  } else {
+    window.loadOtherComment = loadGiscus
+  }
+})()</script></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="Innovation,Precision,Analog,FPGA,Rocket,Circuits,PCB,Explore,Power,Diving,Audiophile,Metrology" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/search.json?v=a2a8201f" data-instead="/archives/" data-placeholder="Search projects, notes, essays...">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>

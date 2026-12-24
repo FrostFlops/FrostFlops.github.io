@@ -1,0 +1,631 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Technical Skills &amp; Expertise | Peijie Liu</title><meta name="description" content="What I work with: C, Verilog and Python, STM32 and Xilinx FPGAs, data converters, analog and power design, PCB layout, simulation and test equipment."><meta property="og:description" content="What I work with: C, Verilog and Python, STM32 and Xilinx FPGAs, data converters, analog and power design, PCB layout, simulation and test equipment."><meta property="og:title" content="Technical Skills &amp; Expertise"><meta property="og:image" content="https://peijie.dev/images/share/en/default.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Peijie Liu - Electrical Engineering Portfolio"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://peijie.dev/images/share/en/default.jpg"><meta name="twitter:image:alt" content="Peijie Liu - Electrical Engineering Portfolio"><meta name="author" content="Peijie Liu"><meta name="copyright" content="Peijie Liu"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#1a1814">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peijie.dev/skills/">
+<meta property="og:site_name" content="Peijie Liu - Electrical Engineering Portfolio">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:modified_time" content="2025-01-01T05:00:00.000Z">
+<meta property="article:author" content="Peijie Liu">
+<meta property="article:tag" content="electrical engineering, Georgia Tech, analog circuits, FPGA, robotics, PCB design, audiophile, DIY projects"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/images/icon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="preload" as="image" type="image/webp" href="/pics/cfa33-23c615c980-1280.webp" media="(max-width:900px)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cfa33-23c615c980-1920.webp" media="(min-width:900.02px) and (max-width:2099.98px) and (max-resolution:1.49dppx)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="/pics/cfa33-23c615c980-1920.webp" media="(min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx)" fetchpriority="high"><style>:where(img[width],video[width]){height:auto}#page-header[style*="--hd"]{background-image:var(--hd)!important}@media (max-width:900px){#page-header[style*="--hd"]{background-image:var(--hd-m)!important}}@media (min-width:2100px),(min-width:900.02px) and (min-resolution:1.5dppx){#page-header[style*="--hd"]{background-image:var(--hd-l)!important}}</style><link rel="canonical" href="https://peijie.dev/skills/"><link rel="stylesheet" href="/css/index.css?v=ea70523c"><link rel="stylesheet" href="/vendor/fontawesome-7.3.1/css/all.min.css"><link rel="stylesheet" href="/vendor/snackbar-0.1.16/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/vendor/fancybox-6.1.15/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#1a1814')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#f2f1ed')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":400,"highlightFullpage":true,"highlightMacStyle":true},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Failed',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: {"limitCount":100,"languages":{"author":"Author: Peijie Liu","link":"Link: ","source":"Source: Peijie Liu - Electrical Engineering Portfolio","info":"Copyright belongs to the author. For commercial use, please contact the author for authorization. For non-commercial use, please indicate the source."}},
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"You have switched to Traditional Chinese","cht_to_chs":"You have switched to Simplified Chinese","day_to_night":"You have switched to Dark Mode","night_to_day":"You have switched to Light Mode","bgLight":"#f54e00","bgDark":"#3d2a1a","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: true,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Technical Skills & Expertise',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'page'
+}</script><link rel="stylesheet" href="/css/site.css?v=ca660334"><!-- hexo injector head_end start --><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Peijie Liu - Electrical Engineering Portfolio" type="application/atom+xml">
+<noscript><style>#nav{opacity:1!important}#search-button,#toggle-menu,#rightside{display:none!important}</style></noscript><link rel="alternate" hreflang="en" href="https://peijie.dev/skills/"><link rel="alternate" hreflang="zh-CN" href="https://peijie.dev/zh/skills/"><link rel="alternate" hreflang="x-default" href="https://peijie.dev/skills/"><script>window.typed=null</script></head><body><a class="pl-skip" href="#content-inner">Skip to content</a><script>window.paceOptions = {
+  restartOnPushState: false
+}
+
+btf.addGlobalFn('pjaxSend', () => {
+  Pace.restart()
+}, 'pace_restart')
+
+</script><link rel="stylesheet" href="/vendor/pace-1.3.1/pace-theme-flash.css"/><script src="/vendor/pace-1.3.1/pace.min.js"></script><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><div class="lang-row"><a class="lang-sw" data-lang-sw href="/zh/skills/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="true"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div></div></div><div class="page type-skills" id="body-wrap"><header class="not-home-page fixed" id="page-header" style="background-image: url(/images/cfa33.jpg);--hd:url(/pics/cfa33-23c615c980-1920.webp);--hd-m:url(/pics/cfa33-23c615c980-1280.webp);--hd-l:url(/pics/cfa33-23c615c980-1920.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name"><span class="brand-name">Peijie Liu</span><span class="brand-tag">Electrical Engineering Portfolio</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search" role="button" tabindex="0" data-press aria-label="Search" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K" title="Search ( / )"><i class="fas fa-search fa-fw"></i><span> Search</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user-astronaut"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/resume/"><i class="fa-fw fas fa-file-alt"></i><span> Resume</span></a></div><div class="menus_item"><span class="site-page group" role="button" tabindex="0" data-press aria-expanded="false"><i class="fa-fw fas fa-rocket"></i><span> Portfolio</span><i class="fas fa-chevron-down"></i></span><ul class="menus_item_child"><li><a class="site-page child" href="/categories/Technical-Projects/"><i class="fa-fw fas fa-microchip"></i><span> Technical Projects</span></a></li><li><a class="site-page child" href="/categories/Tech-Notes/"><i class="fa-fw fas fa-flask"></i><span> Tech Notes</span></a></li><li><a class="site-page child" href="/categories/Stories-Writing/"><i class="fa-fw fas fa-pen-fancy"></i><span> Stories &amp; Writing</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="/skills/"><i class="fa-fw fas fa-cogs"></i><span> Skills</span></a></div><div class="menus_item"><a class="site-page" href="/contact/"><i class="fa-fw fas fa-envelope"></i><span> Contact</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div></div><div id="lang-switch"><a class="lang-sw" data-lang-sw href="/zh/skills/" hreflang="zh-CN" lang="zh-CN" aria-label="EN / 中: 切换到中文" title="切换到中文"><span class="lang-sw-o is-on" aria-hidden="true">EN</span><span class="lang-sw-o" aria-hidden="true">中</span></a></div><div id="toggle-menu"><span class="site-page" role="button" tabindex="0" data-press aria-label="Menu" aria-expanded="false" aria-controls="sidebar-menus"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><div class="inst-bar np-kicker"><span class="inst-led" aria-hidden="true"></span><span class="np-path">peijie.dev <i aria-hidden="true">/</i> skills</span></div><h1 id="site-title">Technical Skills &amp; Expertise</h1></div></header><main tabindex="-1" class="layout" id="content-inner"><div id="page"><div class="container" id="article-container"><h2 class="was-h1" id="Technical-Skills-Expertise"><a href="#Technical-Skills-Expertise" class="headerlink" title="Technical Skills &amp; Expertise"></a>Technical Skills &amp; Expertise</h2><div class="pl mod-tools" data-mod-tools><label class="mod-find"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span class="mod-sr">Filter skills</span><input type="search" class="mod-q" placeholder="Filter: FPGA, CAN, Altium, op-amp…" autocomplete="off" spellcheck="false"></label><button type="button" class="mod-all">Expand all</button><span class="mod-count" aria-live="polite"></span><nav class="mod-jump" aria-label="Skill groups"><a class="mod-chip mod--orange" href="#Programming-Languages"><span class="mod-no" aria-hidden="true">01</span>Programming Languages</a><a class="mod-chip mod--gold" href="#Embedded-FPGA-Hardware"><span class="mod-no" aria-hidden="true">02</span>Embedded &amp; FPGA Hardware</a><a class="mod-chip mod--sage" href="#Data-Converters-Analog-Front-Ends"><span class="mod-no" aria-hidden="true">03</span>Data Converters &amp; Analog Front Ends</a><a class="mod-chip mod--blue" href="#Analog-Power-Design"><span class="mod-no" aria-hidden="true">04</span>Analog &amp; Power Design</a><a class="mod-chip mod--lavender" href="#PCB-Design"><span class="mod-no" aria-hidden="true">05</span>PCB Design</a><a class="mod-chip mod--peach" href="#Simulation-Toolchains"><span class="mod-no" aria-hidden="true">06</span>Simulation &amp; Toolchains</a><a class="mod-chip mod--crimson" href="#Test-Measurement"><span class="mod-no" aria-hidden="true">07</span>Test &amp; Measurement</a><a class="mod-chip mod--orange" href="#Interfaces-Protocols"><span class="mod-no" aria-hidden="true">08</span>Interfaces &amp; Protocols</a><a class="mod-chip mod--gold" href="#Communication-Leadership"><span class="mod-no" aria-hidden="true">09</span>Communication &amp; Leadership</a></nav></div><div class="pl mods"><section class="mod mod--orange" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">01</span><i class="fas fa-code mod-ico" aria-hidden="true"></i><h2 id="Programming-Languages"><a href="#Programming-Languages" class="headerlink" title="Programming Languages"></a>Programming Languages</h2><span class="mod-n">2 entries</span></header><div class="mod-body"><div class="mod-row"><div class="mod-key"><span class="mod-name">Proficient</span><span class="mod-level" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="mod-text">Firmware in <strong>C</strong>, RTL in <strong>Verilog</strong>, and <strong>Python</strong> for instrument control and ngspice automation.</p>
+<ul class="mod-tags"><li>C</li>
+<li>Verilog HDL</li>
+<li>Python</li>
+<li>Tcl</li>
+<li>Arm Assembly</li></ul>
+</div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">Experienced</span><span class="mod-level" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<p class="mod-text"><strong>MATLAB</strong> and Simulink for signal processing, C++ on embedded targets, and RISC-V assembly.</p>
+<ul class="mod-tags"><li>MATLAB</li>
+<li>Simulink</li>
+<li>C++</li>
+<li>RISC-V Assembly</li></ul>
+</div></div></section><section class="mod mod--gold" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">02</span><i class="fas fa-microchip mod-ico" aria-hidden="true"></i><h2 id="Embedded-FPGA-Hardware"><a href="#Embedded-FPGA-Hardware" class="headerlink" title="Embedded &amp; FPGA Hardware"></a>Embedded &amp; FPGA Hardware</h2><span class="mod-n">4 entries</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">STM32 (Arm Cortex-M)</span></div>
+<p class="mod-text">FreeRTOS, HAL and DMA firmware across <strong>seven families</strong>, F0 to H7.</p>
+<ul class="mod-tags"><li>F0</li>
+<li>F1</li>
+<li>F4</li>
+<li>G0</li>
+<li>G4</li>
+<li>H5</li>
+<li>H7</li></ul>
+<div class="mod-detail"><ul>
+<li>Designing a crash-survivable STM32H5 black box: triple-mirrored 2 Gb NOR + 8 Mb FeRAM, fed by a passive CAN FD tap.</li>
+<li>STM32G0 in the Dumbbell Lite amplifier: low-power input-signal detection for automatic power on and off.</li>
+<li>First supercapacitor controller on an STM32G474; the same control algorithm also ran on an H7 before the move to TI F28P650.</li>
+<li>USB-to-CAN channels on STM32F072 modules running the open-source candleLight firmware.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">TI C2000 Real-Time MCUs</span></div>
+<p class="mod-text">Digital power on F28P650 with a <strong>cycle-by-cycle 250 kHz</strong> current loop in the CLA.</p>
+<ul class="mod-tags"><li>F28P650</li>
+<li>F28388D</li>
+<li>F28388S</li>
+<li>CLB</li>
+<li>EtherCAT</li></ul>
+<div class="mod-detail"><ul>
+<li>Moved a 25 A bidirectional supercapacitor buck-boost converter from STM32G474 to F28P650: current loop from 32 kHz to 250 kHz, with CMPSS + CLB hardware trip protection.</li>
+<li>EtherCAT master (ported SOEM) and slave on the F28388D.</li>
+<li>Reviewed a meter-calibration system&#39;s aging DSP + CPLD core board, then proposed a single F28388S replacement and drew its schematic, using the CLB for 4 synchronized SPI buses.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Other MCU Platforms</span></div>
+<p class="mod-text">A TM4C heating board that holds <strong>±0.3 °C</strong> over 40–200 °C on 8 reinforced-isolation channels.</p>
+<ul class="mod-tags"><li>TM4C</li>
+<li>Arduino</li>
+<li>ESP32</li>
+<li>nRF52840</li>
+<li>RP2040</li></ul>
+<div class="mod-detail"><ul>
+<li>nRF52840 runs the µCHIMERA energy harvester; an ESP32 remote with nRF24L01 radios drove a hackathon quadruped.</li>
+<li>Raspberry Pi Pico coprocessor for servo timing on an Arduino Uno Q shield powered from USB-PD 3.1.</li>
+<li>PWM control of the eight servos on the IEEE Robotech 2026 quadruped, and an H-bridge for its sub-rover.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Xilinx FPGAs</span></div>
+<p class="mod-text">Verilog RTL on Zynq-7000 and UltraScale+; <strong>DDR3</strong> on my core boards, with PCIe and SFP+ links tested.</p>
+<ul class="mod-tags"><li>Zynq-7000</li>
+<li>UltraScale+</li>
+<li>Artix-7</li>
+<li>Kintex-7</li></ul>
+<div class="mod-detail"><ul>
+<li>Self-designed XC7Z020 core board (Artix-7 fabric) with two DDR3 chips.</li>
+<li>AD9767 DAC + AD9238 ADC daughter card for an off-the-shelf Zynq XC7Z015 dev board.</li>
+<li>Designing a 10-layer controller board (Zynq XC7Z045, Kintex-7 fabric, + TI F28388D) for real-time FPGA inference of an MLP-based reinforcement-learning locomotion policy.</li>
+</ul></div></div></div></section><section class="mod mod--sage" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">03</span><i class="fas fa-chart-line mod-ico" aria-hidden="true"></i><h2 id="Data-Converters-Analog-Front-Ends"><a href="#Data-Converters-Analog-Front-Ends" class="headerlink" title="Data Converters &amp; Analog Front Ends"></a>Data Converters &amp; Analog Front Ends</h2><span class="mod-n">4 entries</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Hardware-in-the-Loop (HITL) Analog I&#x2F;O</span></div>
+<p class="mod-text"><strong>34 channels</strong> emulating RTD, pressure, thermocouple and valve signals at 13.3-bit ENOB.</p>
+<ul class="mod-tags"><li>13.3-bit ENOB</li>
+<li>10 kHz loop</li>
+<li>Self-calibration</li></ul>
+<div class="mod-detail"><ul>
+<li>Runs inside a closed-loop 10 kHz real-time rocket emulation, with self-calibration and ADC readback.</li>
+<li>Back ends: THP210 fully differential amplifiers, OPA2210 + MOSFET current sinks and XTR111 voltage-to-current converters.</li>
+<li>Taken from schematic to an assembled 6-layer mixed-signal PCB; it injects sensor data and faults to reproduce any flight state, and is now the team&#39;s CI test stand.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Femtofarad Capacitance Readout</span></div>
+<p class="mod-text">Non-destructive readout of fF-scale ferroelectric nvCap arrays at <strong>0.2 fF rms</strong> in 1 µs (simulated).</p>
+<ul class="mod-tags"><li>Charge amplifier</li>
+<li>CDS</li>
+<li>GF 28 nm</li>
+<li>ngspice</li></ul>
+<div class="mod-detail"><ul>
+<li>Research at the Laboratory for Emerging Devices and Circuits, on GlobalFoundries 28 nm chips.</li>
+<li>A probe-side charge amplifier tolerates parasitics over 100× the device capacitance.</li>
+<li>Correlated double sampling suppresses offset and 1&#x2F;f noise.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">High-Speed Converters</span></div>
+<p class="mod-text">AD9767 DAC + AD9238 ADC daughter card for a Zynq XC7Z015 dev board: <strong>LVDS links</strong>, clock distribution.</p>
+<ul class="mod-tags"><li>AD9767</li>
+<li>AD9238</li>
+<li>AD5676R</li>
+<li>LVDS</li></ul>
+<div class="mod-detail"><ul>
+<li>Designed to calibrate the front-end linearity of a DSCope M454 USB 3 oscilloscope.</li>
+<li>HITL tester: AD5676R DACs on a 50 MHz SPI bus carried between boards over LVDS.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">High-Resolution Audio DACs</span></div>
+<p class="mod-text">An ES9039Q2M design with I&#x2F;V and low-pass output stages that reaches <strong>&gt;21-bit ENOB</strong>.</p>
+<ul class="mod-tags"><li>ES9039Q2M</li>
+<li>I/V + LPF</li>
+<li>R-2R</li>
+<li>18-bit NOS</li></ul>
+<div class="mod-detail"><ul>
+<li>Moondrop DAC research: -145 dB THD and -123 dB THD+N.</li>
+<li>A non-oversampling 18-bit R-2R DAC with a sample-hold stage that removes glitches and Sallen-Key output filtering.</li>
+</ul></div></div></div></section><section class="mod mod--blue" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">04</span><i class="fas fa-bolt mod-ico" aria-hidden="true"></i><h2 id="Analog-Power-Design"><a href="#Analog-Power-Design" class="headerlink" title="Analog &amp; Power Design"></a>Analog &amp; Power Design</h2><span class="mod-n">4 entries</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Audio Amplifiers</span></div>
+<p class="mod-text">Super FDA, a 200 W fully differential Class AB amplifier at <strong>-129 dB THD</strong> (1 W resistive, 1 kHz).</p>
+<ul class="mod-tags"><li>Class AB</li>
+<li>Class D</li>
+<li>12 sold</li></ul>
+<div class="mod-detail"><ul>
+<li>-110 dB THD+N at 1 W resistive, 1 kHz, with switchable CMFB, global&#x2F;local feedback loops and MOSFET bias compensation.</li>
+<li>Phase and gain margins that allow remote feedback lines from the speaker terminals.</li>
+<li>Dumbbell Lite: a 5×5 cm, 80 W filterless Class D amplifier with MCU-switched power mode profiles.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Power Conversion</span></div>
+<p class="mod-text">A <strong>25 A</strong> bidirectional supercapacitor buck-boost, a 10 A buck at up to 98% duty, and a 20 A LDO.</p>
+<ul class="mod-tags"><li>Buck-boost</li>
+<li>Buck</li>
+<li>LDO</li>
+<li>Supercapacitor</li></ul>
+<div class="mod-detail"><ul>
+<li>20 A LDO with 2.5 V dropout for the Super FDA.</li>
+<li>Low-EMI spread-spectrum supplies on the HITL tester: a 24 V to 48 V boost (LM51571) and a 6 V buck (LMR36015).</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Energy Harvesting</span></div>
+<p class="mod-text">µCHIMERA, designed for <strong>5 µW to 510 mW</strong> solar MPPT, 40 mV TEG cold start and a piezo input.</p>
+<ul class="mod-tags"><li>MPPT</li>
+<li>TEG</li>
+<li>Piezo</li>
+<li>InVenture Prize</li></ul>
+<div class="mod-detail"><ul>
+<li>InVenture Prize 2026: $1,000 seed funding, as Chief Engineer and Founder of a team of 4.</li>
+<li>Each module&#39;s PMIC charges a 0.47 F supercapacitor to 5.5 V.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Precision Design</span></div>
+<p class="mod-text">HITL thermocouple channels: <strong>&lt;1 µVrms</strong> noise, &lt;10 ppm&#x2F;°C drift, &lt;1 mV offset, ±0.5 mV matching.</p>
+<ul class="mod-tags"><li>Low noise</li>
+<li>Low drift</li>
+<li>JFET input</li>
+<li>TMP112</li></ul>
+<div class="mod-detail"><ul>
+<li>Optional ultra-low-noise JFET (JFE2140) input stage on the Super FDA.</li>
+<li>A TMP112 sensor on each HITL board for temperature compensation.</li>
+</ul></div></div></div></section><section class="mod mod--lavender" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">05</span><i class="fas fa-layer-group mod-ico" aria-hidden="true"></i><h2 id="PCB-Design"><a href="#PCB-Design" class="headerlink" title="PCB Design"></a>PCB Design</h2><span class="mod-n">2 entries</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Layout</span></div>
+<p class="mod-text"><strong>20+ boards</strong>; mixed-signal layouts from 2 to 10 layers, including DDR3 routing.</p>
+<ul class="mod-tags"><li>Altium Designer</li>
+<li>lcEDA</li>
+<li>OrCAD</li>
+<li>SI Analyzer</li></ul>
+<div class="mod-detail"><ul>
+<li>DDR3 routing: two chips on my XC7Z020 core board; four chips (32-bit) in two fly-by groups on both sides of the 10-layer XC7Z045 board, in design.</li>
+<li>Mixed-signal layouts checked with SI simulation; controlled-impedance differential pairs for USB.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Production Hardware</span></div>
+<p class="mod-text">A TM4C heating board in <strong>pilot production</strong>; 8 of them run all 64 channels of a meter heating tester.</p>
+<ul class="mod-tags"><li>Pilot production</li>
+<li>TM4C</li>
+<li>RS-485</li></ul>
+<div class="mod-detail"><ul>
+<li>Wrote the board&#39;s firmware and the protocol that coordinates 8 boards in an existing RS-485 rack.</li>
+<li>Super FDA and Dumbbell Lite amplifiers: 5 PCB iterations of the Super FDA, 12 units sold.</li>
+</ul></div></div></div></section><section class="mod mod--peach" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">06</span><i class="fas fa-wave-square mod-ico" aria-hidden="true"></i><h2 id="Simulation-Toolchains"><a href="#Simulation-Toolchains" class="headerlink" title="Simulation &amp; Toolchains"></a>Simulation &amp; Toolchains</h2><span class="mod-n">2 entries</span></header><div class="mod-body"><div class="mod-row"><div class="mod-key"><span class="mod-name">Circuit Simulation</span></div>
+<p class="mod-text">Noise analysis, CDS-weighted PSD integration and <strong>Monte Carlo</strong> runs, scripted in Python.</p>
+<ul class="mod-tags"><li>ngspice</li>
+<li>LTspice</li>
+<li>PSpice</li>
+<li>TINA-TI</li></ul>
+</div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">Firmware &amp; FPGA Toolchains</span></div>
+<p class="mod-text">Synthesis and RTL simulation for FPGAs, vendor IDEs and <strong>CMake</strong>-based builds for firmware.</p>
+<ul class="mod-tags"><li>Vivado</li>
+<li>ModelSim</li>
+<li>STM32CubeIDE</li>
+<li>CCS</li></ul>
+</div></div></section><section class="mod mod--crimson" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">07</span><i class="fas fa-gauge-high mod-ico" aria-hidden="true"></i><h2 id="Test-Measurement"><a href="#Test-Measurement" class="headerlink" title="Test &amp; Measurement"></a>Test &amp; Measurement</h2><span class="mod-n">4 entries</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Oscilloscopes &amp; Logic Analysis</span></div>
+<p class="mod-text">Mixed-signal debugging with <strong>protocol decoding</strong> on Keysight, Rigol and DSCope scopes.</p>
+<ul class="mod-tags"><li>InfiniiVision</li>
+<li>Rigol MSO</li>
+<li>DSCope M454</li></ul>
+<div class="mod-detail"><ul>
+<li>Protocol decoding (I2C, SPI, UART), FFT analysis, advanced triggering and differential probing.</li>
+<li>Logic analyzers and JTAG&#x2F;SWD debuggers (ST-Link, J-Link) for firmware bring-up.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">RF &amp; Signal Analysis</span></div>
+<p class="mod-text">Keysight N9000B CXA analyzer, EXG signal generator and <strong>vector network analyzers</strong>.</p>
+<ul class="mod-tags"><li>N9000B CXA</li>
+<li>EXG</li>
+<li>VNA</li>
+<li>Phase noise</li></ul>
+<div class="mod-detail"><ul>
+<li>Bench-tested a friend&#39;s GPS-disciplined oscillator for center frequency, output power and phase noise: 40 ppb or better, limited by the test equipment.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Precision &amp; Audio Measurement</span></div>
+<p class="mod-text">Audio Precision <strong>APx555</strong>, 6.5-digit DMMs, LCR meters and thermal imaging.</p>
+<ul class="mod-tags"><li>6.5-digit DMM</li>
+<li>Fluke 289</li>
+<li>LCR</li>
+<li>Thermal</li></ul>
+<div class="mod-detail"><ul>
+<li>Fluke 289 as the reference meter for checking a bench supply&#39;s voltage and current readings.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Instrument Automation</span></div>
+<p class="mod-text"><strong>Firsthand</strong>: open-source MCP tools that let AI agents run a scope, a DMM and a power supply.</p>
+<ul class="mod-tags"><li>PyPI</li>
+<li>MCP</li>
+<li>Ghidra</li>
+<li>Frida</li></ul>
+<div class="mod-detail"><ul>
+<li>Three CLI + MCP packages on PyPI, including a Bluetooth LE client for Fluke&#39;s IR3000 FC adapter.</li>
+<li>Reverse-engineered a USB 3 scope protocol with Ghidra and Frida for real-time 200 MSa&#x2F;s streaming into agent-written scripts.</li>
+</ul></div></div></div></section><section class="mod mod--orange" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">08</span><i class="fas fa-tower-broadcast mod-ico" aria-hidden="true"></i><h2 id="Interfaces-Protocols"><a href="#Interfaces-Protocols" class="headerlink" title="Interfaces &amp; Protocols"></a>Interfaces &amp; Protocols</h2><span class="mod-n">2 entries</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Serial &amp; Fieldbus</span></div>
+<p class="mod-text">CAN and <strong>CAN FD</strong>, EtherCAT master and slave, RS-485, plus I2C, SPI&#x2F;QSPI, UART and RS-232.</p>
+<ul class="mod-tags"><li>CAN FD</li>
+<li>EtherCAT</li>
+<li>RS-485</li>
+<li>QSPI</li>
+<li>RS-232</li></ul>
+<div class="mod-detail"><ul>
+<li>USB-to-CAN adapter: four CAN and three UART channels behind a seven-port USB 2.0 hub.</li>
+<li>Passive CAN FD tap for the flight black box.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">High-Speed &amp; Wireless</span></div>
+<p class="mod-text"><strong>USB 3</strong> streaming at 200 MSa&#x2F;s, Ethernet with TCP&#x2F;IP, and PCIe 2.0 and SFP+ link tests.</p>
+<ul class="mod-tags"><li>USB 3</li>
+<li>PCIe 2.0</li>
+<li>SFP+</li>
+<li>Ethernet</li>
+<li>BLE</li></ul>
+<div class="mod-detail"><ul>
+<li>nRF24L01 radios with a custom command and telemetry protocol and a 200 ms failsafe.</li>
+<li>PCIe 2.0 and SFP+ links brought up in FPGA test designs.</li>
+</ul></div></div></div></section><section class="mod mod--gold" data-mod><header class="mod-head"><span class="mod-no" aria-hidden="true">09</span><i class="fas fa-people-group mod-ico" aria-hidden="true"></i><h2 id="Communication-Leadership"><a href="#Communication-Leadership" class="headerlink" title="Communication &amp; Leadership"></a>Communication &amp; Leadership</h2><span class="mod-n">4 entries</span></header><div class="mod-body"><div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Team Leadership</span></div>
+<p class="mod-text"><strong>Electrical Control Lead</strong> at RoboRambler and <strong>Avionics Reliability Lead</strong> at YJSP.</p>
+<ul class="mod-tags"><li>RoboRambler</li>
+<li>YJSP</li>
+<li>Robotech 1st</li>
+<li>VEX</li></ul>
+<div class="mod-detail"><ul>
+<li>RoboRambler is Georgia Tech&#39;s RoboMaster team. At the Yellow Jacket Space Program (YJSP), previously HITL Responsible Engineer and Avionics Engineer.</li>
+<li>Chief Engineer and Founder of µCHIMERA (team of 4); Chief Electronics Engineer of the IEEE Robotech 2026 first-place team.</li>
+<li>President of the VEX Robotics Club in high school: grew membership by 25% and led the team to the VEX global finals.</li>
+</ul></div></div>
+<div class="mod-row has-more"><div class="mod-key"><span class="mod-name">Writing &amp; Presentation</span></div>
+<p class="mod-text">Project write-ups, open-source documentation and a <strong>published conference paper</strong>.</p>
+<ul class="mod-tags"><li>Write-ups</li>
+<li>READMEs</li>
+<li>Conference paper</li>
+<li>Pitch</li></ul>
+<div class="mod-detail"><ul>
+<li>Paper at the 2023 International Conference on Machine Learning and Automation (<a target="_blank" rel="noopener" href="https://doi.org/10.54254/2755-2721/34/20230311">doi:10.54254&#x2F;2755-2721&#x2F;34&#x2F;20230311</a>).</li>
+<li>InVenture Prize 2026 pitch for µCHIMERA ($1,000 seed funding).</li>
+<li>The Firsthand protocol document tags every claim as FIRMWARE, MEASURED, VENDOR or INFERRED.</li>
+</ul></div></div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">Content Creation</span></div>
+<p class="mod-text"><strong>1M+ views</strong> and 10K+ subscribers on Bilibili with DIY builds and audio product reviews.</p>
+<ul class="mod-tags"><li>Bilibili</li>
+<li>Moondrop reviewer</li>
+<li>Live streaming</li></ul>
+</div>
+<div class="mod-row"><div class="mod-key"><span class="mod-name">Languages</span></div>
+<p class="mod-text">Engineering work in <strong>English and Mandarin</strong>; conference and live-stream communication.</p>
+<ul class="mod-tags"><li>EN fluent</li>
+<li>ZH native</li>
+<li>JA beginner</li></ul>
+</div></div></section></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img decoding="async" width="1280" height="1280" srcset="/pics/peijieliu-183b41ed46-400.webp 400w, /pics/peijieliu-183b41ed46-800.webp 800w, /pics/peijieliu-183b41ed46-1280.webp 1280w" sizes="130px" src="/images/peijieliu.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/img/friend_404.gif'" alt="avatar" loading='lazy'/></div><div class="author-info-name">Peijie Liu</div><div class="author-info-description ai" style="--ai-em:16.50"><span class="ai-line">EE Junior @ Georgia Tech</span><span class="ai-line">Power & Analog & Embedded</span><span class="ai-line">PADI Master Scuba Diver</span></div><div class="site-data"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">45</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">3</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://linkedin.com/in/peijie-liu-gatech"><i class="fab fa-linkedin"></i><span>Connect</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FrostFlops" target="_blank" title="Github"><i class="fab fa-github" style="color: #6e7681;"></i></a><a class="social-icon" href="https://linkedin.com/in/peijie-liu-gatech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin" style="color: #0077b5;"></i></a><a class="social-icon" href="https://space.bilibili.com/490557212" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #FF6699;"></i></a><a class="social-icon" href="mailto:pliu369@gatech.edu" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">Seeking Summer - Fall 2027 Hardware Design Internships! Check out my <a href="/categories/Technical-Projects/" class="ch-link ch-link--projects">Projects</a> and <a href="/resume/" class="ch-link ch-link--gold">Resume</a>. </br> </br> This site has moved to 🎊<a href="https://peijie.dev/" class="ch-link ch-link--projects">PEIJIE.DEV</a>🎉!</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Technical-Skills-Expertise"><span class="toc-number">1.</span> <span class="toc-text">Technical Skills &amp; Expertise</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Programming-Languages"><span class="toc-number">1.1.</span> <span class="toc-text">Programming Languages</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Embedded-FPGA-Hardware"><span class="toc-number">1.2.</span> <span class="toc-text">Embedded &amp; FPGA Hardware</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Data-Converters-Analog-Front-Ends"><span class="toc-number">1.3.</span> <span class="toc-text">Data Converters &amp; Analog Front Ends</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Analog-Power-Design"><span class="toc-number">1.4.</span> <span class="toc-text">Analog &amp; Power Design</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PCB-Design"><span class="toc-number">1.5.</span> <span class="toc-text">PCB Design</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Simulation-Toolchains"><span class="toc-number">1.6.</span> <span class="toc-text">Simulation &amp; Toolchains</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Test-Measurement"><span class="toc-number">1.7.</span> <span class="toc-text">Test &amp; Measurement</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Interfaces-Protocols"><span class="toc-number">1.8.</span> <span class="toc-text">Interfaces &amp; Protocols</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Communication-Leadership"><span class="toc-number">1.9.</span> <span class="toc-text">Communication &amp; Leadership</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Posts</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac"><img decoding="async" width="1600" height="900" srcset="/pics/cover-850f6fd4a4-400.webp 400w, /pics/cover-850f6fd4a4-800.webp 800w, /pics/cover-850f6fd4a4-1280.webp 1280w, /pics/cover-850f6fd4a4-1600.webp 1600w" sizes="130px" src="/2026/12/22/note-PowerMac6500/cover.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac" loading='lazy'/></a><div class="content"><a class="title" href="/2026/12/22/note-PowerMac6500/" title="Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac">Free to a Good Home: Turning an Oscilloscope into a Monitor for a 1997 Power Mac</a><time datetime="2026-12-22T05:00:00.000Z" title="Created 2026-12-22 00:00:00">2026-12-22</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude"><img decoding="async" width="1600" height="900" srcset="/pics/cover-1d2abf386e-400.webp 400w, /pics/cover-1d2abf386e-800.webp 800w, /pics/cover-1d2abf386e-1280.webp 1280w, /pics/cover-1d2abf386e-1600.webp 1600w" sizes="130px" src="/2026/11/18/note-NUCPower/cover.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="NUC Power: A High-Duty Buck, and My First Board with Claude" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/18/note-NUCPower/" title="NUC Power: A High-Duty Buck, and My First Board with Claude">NUC Power: A High-Duty Buck, and My First Board with Claude</a><time datetime="2026-11-18T05:00:00.000Z" title="Created 2026-11-18 00:00:00">2026-11-18</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time"><img decoding="async" width="1920" height="1080" srcset="/pics/claude-on-bench-ea327a3203-400.webp 400w, /pics/claude-on-bench-ea327a3203-800.webp 800w, /pics/claude-on-bench-ea327a3203-1280.webp 1280w, /pics/claude-on-bench-ea327a3203-1920.webp 1920w" sizes="130px" src="/2026/11/08/project-firsthand/claude_on_bench.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Firsthand — A Bench Where Claude Can Sense Signals in Real Time" loading='lazy'/></a><div class="content"><a class="title" href="/2026/11/08/project-firsthand/" title="Firsthand — A Bench Where Claude Can Sense Signals in Real Time">Firsthand — A Bench Where Claude Can Sense Signals in Real Time</a><time datetime="2026-11-08T05:00:00.000Z" title="Created 2026-11-08 00:00:00">2026-11-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface"><img decoding="async" width="1920" height="2011" srcset="/pics/usb2can-3dv3-b67c33c830-400.webp 400w, /pics/usb2can-3dv3-b67c33c830-800.webp 800w, /pics/usb2can-3dv3-b67c33c830-1280.webp 1280w, /pics/usb2can-3dv3-b67c33c830-1920.webp 1920w" sizes="130px" src="/2026/04/05/project-usb-can-uart/usb2can-3dv3.png" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface" loading='lazy'/></a><div class="content"><a class="title" href="/2026/04/05/project-usb-can-uart/" title="Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface">Multi-Channel USB to CAN / UART Converter — RoboMaster Control Interface</a><time datetime="2026-04-05T04:00:00.000Z" title="Created 2026-04-05 00:00:00">2026-04-05</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System"><img decoding="async" width="1920" height="1081" srcset="/pics/hitl-r1-8526bb4970-400.webp 400w, /pics/hitl-r1-8526bb4970-800.webp 800w, /pics/hitl-r1-8526bb4970-1280.webp 1280w, /pics/hitl-r1-8526bb4970-1920.webp 1920w" sizes="130px" src="/2026/03/16/project-hitl/HITL_R1.jpg" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='/pics/background-8b1dcb6135-800.webp'" alt="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System" loading='lazy'/></a><div class="content"><a class="title" href="/2026/03/16/project-hitl/" title="HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System">HITL SAM Board Tester — Hardware-In-The-Loop Avionics Validation System</a><time datetime="2026-03-16T04:00:00.000Z" title="Created 2026-03-16 00:00:00">2026-03-16</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>Categories</span></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Stories-Writing/"><span class="card-category-list-name">Stories & Writing</span><span class="card-category-list-count">6</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Tech-Notes/"><span class="card-category-list-name">Tech Notes</span><span class="card-category-list-count">6</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/categories/Technical-Projects/"><span class="card-category-list-name">Technical Projects</span><span class="card-category-list-count">5</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>Tags</span></div><div class="card-tag-cloud"><a href="/tags/Zynq/" style="font-size: 1.1em; color: #999">Zynq</a> <a href="/tags/FPGA/" style="font-size: 1.1em; color: #999">FPGA</a> <a href="/tags/Platform-Migration/" style="font-size: 1.1em; color: #999">Platform Migration</a> <a href="/tags/Quick-Note/" style="font-size: 1.42em; color: #99a6b7">Quick Note</a> <a href="/tags/AI-Agents/" style="font-size: 1.18em; color: #999ca1">AI Agents</a> <a href="/tags/Retro-Computing/" style="font-size: 1.1em; color: #999">Retro Computing</a> <a href="/tags/Arduino/" style="font-size: 1.1em; color: #999">Arduino</a> <a href="/tags/NOS-Design/" style="font-size: 1.1em; color: #999">NOS Design</a> <a href="/tags/CAN-Bus/" style="font-size: 1.1em; color: #999">CAN Bus</a> <a href="/tags/PCB-Design/" style="font-size: 1.5em; color: #99a9bf">PCB Design</a> <a href="/tags/ESP32/" style="font-size: 1.1em; color: #999">ESP32</a> <a href="/tags/Personal/" style="font-size: 1.5em; color: #99a9bf">Personal</a> <a href="/tags/HDMI/" style="font-size: 1.1em; color: #999">HDMI</a> <a href="/tags/College-Application/" style="font-size: 1.34em; color: #99a3b0">College Application</a> <a href="/tags/Leadership/" style="font-size: 1.1em; color: #999">Leadership</a> <a href="/tags/Vintage-Hardware/" style="font-size: 1.1em; color: #999">Vintage Hardware</a> <a href="/tags/Protoboard/" style="font-size: 1.1em; color: #999">Protoboard</a> <a href="/tags/MCP/" style="font-size: 1.18em; color: #999ca1">MCP</a> <a href="/tags/Avionics/" style="font-size: 1.1em; color: #999">Avionics</a> <a href="/tags/Audio-Engineering/" style="font-size: 1.1em; color: #999">Audio Engineering</a> <a href="/tags/Identity/" style="font-size: 1.1em; color: #999">Identity</a> <a href="/tags/Servo-Control/" style="font-size: 1.1em; color: #999">Servo Control</a> <a href="/tags/Engineering/" style="font-size: 1.18em; color: #999ca1">Engineering</a> <a href="/tags/Testing/" style="font-size: 1.18em; color: #999ca1">Testing</a> <a href="/tags/Robotics/" style="font-size: 1.18em; color: #999ca1">Robotics</a> <a href="/tags/Medical-Devices/" style="font-size: 1.1em; color: #999">Medical Devices</a> <a href="/tags/RoboMaster/" style="font-size: 1.18em; color: #999ca1">RoboMaster</a> <a href="/tags/Entrepreneurship/" style="font-size: 1.1em; color: #999">Entrepreneurship</a> <a href="/tags/Signal-Analyzer/" style="font-size: 1.26em; color: #999fa8">Signal Analyzer</a> <a href="/tags/Family/" style="font-size: 1.1em; color: #999">Family</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>Archives</span><a class="card-more-btn" href="/archives/"
+            title="View More">
+            <i class="fas fa-angle-right"></i>
+          </a></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/12/">
+            <span class="card-archive-list-date">
+              December 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/11/">
+            <span class="card-archive-list-date">
+              November 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/04/">
+            <span class="card-archive-list-date">
+              April 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/03/">
+            <span class="card-archive-list-date">
+              March 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/02/">
+            <span class="card-archive-list-date">
+              February 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2026/01/">
+            <span class="card-archive-list-date">
+              January 2026
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/09/">
+            <span class="card-archive-list-date">
+              September 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/archives/2025/08/">
+            <span class="card-archive-list-date">
+              August 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>Website Info</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">Article Count :</div><div class="item-count">17</div></div><div class="webinfo-item"><div class="item-name">Total Word Count :</div><div class="item-count">18839</div></div><div class="webinfo-item"><div class="item-name">Unique Visitors :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Page Views :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">Last Update :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-24T05:34:13.577Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" class="pl pl-footer"><div class="ft"><div class="ft-cta"><p class="eyebrow">Get in touch</p><a class="ft-big" href="/contact/">Let&#39;s build something <span aria-hidden="true">&rarr;</span></a></div><nav class="ft-cols" aria-label="Footer"><div class="ft-col"><p class="ft-col-title">Work</p><a href="&#x2F;categories&#x2F;Technical-Projects&#x2F;">Projects</a><a href="&#x2F;categories&#x2F;Tech-Notes&#x2F;">Tech notes</a><a href="&#x2F;categories&#x2F;Stories-Writing&#x2F;">Stories &amp; writing</a><a href="&#x2F;archives&#x2F;">Archives</a><a href="&#x2F;tags&#x2F;">Tags</a></div><div class="ft-col"><p class="ft-col-title">Me</p><a href="&#x2F;about&#x2F;">About</a><a href="&#x2F;skills&#x2F;">Skills</a><a href="&#x2F;resume&#x2F;">Résumé</a><a href="&#x2F;contact&#x2F;">Contact</a></div><div class="ft-col"><p class="ft-col-title">Elsewhere</p><a href="https:&#x2F;&#x2F;github.com&#x2F;FrostFlops" target="_blank" rel="noopener">GitHub</a><a href="https:&#x2F;&#x2F;linkedin.com&#x2F;in&#x2F;peijie-liu-gatech" target="_blank" rel="noopener">LinkedIn</a><a href="https:&#x2F;&#x2F;space.bilibili.com&#x2F;490557212" target="_blank" rel="noopener">Bilibili</a><a href="mailto:pliu369@gatech.edu">Email</a></div></nav><div class="ft-base"><span>&copy; 2025&ndash;2026 Peijie Liu</span><span>Built with <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> and <a href="https://github.com/jerryc127/hexo-theme-butterfly" target="_blank" rel="noopener">Butterfly</a></span><span><a href="https://icp.gov.moe/?keyword=20262620" target="_blank" rel="noopener">萌ICP备20262620号</a></span><span class="ft-build"><span class="inst-led" aria-hidden="true"></span>Build <time datetime="2026-12-24">2026-12-24</time> · 17 posts · EN / 中</span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="Toggle Between Light and Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle Between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Settings"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back to Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=d897666c"></script><script src="/js/main.js?v=b5bf4112"></script><script src="/vendor/fancybox-6.1.15/fancybox.umd.min.js"></script><script src="/vendor/instantpage-5.2.0/instantpage.min.js" type="module"></script><script src="/vendor/snackbar-0.1.16/snackbar.min.js"></script><div class="js-pjax"></div><script src="/js/particles.js?v=f85ea8e2" defer></script><script src="/js/signal.js?v=925b5909" defer></script><script src="/js/custom-effects.js?v=efb95ce4"></script><script type="text/plain" data-late="sparks" data-src="/vendor/extsrc-1.1.6/activate-power-mode.min.js">POWERMODE.colorful = true;
+POWERMODE.shake = false;
+POWERMODE.mobile = false;
+document.body.addEventListener('input', POWERMODE);
+</script><script id="click-show-text" type="text/plain" data-late="words" data-src="/vendor/extsrc-1.1.6/click-show-text.min.js" data-mobile="false" data-text="Innovation,Precision,Analog,FPGA,Rocket,Circuits,PCB,Explore,Power,Diving,Audiophile,Metrology" data-fontsize="14px" data-random="true"></script><script src="/vendor/pjax-0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"]):not([data-fancybox])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      if (!item.parentNode) return
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || ''
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    const responseURL = e.request && e.request.responseURL
+    if (e.request && e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : responseURL && (window.location.href = responseURL)
+    } else if (responseURL) {
+      window.location.href = responseURL
+    }
+  })
+})</script><script type="text/plain" data-late="visits" data-src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div><script id="pl-search" data-js="/js/search.js?v=0d71d4c4" data-index="/search.json?v=a2a8201f" data-instead="/archives/" data-placeholder="Search projects, notes, essays...">(function opener () {
+const me = document.currentScript
+let asked = false
+function open () {
+if (window.plSearch) return window.plSearch.open()
+if (asked) return
+asked = true
+const s = document.createElement('script')
+s.src = me.dataset.js
+s.onload = () => { asked = false; window.plSearch.open() }
+s.onerror = () => {
+asked = false; s.remove()
+if (navigator.onLine === false && window.plOffline) window.plOffline()
+else location.href = me.dataset.instead
+}
+document.head.appendChild(s)
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#search-button .search')) open() })
+document.addEventListener('keydown', e => {
+const at = document.activeElement
+const typing = at && (/^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName) || at.isContentEditable)
+const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+const ctrlK = (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && String(e.key).toLowerCase() === 'k'
+if (slash || ctrlK) { e.preventDefault(); open() }
+})
+})()</script><script type="text/plain" data-late="player" data-src="/js/audio-player.js?v=ab1e4675"></script></body></html>
